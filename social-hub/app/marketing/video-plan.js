@@ -61,7 +61,7 @@ export const STORY_VIDEOS = [
   { key: 'p2-1124-ucl', file: 'champions-24-nov.mp4', spec: { mode: 'partido', rango: 'CHAMPIONS', local: 'R. MADRID', visitante: 'PSV', hora: '20:00', photo: 'ucl-real-madrid.jpg' } },
   { key: 'p2-1125-ucl', file: 'champions-25-nov.mp4', spec: { mode: 'partido', rango: 'CHAMPIONS', local: 'SABAH', visitante: 'BARÇA', hora: '17:45', photo: 'ucl-barca.jpg' } },
   // ---------- Champions · día de partido (diciembre, hora de Canarias) ----------
-  { key: 'f-1208', file: 'futbol-8-dic-barca-city.mp4', spec: { mode: 'partido', rango: 'CHAMPIONS', local: 'BARÇA', visitante: 'MAN. CITY', hora: '20:00', photo: 'ucl-barca.jpg' } },
-  { key: 'f-1209', file: 'futbol-9-dic-arsenal-madrid.mp4', spec: { mode: 'partido', rango: 'CHAMPIONS', local: 'ARSENAL', visitante: 'R. MADRID', hora: '20:00', photo: 'ucl-real-madrid.jpg' } }
+  { key: 'f-1208', file: 'futbol-8-dic-barca-city.mp4', spec: { mode: 'partido', rango: 'CHAMPIONS', local: 'BARÇA', visitante: 'MAN. CITY', hora: '20:00', photo: 'ucl-barca-2.jpg' } },
+  { key: 'f-1209', file: 'futbol-9-dic-arsenal-madrid.mp4', spec: { mode: 'partido', rango: 'CHAMPIONS', local: 'ARSENAL', visitante: 'R. MADRID', hora: '20:00', photo: 'ucl-madrid-2.jpg' } }
 ];
 export const PENDING_VIDEOS = [{ key: 'p2-1121-stories', why: 'Sábado 21 nov: falta confirmar si toca Son Aldea, Son Diferente o «Directo».' }];
