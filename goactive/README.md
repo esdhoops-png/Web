@@ -31,9 +31,11 @@ npm run build    # genera el sitio estático en ./out
 
 ## Pendiente de la clínica
 
-- **Fotografías propias.** La figura del hero y de anatomía y las fotos de sección son de banco de imágenes (ver créditos).
-  Para sustituirlas basta reemplazar los archivos de `public/img/` con el mismo nombre. `figure.webp` y `body.webp` son
-  recortes con fondo transparente; `*-glow.webp` es la capa de luz azul que se intensifica con el scroll.
+- **Fotografías propias.** El hero (`figure.webp`) y el paso «Tratamos» (`m3.webp`) usan fotos de Eduardo Ramos facilitadas
+  por la clínica, pero en baja resolución (422×645 y 678×536): conviene sustituirlas por los originales. La figura de
+  anatomía y el resto de fotos de sección son de banco de imágenes (ver créditos). Para cambiarlas basta reemplazar los
+  archivos de `public/img/` con el mismo nombre. `figure.webp` y `body.webp` son recortes con fondo transparente;
+  `*-glow.webp` es la capa de luz azul que se intensifica con el scroll.
 - **Lista de tratamientos** y textos de las zonas corporales: validar en `lib/site.ts`.
 - **Reserva.** `SITE.booking` apunta al teléfono; cambiarlo por la URL de la herramienta de citas si existe.
 - **WhatsApp.** Oculto. Se activa con `SITE.whatsapp.enabled = true` cuando se confirme.
@@ -44,7 +46,8 @@ npm run build    # genera el sitio estático en ./out
 
 Fotografías con licencia libre de [Pexels](https://www.pexels.com/license/) y [Unsplash](https://unsplash.com/license).
 
-- Figura (hero y anatomía): Dani Alejandro / Pexels (fotos 2827479 y 2951545), recortadas y regraduadas.
-- Metodología 01 y 03: Pexels (fotos 7339493 y 7339492).
+- Hero y metodología 03: fotografías de la clínica.
+- Figura de anatomía: Dani Alejandro / Pexels (foto 2951545), recortada y regraduada.
+- Metodología 01: Pexels (foto 7339493).
 - Resto: Unsplash (`photo-1461896836934`, `1519823551278`, `1476480862126`, `1574680096145`, `1483721310020`,
   `1517344884509`, `1486218119243`, `1552674605`).
