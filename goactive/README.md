@@ -12,7 +12,15 @@ npm run dev      # http://localhost:3000
 npm run build    # genera el sitio estático en ./out
 ```
 
-`./out` se puede subir a cualquier hosting estático. Si se sirve desde una subcarpeta, compila con
+```bash
+npm run build:pages   # copia lista para GitHub Pages en ../goactive-web
+```
+
+`../goactive-web` es la versión que se publica en `https://esdhoops-png.github.io/Web/goactive-web/`: se regenera con
+ese comando cada vez que cambie la web y se sube junto con el resto. GitHub Pages no sirve la carpeta `_next`, por
+eso existe esta copia aparte.
+
+`./out` se puede subir a cualquier otro hosting estático. Si se sirve desde una subcarpeta, compila con
 `NEXT_PUBLIC_BASE_PATH=/subcarpeta npm run build`.
 
 ## Estructura
