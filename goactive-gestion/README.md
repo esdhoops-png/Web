@@ -48,8 +48,8 @@ Fusiona la rama en la que publica GitHub Pages. La app queda en `…/Web/goactiv
 como *Site URL*.
 
 ### 5. Enlazar la web
-En `goactive/lib/site.ts`, cambia `booking` por la dirección de `reservar.html` para que el botón
-«Reserva tu cita» de la web lleve a la reserva online en lugar de llamar por teléfono.
+Ya está hecho: en la copia publicada (`goactive-web/`), el botón «Reserva tu cita» abre `reservar.html`.
+Mientras no se complete el paso 3, esa página funciona en modo demo y **las solicitudes no llegan a nadie**.
 
 ### 6. Avisos con la app cerrada (opcional)
 Sin este paso, los avisos solo saltan con la app abierta.

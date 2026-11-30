@@ -20,7 +20,12 @@ await build({
   target: "es2020",
   jsx: "automatic",
   alias: { "next/link": "./scripts/pages-link.tsx" },
-  define: { "process.env.NEXT_PUBLIC_BASE_PATH": '"."', "process.env.NODE_ENV": '"production"' },
+  define: {
+    "process.env.NEXT_PUBLIC_BASE_PATH": '"."',
+    // «Reserva tu cita» opens the booking page published next to this folder.
+    "process.env.NEXT_PUBLIC_BOOKING_URL": JSON.stringify(process.env.NEXT_PUBLIC_BOOKING_URL ?? "../goactive-gestion/reservar.html"),
+    "process.env.NODE_ENV": '"production"',
+  },
   outfile: join(OUT, "app.js"),
 });
 
