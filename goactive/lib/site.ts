@@ -17,8 +17,8 @@ export const SITE = {
     country: "ES",
   },
   maps: "https://www.google.com/maps/search/?api=1&query=GoActive+Fisioterapia%2C+C.+Concejal+Garc%C3%ADa+Feo%2C+3%2C+35011+Las+Palmas+de+Gran+Canaria",
-  /** Booking channel. Until the clinic confirms an online booking tool, booking is by phone. */
-  booking: "tel:+34672095053",
+  /** Booking channel: the online booking page when NEXT_PUBLIC_BOOKING_URL is set at build time, otherwise the phone. */
+  booking: process.env.NEXT_PUBLIC_BOOKING_URL ?? "tel:+34672095053",
   /** WhatsApp stays hidden until the clinic confirms the number is attended. */
   whatsapp: { enabled: false, url: "https://wa.me/34672095053" },
   founder: { name: "Eduardo Ramos", role: "Fundador y fisioterapeuta" },

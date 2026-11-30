@@ -54,10 +54,12 @@ function Book() {
 
   if (sent) return html`<div class="bk-card ok" role="status">
     <span class="bk-ok"><${Icon} name="check" size=${30} /></span>
-    <h2>Solicitud enviada</h2>
+    <h2>${demo ? 'Así quedaría tu solicitud' : 'Solicitud enviada'}</h2>
     <p class="bk-sum">${service.name}<br /><strong>${fmtDay(date)} · ${time}</strong></p>
-    <p>Todavía no está confirmada. Te escribiremos o llamaremos al <strong>${f.phone}</strong> para confirmarla.</p>
-    <p class="muted">¿Necesitas cambiar algo? Llámanos al <a href=${telHref}>${config.phone}</a>.</p>
+    ${demo
+      ? html`<p class="warn"><strong>Esto es una demostración:</strong> la solicitud no se ha enviado a la clínica. Para pedir cita de verdad, llama al <a href=${telHref}>${config.phone}</a>.</p>`
+      : html`<p>Todavía no está confirmada. Te escribiremos o llamaremos al <strong>${f.phone}</strong> para confirmarla.</p>
+    <p class="muted">¿Necesitas cambiar algo? Llámanos al <a href=${telHref}>${config.phone}</a>.</p>`}
   </div>`;
 
   return html`<div class="bk-steps">
@@ -116,11 +118,12 @@ function Book() {
 
 function Page() {
   return html`<div class="bk">
+    ${config.siteUrl && html`<a class="back" href=${config.siteUrl}><${Icon} name="left" size=${18} /> Volver a la web</a>`}
     <header class="bk-head">
       <${Logo} size=${44} />
       <div><p class="kicker">Fisioterapia & Movimiento</p><h1>Pide tu cita</h1></div>
     </header>
-    ${demo && html`<p class="demo-bar">Modo demo · las solicitudes se guardan solo en este navegador</p>`}
+    ${demo && html`<p class="demo-bar">Demostración · las reservas online aún no están activas. Para pedir cita, llama al ${config.phone}</p>`}
     <${Book} />
     <footer class="bk-foot">
       <p><strong>${config.clinic}</strong></p>

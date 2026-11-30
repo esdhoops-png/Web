@@ -11,6 +11,7 @@ window.GA_CONFIG = {
   vapidPublicKey: '',
 
   // Datos que ve el paciente en la página de reserva
+  siteUrl: '../goactive-web/',
   clinic: 'GoActive Fisioterapia',
   phone: '672 09 50 53',
   address: 'C. Concejal García Feo, 3 · 35011 Las Palmas de Gran Canaria'
