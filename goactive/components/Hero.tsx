@@ -104,8 +104,8 @@ export default function Hero() {
       {/* Layer 3 — protagonist */}
       <div className="hero-figure">
         <div className="hero-figure-in" data-intro>
-          <img src={asset("/img/figure.webp")} alt="Figura atlética de frente, iluminada en penumbra" width={1046} height={1700} fetchPriority="high" />
-          <img className="hero-glow" src={asset("/img/figure-glow.webp")} alt="" width={1046} height={1700} />
+          <img src={asset("/img/figure.webp")} alt="Eduardo Ramos, fisioterapeuta y fundador de GoActive, de frente con los brazos cruzados" width={975} height={1700} fetchPriority="high" />
+          <img className="hero-glow" src={asset("/img/figure-glow.webp")} alt="" width={975} height={1700} />
         </div>
       </div>
 

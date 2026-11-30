@@ -484,8 +484,8 @@ html.menu-open .site-header {
   bottom: -1svh;
   z-index: 3;
   height: var(--h);
-  width: calc(var(--h) * 0.6153);
-  margin-left: calc(var(--h) * -0.3077);
+  width: calc(var(--h) * 0.5735);
+  margin-left: calc(var(--h) * -0.2868);
   transform-origin: 50% 32%;
   will-change: transform;
   pointer-events: none;
@@ -1278,6 +1278,9 @@ html.menu-open .site-header {
   object-fit: cover;
   filter: grayscale(1) contrast(1.06);
   will-change: transform;
+}
+.me-step:nth-child(3) .me-media img {
+  object-position: 64% 50%;
 }
 .me-copy {
   margin-top: 20px;

@@ -53,6 +53,6 @@ export const TREATMENTS = [
 export const STEPS = [
   { n: "01", title: "Evaluamos", text: "Escuchamos tu caso y valoramos cómo te mueves para entender el origen del problema, no solo el síntoma.", img: "/img/m1.webp", alt: "Fisioterapeuta valorando la rodilla de una deportista" },
   { n: "02", title: "Personalizamos", text: "Diseñamos un plan a tu medida, con objetivos claros y adaptado a tu día a día.", img: "/img/m2.webp", alt: "Manos sujetando una cuerda de entrenamiento" },
-  { n: "03", title: "Tratamos", text: "Combinamos trabajo en camilla y ejercicio según lo que necesites en cada fase.", img: "/img/m3.webp", alt: "Aplicación de vendaje neuromuscular sobre una rodilla" },
+  { n: "03", title: "Tratamos", text: "Combinamos trabajo en camilla y ejercicio según lo que necesites en cada fase.", img: "/img/m3.webp", alt: "Eduardo Ramos tratando a un paciente en camilla" },
   { n: "04", title: "Avanzamos", text: "Revisamos tu evolución y ajustamos el plan para que vuelvas a tu actividad con confianza.", img: "/img/m4.webp", alt: "Persona corriendo por un camino al aire libre" },
 ] as const;
