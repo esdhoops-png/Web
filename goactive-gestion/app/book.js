@@ -116,6 +116,7 @@ function Book() {
 
 function Page() {
   return html`<div class="bk">
+    ${config.siteUrl && html`<a class="back" href=${config.siteUrl}><${Icon} name="left" size=${18} /> Volver a la web</a>`}
     <header class="bk-head">
       <${Logo} size=${44} />
       <div><p class="kicker">Fisioterapia & Movimiento</p><h1>Pide tu cita</h1></div>
