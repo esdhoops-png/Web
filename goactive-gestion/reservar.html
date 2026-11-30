@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Pide tu cita | GoActive Fisioterapia</title>
+  <meta name="description" content="Pide cita online en GoActive Fisioterapia, Las Palmas de Gran Canaria.">
+  <meta name="theme-color" content="#080808">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="GoActive">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/favicon-64.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    { "imports": {
+        "preact": "./vendor/preact.module.js",
+        "preact/hooks": "./vendor/hooks.module.js",
+        "htm": "./vendor/htm.module.js"
+    } }
+  </script>
+  <script src="config.js"></script>
+  <script src="vendor/supabase.js"></script>
+</head>
+<body>
+  <div id="app"><div class="boot"><img src="icons/icon-192.png" alt="" width="72" height="72"></div></div>
+  <noscript>Esta página necesita JavaScript.</noscript>
+  <script type="module" src="app/book.js"></script>
+</body>
+</html>
