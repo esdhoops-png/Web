@@ -8,7 +8,7 @@
 // Además: mode 'hoy' (recreada de story-hoy-sabado-31.mp4: «HOY», una escena por actuación con la hora en contorno, foto
 // recortada y nombre, resumen y logo) y mode 'partido' (recreada de las stories de Champions del 3 y 4 nov).
 //   hoy:     { mode:'hoy', rango:'SÁBADO 31', intro:{ sub, tags }, acts:[{ hora, kicker, name, photo }], resumen:{ t1, t2 }, cta:{ pill } }
-//   partido: { mode:'partido', rango:'CHAMPIONS', local, visitante, hora, photo }
+//   partido: { mode:'partido', rango:'CHAMPIONS', local, visitante, hora, photo, dia? (por defecto «HOY»), outro? }
 // spec = { mode: 'semana', rango: '26 – 29 NOV', intro: { t1, t2, sub, tags }, days: [
 //   { dia: 'VIE 27', kicker: 'MÚSICA EN DIRECTO + DJ', band: null | 'TARDEO PRE NAVIDAD', title: null | '4º ANIVERSARIO',
 //     desde: null | 'DESDE LAS 17:00', rows: [['22:30', 'ALBERTO DÉNIZ'], ['00:00', 'DJ AKE']], big: null | 'SOLD OUT' } ],
@@ -251,8 +251,8 @@ function sceneMatch(ctx, spec, d, lt, W, H, assets) {
   const f = ctx.createLinearGradient(0, H * 0.3, 0, H * 0.66); f.addColorStop(0, 'rgba(6,10,8,0)'); f.addColorStop(1, 'rgba(6,10,8,1)'); ctx.fillStyle = f; ctx.fillRect(0, H * 0.3, W, H * 0.4);
   const x0 = 70, y0 = H * 0.53;
   const a = at(lt, 0.4, 0.45); ctx.save(); ctx.globalAlpha = a; ctx.translate(-(1 - a) * 60, 0);
-  glowText(ctx, 'HOY', x0, y0, 250, G, true, 'left'); ctx.restore();
-  ctx.font = '400 250px "Anton"'; const hw = ctx.measureText('HOY').width;
+  glowText(ctx, spec.dia || 'HOY', x0, y0, 250, G, true, 'left'); ctx.restore();
+  ctx.font = '400 250px "Anton"'; const hw = ctx.measureText(spec.dia || 'HOY').width;
   const b = at(lt, 0.9, 0.4); ctx.save(); ctx.globalAlpha = b; ctx.font = '400 58px "Anton"'; ctx.fillStyle = '#F2EFE8'; ctx.fillText(spec.kicker1 || 'FÚTBOL EN', x0 + hw + 30, y0 - 140); ctx.fillText(spec.kicker2 || '5MENTARIOS', x0 + hw + 30, y0 - 78); ctx.restore();
   const c = at(lt, 1.4, 0.45); ctx.save(); ctx.globalAlpha = c; const s1 = fitFont(ctx, spec.local, '"Anton"', 190, W - 140); ctx.font = `400 ${s1}px "Anton"`; ctx.fillStyle = '#F2EFE8'; ctx.fillText(spec.local, x0, y0 + 190 + (1 - c) * 30); ctx.restore();
   const e = at(lt, 1.9, 0.45), yv = y0 + 300; ctx.save(); ctx.globalAlpha = e;

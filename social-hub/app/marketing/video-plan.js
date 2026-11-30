@@ -62,6 +62,8 @@ export const STORY_VIDEOS = [
   { key: 'p2-1125-ucl', file: 'champions-25-nov.mp4', spec: { mode: 'partido', rango: 'CHAMPIONS', local: 'SABAH', visitante: 'BARÇA', hora: '17:45', photo: 'ucl-barca.jpg' } },
   // ---------- Champions · día de partido (diciembre, hora de Canarias) ----------
   { key: 'f-1208', file: 'futbol-8-dic-barca-city.mp4', spec: { mode: 'partido', rango: 'CHAMPIONS', local: 'BARÇA', visitante: 'MAN. CITY', hora: '20:00', photo: 'ucl-barca-2.jpg' } },
-  { key: 'f-1209', file: 'futbol-9-dic-arsenal-madrid.mp4', spec: { mode: 'partido', rango: 'CHAMPIONS', local: 'ARSENAL', visitante: 'R. MADRID', hora: '20:00', photo: 'ucl-madrid-2.jpg' } }
+  { key: 'f-1209', file: 'futbol-9-dic-arsenal-madrid.mp4', spec: { mode: 'partido', rango: 'CHAMPIONS', local: 'ARSENAL', visitante: 'R. MADRID', hora: '20:00', photo: 'ucl-madrid-2.jpg' } },
+  { key: 'f-1202-pre', file: 'futbol-2-dic-barca-atleti-previa.mp4', spec: { mode: 'partido', rango: 'LALIGA', dia: 'MIÉ', kicker1: 'ESTE MIÉRCOLES', kicker2: '¡PARTIDAZO!', local: 'BARÇA', visitante: 'ATLÉTICO', hora: '20:30', photo: 'liga-atleti-1.jpg', outro: 'ARUCAS · EL MIÉRCOLES TE ESPERAMOS' } },
+  { key: 'f-1202', file: 'futbol-2-dic-barca-atleti.mp4', spec: { mode: 'partido', rango: 'LALIGA', local: 'BARÇA', visitante: 'ATLÉTICO', hora: '20:30', photo: 'liga-barca-4.jpg' } }
 ];
 export const PENDING_VIDEOS = [{ key: 'p2-1121-stories', why: 'Sábado 21 nov: falta confirmar si toca Son Aldea, Son Diferente o «Directo».' }];
