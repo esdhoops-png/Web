@@ -301,6 +301,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sup .h3 { font-size: clamp(1.75rem, 2.8vw, 2.5rem); }
 .sup p { margin-top: .5rem; color: rgba(22, 40, 64, .75); font-size: .9375rem; }
 
+.stay-head { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: end; }
+.stay { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.3fr); gap: clamp(10px, 1.4vw, 20px); margin-top: clamp(2rem, 5vw, 4rem); }
+.stay figure { margin: 0; min-height: 0; }
+.stay-big { aspect-ratio: 3 / 4.1; }
+.stay-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(10px, 1.4vw, 20px); min-height: 0; }
+.stay-wide { grid-column: 1 / -1; }
+@media (min-width: 900px) { .stay-side { height: 0; min-height: 100%; } }
+.stay-head .h2 { font-size: clamp(2.6rem, 7.4vw, 7rem); }
+.stay figcaption { position: absolute; z-index: 2; left: 18px; bottom: 16px; color: var(--cream); }
+@media (max-width: 899px) { .stay-head, .stay { grid-template-columns: minmax(0, 1fr); } .stay-side { grid-template-rows: none; } .stay-side figure { aspect-ratio: 4 / 5; } .stay-side .stay-wide { aspect-ratio: 16 / 11; } }
+
 /* 11 mindset */
 .mind-stage { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; display: grid; place-items: center; }
 .mind-bg { position: absolute; inset: 0; opacity: .2; }
@@ -600,6 +611,19 @@ html:not(.motion) .coach-zoom { display: none; }
     <div class="env" id="env"></div>
     <div class="chhead tag" style="margin-top:clamp(3rem,7vw,6rem)"><span data-es="Apoyo al jugador">Player support</span><span data-es="Incluido en la experiencia">Included in the experience</span></div>
     <div class="support" id="support"></div>
+    <div class="chhead tag" style="margin-top:clamp(3rem,7vw,6rem)"><span data-es="Alojamiento">Accommodation</span><span id="hotelName" data-es="El hotel de los jugadores">The players’ hotel</span></div>
+    <div class="stay-head">
+      <h3 class="h2"><span class="ln"><span>Where</span></span><span class="ln"><span>Players Stay.</span></span></h3>
+      <p class="copy rv" data-es="Durante la experiencia, los jugadores se alojan en este hotel resort de la isla.">During the experience, players stay at this resort hotel on the island.</p>
+    </div>
+    <div class="stay">
+      <figure class="ph r40 stay-big rv"><img data-par src="assets/hotel-pool.webp" width="1082" height="1460" alt="Pool and gardens of the hotel where the players stay" loading="lazy"><figcaption class="tag" data-es="El resort">The resort</figcaption></figure>
+      <div class="stay-side">
+        <figure class="ph r40 rv"><img data-par src="assets/hotel-walkway.webp" width="1076" height="1434" alt="Walkway to the hotel entrance" loading="lazy"><figcaption class="tag" data-es="Llegada">Arrival</figcaption></figure>
+        <figure class="ph r40 rv"><img data-par src="assets/hotel-dining.webp" width="1075" height="1374" alt="Hotel dining terrace" loading="lazy"><figcaption class="tag" data-es="Restaurante">Dining</figcaption></figure>
+        <figure class="ph r40 rv stay-wide"><img data-par src="assets/hotel-room.webp" width="1001" height="1168" alt="Twin room at the hotel" loading="lazy" style="object-position:50% 60%"><figcaption class="tag" data-es="Habitaciones">Rooms</figcaption></figure>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -659,7 +683,8 @@ html:not(.motion) .coach-zoom { display: none; }
 /* ============ EDITABLE CONTENT ============ */
 var CONFIG = {
   contactEmail: 'info@esdhoops.com',
-  lead: { name: 'Julio Arocha', role: null },            // e.g. { name: 'Name Surname', role: { en: 'Founder', es: 'Fundador' } }
+  lead: { name: 'Julio Arocha', role: null },
+  hotelName: null,                              // e.g. 'Hotel name' — shown in the Accommodation header when set            // e.g. { name: 'Name Surname', role: { en: 'Founder', es: 'Fundador' } }
   work: [
     { n: '01', t: 'Skill Development', en: 'Technical fundamentals and individual resources.', es: 'Desarrollo de fundamentos técnicos y recursos individuales.', img: 'assets/drill.webp', pos: '48% 45%', zoom: 1.5 },
     { n: '02', t: 'Game IQ', en: 'Reading the game and decision making.', es: 'Lectura del juego y toma de decisiones.', img: 'assets/huddle-wide.webp', pos: '45% 55%', zoom: 1.3 },
@@ -680,7 +705,6 @@ var CONFIG = {
     { confirmed: true, t: { en: 'Basketball facilities', es: 'Instalaciones de baloncesto' }, d: { en: 'Indoor courts where the ESD Hoops sessions take place.', es: 'Pistas cubiertas donde se desarrollan las sesiones de ESD Hoops.' }, img: 'assets/gym.webp', pos: '50% 70%' },
     { confirmed: true, t: { en: 'Training environment', es: 'Entorno de entrenamiento' }, d: { en: 'On-court work led directly by the coaching staff.', es: 'Trabajo en pista dirigido directamente por el cuerpo técnico.' }, img: 'assets/banner.webp', pos: '55% 48%' },
     { confirmed: false, t: { en: 'Performance facilities', es: 'Instalaciones de rendimiento' } },
-    { confirmed: false, t: { en: 'Accommodation', es: 'Alojamiento' } },
     { confirmed: false, t: { en: 'Logistics', es: 'Logística' } }
   ],
   support: [   // confirmed player services
@@ -716,6 +740,7 @@ var CONFIG = {
   if (CONFIG.lead.name) document.getElementById('leadName').textContent = CONFIG.lead.name;
   if (CONFIG.lead.role) { var r = document.getElementById('leadRole'); r.textContent = CONFIG.lead.role.en; r.setAttribute('data-es', CONFIG.lead.role.es); }
   document.getElementById('mailLine').textContent = CONFIG.contactEmail;
+  if (CONFIG.hotelName) { var hn = document.getElementById('hotelName'); hn.textContent = CONFIG.hotelName; hn.removeAttribute('data-es'); }
 
   // globe: graticule + 20 lines meeting at the Canary Islands
   var g = document.getElementById('globe'), cx = 300, cy = 300, R = 230, tx = 296, ty = 262, s = '';
