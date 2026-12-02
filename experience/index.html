@@ -161,7 +161,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .coach-photo { position: relative; z-index: 2; height: 82%; aspect-ratio: 2 / 3; max-width: 78vw; clip-path: inset(0 round 44px); }
 .coach-photo .ph { position: absolute; inset: 0; }
 .coach-zoom { position: absolute; inset: 0; clip-path: circle(0% at 50% 34%); }
-.coach-zoom img { width: 100%; height: 100%; object-fit: cover; transform: scale(2.1); transform-origin: 50% 36%; filter: grayscale(1) contrast(1.15); }
+.coach-zoom img { width: 100%; height: 100%; object-fit: cover; object-position: 45% 40%; }
 .coach-label { position: absolute; z-index: 3; left: var(--gut); bottom: 28px; }
 @media (min-width: 900px) { .coach-label, .mind-count { display: none; } }
 .coach-label2 { position: absolute; z-index: 3; right: var(--gut-r); bottom: 28px; text-align: right; }
@@ -183,6 +183,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .people-copy { margin-top: clamp(2.5rem, 6vw, 5rem); margin-left: auto; }
 
 /* 05 work */
+.bleed { height: 92vh; min-height: 420px; }
+.bleed-cap { position: absolute; z-index: 2; left: var(--gut); bottom: 24px; color: var(--cream); }
+@media (min-width: 900px) { .bleed-cap { left: auto; right: var(--gut-r); } }
 .work-stage { overflow: hidden; }
 .work-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2rem; }
 .work-track { display: flex; gap: clamp(14px, 2vw, 26px); padding-top: clamp(2rem, 4vw, 3.5rem); width: max-content; padding-left: var(--gut); padding-right: var(--gut-r); will-change: transform; }
@@ -210,6 +213,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .slot b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.125rem; margin-top: .5rem; }
 .slot-note { margin-top: 1.5rem; color: rgba(22, 40, 64, .65); }
 @media (max-width: 899px) { .slots { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+.welcome { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; margin-top: clamp(3rem, 8vw, 7rem); }
+.phone { aspect-ratio: 9 / 16; border-radius: 44px; box-shadow: 0 0 0 10px var(--paper), 0 0 0 11px var(--line), 0 50px 70px -50px rgba(19, 38, 56, .9); }
+.phone video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.phone::after { display: none; }
+.welcome-h { font-size: clamp(2.6rem, 7vw, 6.5rem); margin-top: 1rem; }
+@media (max-width: 899px) { .welcome { grid-template-columns: minmax(0, 1fr); } .phone { max-width: 280px; } }
 
 /* 07 island */
 .island { overflow: hidden; }
@@ -383,7 +393,7 @@ html:not(.motion) .coach-zoom { display: none; }
       </div>
       <figure class="project-fig">
         <svg class="court draw" viewBox="0 0 600 420" aria-hidden="true"><rect x="10" y="10" width="580" height="400"/><rect x="220" y="10" width="160" height="190"/><circle cx="300" cy="200" r="60"/><path d="M70 10 V120 A240 240 0 0 0 530 120 V10"/><circle cx="300" cy="410" r="70"/></svg>
-        <div class="ph warm oval"><img data-par src="assets/lead.webp" width="933" height="1400" alt="ESD Hoops training session in the Canary Islands" style="object-position:50% 20%"></div>
+        <div class="ph warm oval"><img data-par src="assets/huddle-tall.webp" width="666" height="720" alt="Players gathered around the coach during an ESD Hoops session"></div>
       </figure>
     </div>
     <div class="counters">
@@ -400,7 +410,7 @@ html:not(.motion) .coach-zoom { display: none; }
     <div class="coach-name" aria-hidden="true"><p class="mega a">Vincenzo</p><p class="mega b">Esposito.</p></div>
     <div class="coach-photo">
       <div class="ph warm"><img src="assets/coach.webp" width="933" height="1400" alt="Vincenzo Esposito directing a training session" loading="lazy" style="object-position:50% 40%"></div>
-      <div class="coach-zoom" aria-hidden="true"><img src="assets/coach.webp" width="933" height="1400" alt="" loading="lazy"></div>
+      <div class="coach-zoom" aria-hidden="true"><img src="assets/coach-shot.webp" width="933" height="1400" alt="" loading="lazy"></div>
     </div>
     <p class="coach-label tag">03 — The Coach</p>
     <p class="coach-label2 tag" data-es="Entrenador principal">Head coach</p>
@@ -437,7 +447,7 @@ html:not(.motion) .coach-zoom { display: none; }
         <div class="profile-meta"><h3 class="h3">Vincenzo Esposito</h3><p class="tag" style="text-align:right">01<br><span data-es="Entrenador principal">Head coach</span></p></div>
       </article>
       <article class="profile rv">
-        <div class="ph warm r40"><img data-par src="assets/lead.webp" width="933" height="1400" alt="Julio Arocha, ESD Hoops project lead, on court during a session" loading="lazy" style="object-position:50% 30%"></div>
+        <div class="ph warm r40"><img data-par src="assets/julio.webp" width="1120" height="1400" alt="Julio Arocha, ESD Hoops project lead, refereeing a game" loading="lazy" style="object-position:62% 45%"></div>
         <div class="profile-meta"><h3 class="h3" id="leadName">Julio Arocha</h3><p class="tag" style="text-align:right">02<br><span id="leadRole" data-es="Responsable del proyecto">Project lead</span></p></div>
       </article>
     </div>
@@ -447,6 +457,7 @@ html:not(.motion) .coach-zoom { display: none; }
 
 <!-- 05 WORK -->
 <section class="ch deep" id="training" data-theme="dark" data-chapter="05 — The Work">
+  <div class="bleed ph warm"><img data-par src="assets/drill.webp" width="933" height="1400" alt="Vincenzo Esposito working one on one with a player" loading="lazy" style="object-position:50% 46%"><p class="tag bleed-cap" data-es="Trabajo individual en pista">One-on-one work on court</p></div>
   <div class="work-stage pad">
     <div class="wrap">
       <div class="chhead tag"><span>05 — The Work</span><span data-es="Propuesta de estructura deportiva">Proposed training structure</span></div>
@@ -469,6 +480,14 @@ html:not(.motion) .coach-zoom { display: none; }
       </div>
       <svg class="globe" id="globe" viewBox="0 0 600 600" role="img" aria-label="Lines from around the world meeting at the Canary Islands"></svg>
     </div>
+    <div class="welcome">
+      <div class="phone ph rv"><video id="welcomeVid" muted loop playsinline preload="metadata" poster="assets/arrival.webp" aria-label="An Italian squad arriving in Gran Canaria and being welcomed by the ESD Hoops team"><source src="assets/arrival.mp4" type="video/mp4"></video></div>
+      <div>
+        <p class="tag rv" data-es="Presencia internacional — Italia → Gran Canaria">International presence — Italy → Gran Canaria</p>
+        <h3 class="h2 welcome-h"><span class="ln"><span>Welcomed</span></span><span class="ln"><span>from Day One.</span></span></h3>
+        <p class="copy rv" style="margin-top:1.5rem" data-es="El equipo de ESD Hoops recibe a los jugadores en el aeropuerto y los acompaña desde que aterrizan. En el vídeo, una expedición italiana a su llegada a Gran Canaria con ESD Hoops.">The ESD Hoops team meets players at the airport and stays with them from the moment they land. In the video, an Italian squad arrives in Gran Canaria with ESD Hoops.</p>
+      </div>
+    </div>
     <ol class="slots" id="slots"></ol>
     <p class="tag slot-note" data-es="Los perfiles de los jugadores se publicarán cuando estén confirmados">Player profiles will be published once confirmed</p>
   </div>
@@ -482,6 +501,10 @@ html:not(.motion) .coach-zoom { display: none; }
     <div class="island-grid">
       <h2 class="h2"><span class="ln"><span>From the</span></span><span class="ln"><span>World.</span></span><span class="ln"><span>To the Island.</span></span></h2>
       <p class="copy rv" style="font-size:clamp(1.125rem,1.9vw,1.5rem);line-height:1.4" data-es="Una isla. Un entorno diferente. Una nueva perspectiva del juego.">An island. A different environment. A new perspective on the game.</p>
+    </div>
+    <div class="twoworlds" style="margin-top:clamp(2.5rem,6vw,5rem)">
+      <div class="ph warm r40"><img data-par src="assets/jumper.webp" width="1120" height="1400" alt="Jump shot on an outdoor court on the island" loading="lazy"></div>
+      <div class="ph warm r40"><img data-par src="assets/layup.webp" width="848" height="1400" alt="Layup during an outdoor game on the island" loading="lazy" style="object-position:40% 40%"></div>
     </div>
     <div class="road draw" aria-hidden="true"><svg viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 30 C 300 30 320 170 620 150 S 1000 20 1200 120"/></svg></div>
   </div>
@@ -503,7 +526,7 @@ html:not(.motion) .coach-zoom { display: none; }
   </div>
   <div class="wrap pad">
     <div class="twoworlds">
-      <div class="ph bw r40"><img data-par src="assets/coach.webp" width="933" height="1400" alt="Vincenzo Esposito coaching" loading="lazy" style="object-position:50% 30%"></div>
+      <div class="ph bw r40"><img data-par src="assets/coach-shot.webp" width="933" height="1400" alt="Vincenzo Esposito shooting in an empty gym" loading="lazy" style="object-position:40% 40%"></div>
       <div class="ph r40"><img data-par src="assets/musso-letters.webp" width="1120" height="1400" alt="KGM Musso detail" loading="lazy"></div>
     </div>
     <div class="tw-copy">
@@ -547,7 +570,7 @@ html:not(.motion) .coach-zoom { display: none; }
 <!-- 11 MINDSET -->
 <section class="ch deep" id="mindset" data-theme="dark" data-chapter="11 — The Mindset">
   <div class="mind-stage mind-pin">
-    <div class="mind-bg" aria-hidden="true"><img src="assets/lead.webp" width="933" height="1400" alt="" loading="lazy"></div>
+    <div class="mind-bg" aria-hidden="true"><img src="assets/player.webp" width="933" height="1400" alt="" loading="lazy"></div>
     <div class="mind-words" id="mindWords"><p class="mega">Commitment.</p><p class="mega">Discipline.</p><p class="mega">Development.</p><p class="mega">Ambition.</p><p class="mega">Purpose.</p></div>
     <p class="mind-count tag">11 — The ESD Hoops Mindset</p>
   </div>
@@ -603,12 +626,12 @@ var CONFIG = {
   lead: { name: 'Julio Arocha', role: null },            // e.g. { name: 'Name Surname', role: { en: 'Founder', es: 'Fundador' } }
   players: new Array(20).fill(null),           // later: { name, country, age, position, height, club, photo }
   work: [
-    { n: '01', t: 'Skill Development', en: 'Technical fundamentals and individual resources.', es: 'Desarrollo de fundamentos técnicos y recursos individuales.', img: 'assets/coach.webp', pos: '50% 36%', zoom: 2.3 },
-    { n: '02', t: 'Game IQ', en: 'Reading the game and decision making.', es: 'Lectura del juego y toma de decisiones.' },
-    { n: '03', t: 'Shooting', en: 'Mechanics, accuracy and shooting situations.', es: 'Mecánica, precisión y situaciones de lanzamiento.', img: 'assets/lead.webp', pos: '36% 26%', zoom: 2.4 },
-    { n: '04', t: 'Game Situations', en: 'Technical and tactical resources applied to real play.', es: 'Aplicación de los recursos técnicos y tácticos en situaciones reales.' },
-    { n: '05', t: 'Physical Performance', en: 'Physical preparation built for basketball.', es: 'Preparación física orientada al baloncesto.', img: 'assets/coach.webp', pos: '52% 80%', zoom: 2.1 },
-    { n: '06', t: 'Player Development', en: 'The complete growth of the player.', es: 'Desarrollo integral y evolución del jugador.' }
+    { n: '01', t: 'Skill Development', en: 'Technical fundamentals and individual resources.', es: 'Desarrollo de fundamentos técnicos y recursos individuales.', img: 'assets/drill.webp', pos: '48% 45%', zoom: 1.5 },
+    { n: '02', t: 'Game IQ', en: 'Reading the game and decision making.', es: 'Lectura del juego y toma de decisiones.', img: 'assets/huddle-wide.webp', pos: '45% 55%', zoom: 1.3 },
+    { n: '03', t: 'Shooting', en: 'Mechanics, accuracy and shooting situations.', es: 'Mecánica, precisión y situaciones de lanzamiento.', img: 'assets/coach-shot.webp', pos: '40% 32%', zoom: 1.6 },
+    { n: '04', t: 'Game Situations', en: 'Technical and tactical resources applied to real play.', es: 'Aplicación de los recursos técnicos y tácticos en situaciones reales.', img: 'assets/jumper.webp', pos: '52% 38%', zoom: 1.3 },
+    { n: '05', t: 'Physical Performance', en: 'Physical preparation built for basketball.', es: 'Preparación física orientada al baloncesto.', img: 'assets/layup.webp', pos: '40% 45%', zoom: 1.25 },
+    { n: '06', t: 'Player Development', en: 'The complete growth of the player.', es: 'Desarrollo integral y evolución del jugador.', img: 'assets/player.webp', pos: '48% 28%', zoom: 1.5 }
   ],
   program: [
     { en: 'Initial assessment', es: 'Evaluación inicial' },
@@ -619,8 +642,8 @@ var CONFIG = {
     { en: 'Progress tracking', es: 'Seguimiento de la evolución' }
   ],
   environment: [   // only confirmed: true modules are shown
-    { confirmed: true, t: { en: 'Basketball facilities', es: 'Instalaciones de baloncesto' }, d: { en: 'Indoor courts where the ESD Hoops sessions take place.', es: 'Pistas cubiertas donde se desarrollan las sesiones de ESD Hoops.' }, img: 'assets/lead.webp', pos: '50% 18%' },
-    { confirmed: true, t: { en: 'Training environment', es: 'Entorno de entrenamiento' }, d: { en: 'On-court work led directly by the coaching staff.', es: 'Trabajo en pista dirigido directamente por el cuerpo técnico.' }, img: 'assets/coach.webp', pos: '50% 62%' },
+    { confirmed: true, t: { en: 'Basketball facilities', es: 'Instalaciones de baloncesto' }, d: { en: 'Indoor courts where the ESD Hoops sessions take place.', es: 'Pistas cubiertas donde se desarrollan las sesiones de ESD Hoops.' }, img: 'assets/gym.webp', pos: '50% 70%' },
+    { confirmed: true, t: { en: 'Training environment', es: 'Entorno de entrenamiento' }, d: { en: 'On-court work led directly by the coaching staff.', es: 'Trabajo en pista dirigido directamente por el cuerpo técnico.' }, img: 'assets/banner.webp', pos: '55% 48%' },
     { confirmed: false, t: { en: 'Player support', es: 'Apoyo al jugador' } },
     { confirmed: false, t: { en: 'Performance facilities', es: 'Instalaciones de rendimiento' } },
     { confirmed: false, t: { en: 'Accommodation', es: 'Alojamiento' } },
@@ -754,6 +777,8 @@ function makeBall(canvas, opts) {
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ball1 = makeBall(document.getElementById('ball1'), { z: 8.2, x: 1.15, y: -.1, py: -1.05, idle: !reduce });
   makeBall(document.getElementById('ball2'), { z: 4.6, idle: !reduce });
+  var vid = document.getElementById('welcomeVid');
+  if (vid) { if (reduce || !('IntersectionObserver' in window)) vid.controls = true; else new IntersectionObserver(function (es) { if (es[0].isIntersecting) { var p = vid.play(); if (p && p.catch) p.catch(function () { vid.controls = true; }); } else vid.pause(); }, { threshold: .35 }).observe(vid); }
   if (!ball1) { var fb = document.createElement('div'); fb.className = 'ball-fallback'; document.querySelector('.hero-pin').appendChild(fb); document.getElementById('ball1').style.display = 'none'; }
 
   var nav = document.getElementById('nav'), chap = document.getElementById('chapter'), bar = document.getElementById('progress');
