@@ -116,8 +116,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .motion .intro { display: grid; }
 .intro.done { transform: translateY(-101%); pointer-events: none; }
 .intro-in { display: grid; justify-items: center; gap: 1.4rem; position: relative; padding: 2rem; }
-.intro img { width: clamp(90px, 14vw, 150px); animation: introLogo 1s cubic-bezier(.7, 0, .2, 1) both; }
-.intro svg { position: absolute; width: min(78vw, 520px); height: auto; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.intro img { width: clamp(96px, 13vw, 140px); height: auto; animation: introLogo 1s cubic-bezier(.7, 0, .2, 1) both; }
+.intro svg { position: absolute; width: min(92vw, 560px); height: auto; top: 50%; left: 50%; transform: translate(-50%, -50%); }
 .intro circle { fill: none; stroke: var(--sand); stroke-width: 1; stroke-dasharray: 1500; stroke-dashoffset: 1500; animation: introRing 1.6s .1s ease-out forwards; opacity: .6; }
 .intro .tag { animation: introTxt .7s .5s both; }
 @keyframes introLogo { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
