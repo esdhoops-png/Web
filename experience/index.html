@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{background:#162840}</style>
 <meta name="description" content="20 international players, one island, one mission. A basketball development experience in the Canary Islands led by Vincenzo Esposito and the ESD Hoops team. May – June 2027. Main partner: KGM.">
 <meta name="theme-color" content="#162840">
 <meta property="og:type" content="website">
@@ -114,7 +115,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* 00 intro */
 .intro { position: fixed; inset: 0; z-index: 100; background: var(--navy); color: var(--cream); display: none; place-items: center; text-align: center; transition: transform .9s cubic-bezier(.7, 0, .2, 1); }
-.motion .intro { display: grid; }
+.js .intro { display: grid; }
+@media (prefers-reduced-motion: reduce) { .js .intro { display: none; } }
 .intro.done { transform: translateY(-101%); pointer-events: none; }
 .intro-in { display: grid; justify-items: center; gap: 1.4rem; position: relative; padding: 2rem; }
 .intro-logo { --w: clamp(96px, 13vw, 140px); width: var(--w); height: calc(var(--w) * 1.531); background: url(assets/esd-light.png) center / contain no-repeat; animation: introLogo .9s cubic-bezier(.2, .7, .2, 1) both; }
@@ -384,6 +386,7 @@ html:not(.motion) .coach-zoom { display: none; }
 <div class="grain" aria-hidden="true"></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
+<script>document.documentElement.classList.add('js'); window.__introStart = Date.now(); setTimeout(function () { var i = document.getElementById('intro'); if (i) i.classList.add('done'); }, 4000);</script>
 <div class="intro" id="intro" aria-hidden="true">
   <svg viewBox="0 0 520 520"><circle cx="260" cy="260" r="230"/></svg>
   <div class="intro-in">
@@ -862,6 +865,7 @@ function makeBall(canvas, opts) {
   function theme(sec) { var d = sec.getAttribute('data-theme') === 'dark'; nav.classList.toggle('on-dark', d); chap.classList.toggle('on-dark', d); chap.textContent = sec.getAttribute('data-chapter'); }
 
   if (reduce || !window.gsap || !window.ScrollTrigger) {
+    document.getElementById('intro').classList.add('done');
     // static: keep the nav readable with a plain scroll listener
     var secs = [].slice.call(document.querySelectorAll('.ch'));
     var onS = function () { var y = 70; for (var i = secs.length - 1; i >= 0; i--) { if (secs[i].getBoundingClientRect().top <= y) { theme(secs[i]); break; } }
@@ -874,7 +878,7 @@ function makeBall(canvas, opts) {
   gsap.registerPlugin(ScrollTrigger);
   var intro = document.getElementById('intro');
   var endIntro = function () { intro.classList.add('done'); };
-  setTimeout(endIntro, 1900); intro.addEventListener('click', endIntro); addEventListener('wheel', endIntro, { once: true, passive: true }); addEventListener('touchmove', endIntro, { once: true, passive: true });
+  setTimeout(endIntro, Math.max(300, 1900 - (Date.now() - (window.__introStart || Date.now())))); intro.addEventListener('click', endIntro); addEventListener('wheel', endIntro, { once: true, passive: true }); addEventListener('touchmove', endIntro, { once: true, passive: true });
 
   ScrollTrigger.create({ start: 0, end: 'max', onUpdate: function (s) { bar.style.transform = 'scaleX(' + s.progress + ')'; } });
   gsap.utils.toArray('.ch').forEach(function (sec) {
