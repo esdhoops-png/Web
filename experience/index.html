@@ -117,11 +117,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .motion .intro { display: grid; }
 .intro.done { transform: translateY(-101%); pointer-events: none; }
 .intro-in { display: grid; justify-items: center; gap: 1.4rem; position: relative; padding: 2rem; }
-.intro img { width: clamp(96px, 13vw, 140px); height: auto; animation: introLogo 1s cubic-bezier(.7, 0, .2, 1) both; }
+.intro-logo { --w: clamp(96px, 13vw, 140px); width: var(--w); height: calc(var(--w) * 1.531); background: url(assets/esd-light.png) center / contain no-repeat; animation: introLogo .9s cubic-bezier(.2, .7, .2, 1) both; }
 .intro svg { position: absolute; width: min(92vw, 560px); height: auto; top: 50%; left: 50%; transform: translate(-50%, -50%); }
 .intro circle { fill: none; stroke: var(--sand); stroke-width: 1; stroke-dasharray: 1500; stroke-dashoffset: 1500; animation: introRing 1.6s .1s ease-out forwards; opacity: .6; }
 .intro .tag { animation: introTxt .7s .5s both; }
-@keyframes introLogo { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes introLogo { from { opacity: 0; transform: translateY(12px) scale(.94); } to { opacity: 1; transform: none; } }
 @keyframes introRing { to { stroke-dashoffset: 0; } }
 @keyframes introTxt { from { opacity: 0; transform: translateY(8px); } }
 
@@ -387,7 +387,7 @@ html:not(.motion) .coach-zoom { display: none; }
 <div class="intro" id="intro" aria-hidden="true">
   <svg viewBox="0 0 520 520"><circle cx="260" cy="260" r="230"/></svg>
   <div class="intro-in">
-    <img src="assets/esd-light.png" width="448" height="686" alt="">
+    <div class="intro-logo"></div>
     <p class="tag">ESD Hoops presents<br>International Basketball Experience<br>February — March 2027</p>
   </div>
 </div>
