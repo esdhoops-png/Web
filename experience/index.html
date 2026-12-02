@@ -141,6 +141,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ball-fallback { position: absolute; z-index: 2; width: min(46vh, 60vw); aspect-ratio: 1; border-radius: 50%; right: 12%; top: 50%; transform: translateY(-46%); background: radial-gradient(circle at 34% 28%, #efe2d5, #cbb4a2 55%, #8f7765); }
 
 /* 02 project */
+.ledger { display: block; font-family: var(--display); font-weight: 400; text-transform: uppercase; line-height: .88; font-size: clamp(3.1rem, 11.6vw, 11.5rem); letter-spacing: .005em; }
+.lrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1rem; border-bottom: 1px solid var(--line); padding-block: .1em .04em; }
+.lrow:nth-child(2) { padding-left: 9vw; }
+.lrow:nth-child(3) { padding-left: 18vw; }
+.lrow small { font-family: var(--body); font-size: .6875rem; font-weight: 600; letter-spacing: .24em; line-height: 1.6; text-align: right; padding-bottom: 1.4rem; max-width: 16ch; }
+.project-body { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: end; margin-top: clamp(2.5rem, 6vw, 5rem); }
+.project-photo { aspect-ratio: 4 / 3; }
+.project-lead { font-size: clamp(1.125rem, 1.8vw, 1.4375rem); line-height: 1.4; }
 .project-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: end; }
 .project-fig { position: relative; aspect-ratio: 3 / 4.4; max-width: 420px; width: 100%; justify-self: end; }
 .project-fig .ph { position: absolute; inset: 0; }
@@ -214,12 +222,27 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .slot-note { margin-top: 1.5rem; color: rgba(22, 40, 64, .65); }
 @media (max-width: 899px) { .slots { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 
-.welcome { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; margin-top: clamp(3rem, 8vw, 7rem); }
-.phone { aspect-ratio: 9 / 16; border-radius: 44px; box-shadow: 0 0 0 10px var(--paper), 0 0 0 11px var(--line), 0 50px 70px -50px rgba(19, 38, 56, .9); }
+.arrival { position: relative; background: var(--night); color: var(--cream); overflow: hidden; padding-block: clamp(4rem, 9vw, 8rem); }
+.arrival .chhead { border-color: var(--line-d); }
+.arrival-bg { position: absolute; inset: -8%; opacity: .5; }
+.arrival-bg img { width: 100%; height: 100%; object-fit: cover; filter: blur(46px) saturate(1.2); }
+.arrival-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(11, 15, 21, .25), rgba(11, 15, 21, .9) 75%); }
+.arrival-in { position: relative; }
+.arrival-stage { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: clamp(1rem, 3vw, 3rem); }
+.aw { font-size: clamp(2.8rem, 8.4vw, 8.5rem); }
+.aw.a { text-align: right; }
+.arrival-copy { margin: clamp(2rem, 5vw, 4rem) auto 0; text-align: center; color: rgba(242, 233, 222, .78); }
+.phone { position: relative; width: clamp(250px, 27vw, 400px); aspect-ratio: 9 / 16; border-radius: 40px; overflow: hidden; background: var(--night); box-shadow: 0 0 0 1px rgba(242, 233, 222, .35), 0 0 0 10px rgba(242, 233, 222, .08), 0 60px 90px -40px #000; }
+.vbar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(242, 233, 222, .2); }
+.vbar i { display: block; height: 100%; width: 0; background: var(--sand); }
+.vctl { position: absolute; left: 12px; right: 12px; bottom: 18px; display: flex; justify-content: space-between; gap: .5rem; }
+.vctl button { border: 0; border-radius: 999px; padding: .55rem .95rem; font-size: .6875rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; background: rgba(11, 15, 21, .62); color: var(--cream); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background .2s, color .2s; }
+.vctl button:hover { background: var(--cream); color: var(--navy); }
+.vctl [aria-pressed="true"] .off, .vctl [aria-pressed="false"] .on { display: none; }
+.welcome { display: none; }
 .phone video { width: 100%; height: 100%; object-fit: cover; display: block; }
-.phone::after { display: none; }
 .welcome-h { font-size: clamp(2.6rem, 7vw, 6.5rem); margin-top: 1rem; }
-@media (max-width: 899px) { .welcome { grid-template-columns: minmax(0, 1fr); } .phone { max-width: 280px; } }
+@media (max-width: 899px) { .arrival-stage { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; } .aw.a { text-align: center; } .aw br { display: none; } .lrow { grid-template-columns: minmax(0, 1fr); gap: 0; } .lrow small { text-align: left; padding-bottom: .9rem; max-width: none; } .lrow:nth-child(2) { padding-left: 5vw; } .lrow:nth-child(3) { padding-left: 10vw; } .project-body { grid-template-columns: minmax(0, 1fr); } }
 
 /* 07 island */
 .island { overflow: hidden; }
@@ -271,6 +294,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .env-card .ph { aspect-ratio: 5 / 4; }
 .env-card .h3 { margin-top: 1rem; }
 .env-card p { margin-top: .4rem; color: rgba(22, 40, 64, .75); max-width: 44ch; }
+
+.support { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: clamp(12px, 1.6vw, 20px); }
+.sup { background: var(--paper); border-radius: 30px; padding: clamp(1.25rem, 2.4vw, 2rem); min-width: 0; display: grid; gap: 2.5rem; align-content: space-between; }
+.sup .tag { color: var(--stone); }
+.sup .h3 { font-size: clamp(1.75rem, 2.8vw, 2.5rem); }
+.sup p { margin-top: .5rem; color: rgba(22, 40, 64, .75); font-size: .9375rem; }
 
 /* 11 mindset */
 .mind-stage { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; display: grid; place-items: center; }
@@ -385,21 +414,17 @@ html:not(.motion) .coach-zoom { display: none; }
 <section class="ch sandbg pad" id="project" data-theme="light" data-chapter="02 — The Project">
   <div class="wrap">
     <div class="chhead tag"><span>02 — The Project</span><span data-es="Febrero — Marzo 2027">February — March 2027</span></div>
-    <div class="project-grid">
+    <h2 class="ledger">
+      <span class="lrow"><span class="ln"><span>20 Players.</span></span><small data-es="De todo el mundo">From around the world</small></span>
+      <span class="lrow"><span class="ln"><span>One Island.</span></span><small data-es="Islas Canarias — España">Canary Islands — Spain</small></span>
+      <span class="lrow"><span class="ln"><span>One Mission.</span></span><small data-es="Dos meses de trabajo">Two months of work</small></span>
+    </h2>
+    <div class="project-body">
+      <figure class="ph warm r40 project-photo"><img data-par src="assets/huddle-wide.webp" width="1333" height="1000" alt="Players gathered around the coach during an ESD Hoops session" style="object-position:50% 60%"></figure>
       <div>
-        <h2 class="h2"><span class="ln"><span>20 Players.</span></span><span class="ln"><span>One Island.</span></span><span class="ln"><span>One Mission.</span></span></h2>
-        <p class="copy rv" style="margin-top:2.5rem" data-es="Durante febrero y marzo, ESD HOOPS reunirá a 20 jugadores de baloncesto procedentes de diferentes partes del mundo para vivir una experiencia internacional centrada en el desarrollo deportivo, el rendimiento y la cultura del baloncesto.">This February and March, ESD HOOPS brings together 20 basketball players from around the world for an international training experience focused on player development, performance and basketball culture.</p>
+        <p class="copy project-lead rv" data-es="Durante febrero y marzo, ESD HOOPS reunirá a 20 jugadores de baloncesto procedentes de diferentes partes del mundo para vivir una experiencia internacional centrada en el desarrollo deportivo, el rendimiento y la cultura del baloncesto.">This February and March, ESD HOOPS brings together 20 basketball players from around the world for an international training experience focused on player development, performance and basketball culture.</p>
         <p class="copy rv" data-es="Dirigido por Vincenzo Esposito y el equipo de ESD HOOPS, el proyecto crea un entorno en el que los jugadores podrán trabajar en su juego, superar sus propios límites y conectar a través del baloncesto.">Led by Vincenzo Esposito and the ESD HOOPS team, the project creates an environment where players can work on their game, challenge themselves and connect through basketball.</p>
       </div>
-      <figure class="project-fig">
-        <svg class="court draw" viewBox="0 0 600 420" aria-hidden="true"><rect x="10" y="10" width="580" height="400"/><rect x="220" y="10" width="160" height="190"/><circle cx="300" cy="200" r="60"/><path d="M70 10 V120 A240 240 0 0 0 530 120 V10"/><circle cx="300" cy="410" r="70"/></svg>
-        <div class="ph warm oval"><img data-par src="assets/huddle-tall.webp" width="666" height="720" alt="Players gathered around the coach during an ESD Hoops session"></div>
-      </figure>
-    </div>
-    <div class="counters">
-      <div class="counter"><p class="num" data-count="20">20</p><span class="tag" data-es="Jugadores internacionales">International players</span></div>
-      <div class="counter"><p class="num" data-count="2">02</p><span class="tag" data-es="Meses">Months</span></div>
-      <div class="counter"><p class="num" data-count="1">01</p><span class="tag" data-es="Misión compartida">Shared mission</span></div>
     </div>
   </div>
 </section>
@@ -447,7 +472,7 @@ html:not(.motion) .coach-zoom { display: none; }
         <div class="profile-meta"><h3 class="h3">Vincenzo Esposito</h3><p class="tag" style="text-align:right">01<br><span data-es="Entrenador principal">Head coach</span></p></div>
       </article>
       <article class="profile rv">
-        <div class="ph warm r40"><img data-par src="assets/julio.webp" width="1120" height="1400" alt="Julio Arocha, ESD Hoops project lead, refereeing a game" loading="lazy" style="object-position:62% 45%"></div>
+        <div class="ph warm r40"><img data-par src="assets/lead.webp" width="933" height="1400" alt="Julio Arocha, ESD Hoops project lead, on court during a training session" loading="lazy" style="object-position:50% 30%"></div>
         <div class="profile-meta"><h3 class="h3" id="leadName">Julio Arocha</h3><p class="tag" style="text-align:right">02<br><span id="leadRole" data-es="Responsable del proyecto">Project lead</span></p></div>
       </article>
     </div>
@@ -469,9 +494,9 @@ html:not(.motion) .coach-zoom { display: none; }
 </section>
 
 <!-- 06 GLOBAL -->
-<section class="ch creambg pad" id="global" data-theme="light" data-chapter="06 — Global Talent" style="overflow:hidden">
+<section class="ch creambg" id="global" data-theme="light" data-chapter="06 — Global Talent" style="overflow:hidden">
   <p class="num big20" aria-hidden="true">20</p>
-  <div class="wrap" style="position:relative">
+  <div class="wrap pad" style="position:relative">
     <div class="chhead tag"><span>06 — Global Talent</span><span data-es="Un idioma común: el baloncesto">One shared language: basketball</span></div>
     <div class="global-grid">
       <div>
@@ -480,16 +505,25 @@ html:not(.motion) .coach-zoom { display: none; }
       </div>
       <svg class="globe" id="globe" viewBox="0 0 600 600" role="img" aria-label="Lines from around the world meeting at the Canary Islands"></svg>
     </div>
-    <div class="welcome">
-      <div class="phone ph rv"><video id="welcomeVid" muted loop playsinline preload="metadata" poster="assets/arrival.webp" aria-label="An Italian squad arriving in Gran Canaria and being welcomed by the ESD Hoops team"><source src="assets/arrival.mp4" type="video/mp4"></video></div>
-      <div>
-        <p class="tag rv" data-es="Presencia internacional — Italia → Gran Canaria">International presence — Italy → Gran Canaria</p>
-        <h3 class="h2 welcome-h"><span class="ln"><span>Welcomed</span></span><span class="ln"><span>from Day One.</span></span></h3>
-        <p class="copy rv" style="margin-top:1.5rem" data-es="El equipo de ESD Hoops recibe a los jugadores en el aeropuerto y los acompaña desde que aterrizan. En el vídeo, una expedición italiana a su llegada a Gran Canaria con ESD Hoops.">The ESD Hoops team meets players at the airport and stays with them from the moment they land. In the video, an Italian squad arrives in Gran Canaria with ESD Hoops.</p>
+  </div>
+  <div class="arrival" id="arrival">
+    <div class="arrival-bg" aria-hidden="true"><img src="assets/arrival.webp" alt="" loading="lazy"></div>
+    <div class="wrap arrival-in">
+      <div class="chhead tag"><span data-es="Presencia internacional">International presence</span><span>Italy → Gran Canaria</span></div>
+      <div class="arrival-stage">
+        <p class="mega aw a">Welcomed</p>
+        <div class="phone">
+          <video id="welcomeVid" muted loop playsinline preload="metadata" poster="assets/arrival.webp" aria-label="An Italian squad arriving in Gran Canaria and being welcomed by the ESD Hoops team"><source src="assets/arrival.mp4" type="video/mp4"></video>
+          <div class="vbar" aria-hidden="true"><i id="vBar"></i></div>
+          <div class="vctl">
+            <button type="button" id="vPlay" aria-pressed="true"><span class="on" data-es="Pausa">Pause</span><span class="off" data-es="Reproducir">Play</span></button>
+            <button type="button" id="vSound" aria-pressed="false"><span class="off" data-es="Activar sonido">Sound on</span><span class="on" data-es="Silenciar">Mute</span></button>
+          </div>
+        </div>
+        <p class="mega aw b">from <br>Day One.</p>
       </div>
+      <p class="copy arrival-copy rv" data-es="El equipo de ESD Hoops recibe a los jugadores en el aeropuerto y los acompaña desde que aterrizan. En el vídeo, una expedición italiana a su llegada a Gran Canaria con ESD Hoops.">The ESD Hoops team meets players at the airport and stays with them from the moment they land. In the video, an Italian squad arrives in Gran Canaria with ESD Hoops.</p>
     </div>
-    <ol class="slots" id="slots"></ol>
-    <p class="tag slot-note" data-es="Los perfiles de los jugadores se publicarán cuando estén confirmados">Player profiles will be published once confirmed</p>
   </div>
 </section>
 
@@ -564,6 +598,8 @@ html:not(.motion) .coach-zoom { display: none; }
     <div class="chhead tag"><span>10 — The Environment</span><span data-es="Islas Canarias — España">Canary Islands — Spain</span></div>
     <h2 class="h2"><span class="ln"><span>Designed</span></span><span class="ln"><span>for Development.</span></span></h2>
     <div class="env" id="env"></div>
+    <div class="chhead tag" style="margin-top:clamp(3rem,7vw,6rem)"><span data-es="Apoyo al jugador">Player support</span><span data-es="Incluido en la experiencia">Included in the experience</span></div>
+    <div class="support" id="support"></div>
   </div>
 </section>
 
@@ -624,7 +660,6 @@ html:not(.motion) .coach-zoom { display: none; }
 var CONFIG = {
   contactEmail: 'info@esdhoops.com',
   lead: { name: 'Julio Arocha', role: null },            // e.g. { name: 'Name Surname', role: { en: 'Founder', es: 'Fundador' } }
-  players: new Array(20).fill(null),           // later: { name, country, age, position, height, club, photo }
   work: [
     { n: '01', t: 'Skill Development', en: 'Technical fundamentals and individual resources.', es: 'Desarrollo de fundamentos técnicos y recursos individuales.', img: 'assets/drill.webp', pos: '48% 45%', zoom: 1.5 },
     { n: '02', t: 'Game IQ', en: 'Reading the game and decision making.', es: 'Lectura del juego y toma de decisiones.', img: 'assets/huddle-wide.webp', pos: '45% 55%', zoom: 1.3 },
@@ -644,11 +679,15 @@ var CONFIG = {
   environment: [   // only confirmed: true modules are shown
     { confirmed: true, t: { en: 'Basketball facilities', es: 'Instalaciones de baloncesto' }, d: { en: 'Indoor courts where the ESD Hoops sessions take place.', es: 'Pistas cubiertas donde se desarrollan las sesiones de ESD Hoops.' }, img: 'assets/gym.webp', pos: '50% 70%' },
     { confirmed: true, t: { en: 'Training environment', es: 'Entorno de entrenamiento' }, d: { en: 'On-court work led directly by the coaching staff.', es: 'Trabajo en pista dirigido directamente por el cuerpo técnico.' }, img: 'assets/banner.webp', pos: '55% 48%' },
-    { confirmed: false, t: { en: 'Player support', es: 'Apoyo al jugador' } },
     { confirmed: false, t: { en: 'Performance facilities', es: 'Instalaciones de rendimiento' } },
     { confirmed: false, t: { en: 'Accommodation', es: 'Alojamiento' } },
-    { confirmed: false, t: { en: 'Recovery', es: 'Recuperación' } },
     { confirmed: false, t: { en: 'Logistics', es: 'Logística' } }
+  ],
+  support: [   // confirmed player services
+    { t: { en: 'Physiotherapy', es: 'Fisioterapia' }, d: { en: 'Physiotherapy care for players during the experience.', es: 'Atención de fisioterapia para los jugadores durante la experiencia.' } },
+    { t: { en: 'Media sessions', es: 'Sesiones de media' }, d: { en: 'Dedicated media sessions for every player.', es: 'Sesiones de media para cada jugador.' } },
+    { t: { en: 'Nutrition', es: 'Nutrición' }, d: { en: 'Nutrition guidance focused on performance.', es: 'Asesoramiento nutricional orientado al rendimiento.' } },
+    { t: { en: 'Psychology', es: 'Psicología' }, d: { en: 'Sports psychology support.', es: 'Apoyo de psicología deportiva.' } }
   ],
   partners: { official: [], supporting: [], institutional: [] }   // add { name, logo } when confirmed
 };
@@ -662,10 +701,9 @@ var CONFIG = {
     var disc = w.img ? '<img src="' + w.img + '" alt="" loading="lazy" style="object-position:' + w.pos + ';transform:scale(' + w.zoom + ');transform-origin:' + w.pos + '">' : '<span class="num">' + w.n + '</span>';
     track.appendChild(el('article', 'wcard', '<div class="wdisc">' + disc + '</div><span class="tag">' + w.n + ' / 06</span><h3 class="h3">' + esc(w.t) + '</h3><p data-es="' + esc(w.es) + '">' + esc(w.en) + '</p>'));
   });
-  var slots = document.getElementById('slots');
-  CONFIG.players.forEach(function (p, i) {
-    var n = ('0' + (i + 1)).slice(-2);
-    slots.appendChild(el('li', 'slot', '<i></i><b>' + n + '</b>'));
+  var sup = document.getElementById('support');
+  CONFIG.support.forEach(function (m, i) {
+    sup.appendChild(el('article', 'sup rv', '<span class="tag">0' + (i + 1) + ' / 0' + CONFIG.support.length + '</span><div><h3 class="h3" data-es="' + esc(m.t.es) + '">' + esc(m.t.en) + '</h3><p data-es="' + esc(m.d.es) + '">' + esc(m.d.en) + '</p></div>'));
   });
   var tl = document.getElementById('timeline');
   CONFIG.program.forEach(function (p, i) {
@@ -778,7 +816,17 @@ function makeBall(canvas, opts) {
   var ball1 = makeBall(document.getElementById('ball1'), { z: 8.2, x: 1.15, y: -.1, py: -1.05, idle: !reduce });
   makeBall(document.getElementById('ball2'), { z: 4.6, idle: !reduce });
   var vid = document.getElementById('welcomeVid');
-  if (vid) { if (reduce || !('IntersectionObserver' in window)) vid.controls = true; else new IntersectionObserver(function (es) { if (es[0].isIntersecting) { var p = vid.play(); if (p && p.catch) p.catch(function () { vid.controls = true; }); } else vid.pause(); }, { threshold: .35 }).observe(vid); }
+  if (vid) {
+    var vPlay = document.getElementById('vPlay'), vSound = document.getElementById('vSound'), vBar = document.getElementById('vBar'), userPaused = reduce;
+    var sync = function () { vPlay.setAttribute('aria-pressed', String(!vid.paused)); vSound.setAttribute('aria-pressed', String(!vid.muted)); };
+    var tryPlay = function () { var p = vid.play(); if (p && p.catch) p.catch(function () {}); };
+    vPlay.addEventListener('click', function () { if (vid.paused) { userPaused = false; tryPlay(); } else { userPaused = true; vid.pause(); } });
+    vSound.addEventListener('click', function () { vid.muted = !vid.muted; if (!vid.muted && vid.paused) { userPaused = false; tryPlay(); } sync(); });
+    vid.addEventListener('play', sync); vid.addEventListener('pause', sync);
+    vid.addEventListener('timeupdate', function () { if (vid.duration) vBar.style.width = (vid.currentTime / vid.duration * 100) + '%'; });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting) { if (!userPaused) tryPlay(); } else { vid.pause(); } }, { threshold: .35 }).observe(vid);
+    sync();
+  }
   if (!ball1) { var fb = document.createElement('div'); fb.className = 'ball-fallback'; document.querySelector('.hero-pin').appendChild(fb); document.getElementById('ball1').style.display = 'none'; }
 
   var nav = document.getElementById('nav'), chap = document.getElementById('chapter'), bar = document.getElementById('progress');
@@ -832,8 +880,11 @@ function makeBall(canvas, opts) {
   var arcs = document.querySelectorAll('#globe path.arc');
   arcs.forEach(function (p) { var l = p.getTotalLength(); p.style.strokeDasharray = l; p.style.strokeDashoffset = l; });
   gsap.to(arcs, { strokeDashoffset: 0, ease: 'none', stagger: .03, scrollTrigger: { trigger: '#globe', start: 'top 80%', end: 'center 40%', scrub: 1 } });
-  gsap.from('.slot', { scale: .4, autoAlpha: 0, duration: .6, stagger: .03, ease: 'back.out(1.4)', scrollTrigger: { trigger: '#slots', start: 'top 88%' } });
-  gsap.fromTo('.big20', { yPercent: 12 }, { yPercent: -12, ease: 'none', scrollTrigger: { trigger: '#global', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.fromTo('.phone', { scale: .72, rotate: -5 }, { scale: 1, rotate: 0, ease: 'none', scrollTrigger: { trigger: '.arrival-stage', start: 'top 95%', end: 'center 55%', scrub: 1 } });
+  gsap.fromTo('.aw.a', { xPercent: 30, autoAlpha: 0 }, { xPercent: 0, autoAlpha: 1, ease: 'none', scrollTrigger: { trigger: '.arrival-stage', start: 'top 80%', end: 'center 55%', scrub: 1 } });
+  gsap.fromTo('.aw.b', { xPercent: -30, autoAlpha: 0 }, { xPercent: 0, autoAlpha: 1, ease: 'none', scrollTrigger: { trigger: '.arrival-stage', start: 'top 80%', end: 'center 55%', scrub: 1 } });
+  gsap.fromTo('.arrival-bg img', { scale: 1.3 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.arrival', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.fromTo('.big20', { yPercent: 12 }, { yPercent: -12, ease: 'none', scrollTrigger: { trigger: '.global-grid', start: 'top bottom', end: 'bottom top', scrub: true } });
   gsap.fromTo('#railFill', { scaleX: 0, scaleY: 0 }, { scaleX: 1, scaleY: 1, ease: 'none', scrollTrigger: { trigger: '#timeline', start: 'top 80%', end: 'bottom 55%', scrub: 1 } });
   gsap.from('.tl-item', { y: 24, autoAlpha: 0, stagger: .1, duration: .7, scrollTrigger: { trigger: '#timeline', start: 'top 80%' } });
 
