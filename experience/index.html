@@ -698,7 +698,6 @@ html:not(.motion) .coach-zoom { display: none; }
     <div class="btns rv">
       <a class="btn fill" id="btnContact" href="mailto:info@esdhoops.com" data-es="Contactar con ESD Hoops">Contact ESD Hoops</a>
       <a class="btn" id="btnPartner" href="mailto:info@esdhoops.com?subject=Partnership%20inquiry%20%E2%80%94%20International%20Basketball%20Experience%202027" data-es="Colaboraciones">Partnership inquiries</a>
-      <button type="button" class="btn" id="btnPdf" data-es="Descargar dossier">Download dossier</button>
     </div>
     <p class="mailline" id="mailLine">info@esdhoops.com</p>
     <div class="sign tag"><span>ESD Hoops × KGM</span><span>Train Beyond Borders</span><span>© 2027 ESD Hoops</span></div>
@@ -807,11 +806,6 @@ var CONFIG = {
   function closeMenu() { links.classList.remove('open'); nav.classList.remove('menu-open'); mb.setAttribute('aria-expanded', 'false'); }
   mb.addEventListener('click', function () { var o = links.classList.toggle('open'); nav.classList.toggle('menu-open', o); mb.setAttribute('aria-expanded', o); });
   links.addEventListener('click', function (e) { if (e.target.tagName === 'A') closeMenu(); });
-
-  var pdf = document.getElementById('btnPdf');
-  var framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
-  if (framed) pdf.hidden = true;   // printing is unavailable inside an embedded preview
-  pdf.addEventListener('click', function () { window.print(); });
 })();
 
 /* ============ LEATHER BALL (three.js) ============ */
