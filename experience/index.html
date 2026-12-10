@@ -1,14 +1,14 @@
-<!DOCTYPE html>
-<html lang="es">
+<!doctype html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ESD Hoops — International Basketball Experience 2027</title>
-<meta name="description" content="ESD Hoops International Basketball Experience 2027: 20 plazas por semana para jugadores de todo el mundo, mayo y junio en Gran Canaria con Vincenzo Esposito.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{background:#162840}</style>
+<meta name="description" content="20 international players, one island, one mission. A basketball development experience in the Canary Islands led by Vincenzo Esposito and the ESD Hoops team. May – June 2027. Main partner: KGM.">
 <meta name="theme-color" content="#162840">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ESD Hoops — International Basketball Experience 2027">
-<meta property="og:description" content="20 plazas por semana para jugadores de todo el mundo. Una experiencia internacional de baloncesto en Gran Canaria con Vincenzo Esposito y el equipo de ESD Hoops. Mayo y junio de 2027.">
+<meta property="og:description" content="20 international players, one island, one mission. A basketball development experience in the Canary Islands led by Vincenzo Esposito and the ESD Hoops team. May – June 2027. Main partner: KGM.">
 <meta property="og:url" content="https://esdhoops.com/experience/">
 <meta property="og:image" content="https://esdhoops.com/experience/assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,6 +17,7 @@
 <link rel="icon" href="assets/esd-dark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>ESD Hoops — International Basketball Experience 2027</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: a scroll film in chapters. Each chapter is a full-bleed scene in navy, sand or cream; monumental condensed headlines, small tracked labels, real photographs in ovals and rounded frames, one leather ball as the recurring object. Single committed brand look (ESD Hoops navy + sand). */
@@ -43,6 +44,7 @@ body { margin: 0; background: var(--cream); color: var(--navy); font-family: var
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 img { display: block; max-width: 100%; }
+img[src*="esd-"] { height: auto !important; aspect-ratio: 448 / 686; object-fit: contain; align-self: center; flex: none; }
 a { color: inherit; }
 button { font: inherit; color: inherit; cursor: pointer; }
 .grain { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .09; mix-blend-mode: multiply;
@@ -113,14 +115,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* 00 intro */
 .intro { position: fixed; inset: 0; z-index: 100; background: var(--navy); color: var(--cream); display: none; place-items: center; text-align: center; transition: transform .9s cubic-bezier(.7, 0, .2, 1); }
-.motion .intro { display: grid; }
+.js .intro { display: grid; }
+@media (prefers-reduced-motion: reduce) { .js .intro { display: none; } }
 .intro.done { transform: translateY(-101%); pointer-events: none; }
 .intro-in { display: grid; justify-items: center; gap: 1.4rem; position: relative; padding: 2rem; }
-.intro img { width: clamp(90px, 14vw, 150px); animation: introLogo 1s cubic-bezier(.7, 0, .2, 1) both; }
-.intro svg { position: absolute; width: min(78vw, 520px); height: auto; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.intro-logo { --w: clamp(96px, 13vw, 140px); width: var(--w); height: calc(var(--w) * 1.531); background: url(assets/esd-light.png) center / contain no-repeat; animation: introLogo .9s cubic-bezier(.2, .7, .2, 1) both; }
+.intro svg { position: absolute; width: min(92vw, 560px); height: auto; top: 50%; left: 50%; transform: translate(-50%, -50%); }
 .intro circle { fill: none; stroke: var(--sand); stroke-width: 1; stroke-dasharray: 1500; stroke-dashoffset: 1500; animation: introRing 1.6s .1s ease-out forwards; opacity: .6; }
 .intro .tag { animation: introTxt .7s .5s both; }
-@keyframes introLogo { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes introLogo { from { opacity: 0; transform: translateY(12px) scale(.94); } to { opacity: 1; transform: none; } }
 @keyframes introRing { to { stroke-dashoffset: 0; } }
 @keyframes introTxt { from { opacity: 0; transform: translateY(8px); } }
 
@@ -375,20 +378,6 @@ html:not(.motion) .coach-zoom { display: none; }
   .words .mega, .mind-words .mega { grid-area: auto; opacity: 1 !important; font-size: 22mm; }
   .coach-zoom { display: none; }
 }
-html, body { overflow-x: clip; }
-.intro img { height: auto; }
-@media (min-width: 900px) { .hero-title { font-size: min(17.5vw, 25vh, 17rem); } }
-.btn.navy { border-color: var(--navy); color: var(--navy); }
-.btn.navy:hover { background: var(--navy); color: var(--cream); }
-.btn.navy.fill { background: var(--navy); color: var(--cream); }
-.btn.navy.fill:hover { background: var(--navy-deep); border-color: var(--navy-deep); }
-.cta-row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: clamp(2rem, 4vw, 3rem); }
-.school-grid { margin-top: clamp(2.5rem, 6vw, 5rem); }
-.campus-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
-.campus-grid .facts { margin-top: 2rem; }
-.note { margin-top: 1.5rem; color: var(--sand); }
-@media (max-width: 899px) { .campus-grid { grid-template-columns: 1fr; } }
-
 .prices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: clamp(12px, 1.6vw, 20px); margin-top: clamp(2rem, 5vw, 4rem); }
 .price { border: 1px solid var(--line-d); border-radius: 30px; padding: clamp(1.25rem, 2.4vw, 2rem); display: grid; gap: 2.25rem; align-content: space-between; min-width: 0; }
 .price .tag { color: var(--sand); }
@@ -398,219 +387,320 @@ html, body { overflow-x: clip; }
 .price.full .tag { color: var(--navy); }
 .price.full .per { color: rgba(22, 40, 64, .78); }
 .incl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0 2.5rem; margin-top: clamp(2rem, 5vw, 4rem); }
-.incl .fact { grid-template-columns: 2.5rem minmax(0, 1fr); }
+.pnote { margin-top: 1.5rem; color: var(--sand); }
 </style>
 </head>
 <body>
 
+
 <div class="grain" aria-hidden="true"></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
+<script>document.documentElement.classList.add('js'); window.__introStart = Date.now(); setTimeout(function () { var i = document.getElementById('intro'); if (i) i.classList.add('done'); }, 4000);</script>
 <div class="intro" id="intro" aria-hidden="true">
   <svg viewBox="0 0 520 520"><circle cx="260" cy="260" r="230"/></svg>
   <div class="intro-in">
-    <img src="assets/esd-light.png" width="448" height="686" alt="">
-    <p class="tag">ESD Hoops<br>International Basketball Experience<br>Todo el mundo → Gran Canaria</p>
+    <div class="intro-logo"></div>
+    <p class="tag">ESD Hoops presents<br>International Basketball Experience<br>May — June 2027</p>
   </div>
 </div>
 
-<nav class="nav" id="nav" aria-label="Principal">
+<nav class="nav" id="nav" aria-label="Main">
   <a class="nav-logo" href="#top" aria-label="ESD Hoops"><img class="d" src="assets/esd-dark.png" width="448" height="686" alt=""><img class="l" src="assets/esd-light.png" width="448" height="686" alt=""></a>
   <div class="nav-links" id="navLinks">
-    <a href="#proyecto">El proyecto</a>
-    <a href="#coach">Entrenador</a>
-    <a href="#trabajo">Entrenamiento</a>
-    <a href="#incluye">Qué incluye</a>
-    <a href="#mundo">Todo el mundo</a>
-    <a href="#contacto">Contacto</a>
+    <a href="#project" data-es="El proyecto">The Project</a>
+    <a href="#team" data-es="El equipo">The Team</a>
+    <a href="#training" data-es="Entrenamiento">Training</a>
+    <a href="#island" data-es="La isla">The Island</a>
+    <a href="#kgm">KGM</a>
+    <a href="#pricing" data-es="Precios">Pricing</a>
+    <a href="#partners" data-es="Colaboradores">Partners</a>
+    <a href="#contact" data-es="Contacto">Contact</a>
   </div>
   <div class="nav-right">
-    <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" id="langEs" aria-pressed="true">ES</button><button type="button" id="langEn" aria-pressed="false">EN</button></div>
-    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menú</button>
+    <div class="lang" role="group" aria-label="Language"><button type="button" id="langEn" aria-pressed="true">EN</button><button type="button" id="langEs" aria-pressed="false">ES</button></div>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
   </div>
 </nav>
-<p class="chapter tag" id="chapter" aria-hidden="true">01 — Dosier</p>
+<p class="chapter tag" id="chapter" aria-hidden="true">01 — The Hero</p>
 
 <main>
 
-<section class="ch hero" id="top" data-theme="light" data-chapter="01 — Dosier">
+<!-- 01 HERO -->
+<section class="ch hero" id="top" data-theme="light" data-chapter="01 — The Hero">
   <div class="hero-pin">
     <p class="hero-tags tl tag">ESD Hoops<br>International Basketball Experience</p>
-    <p class="hero-tags tr tag">Todo el mundo → Gran Canaria</p>
+    <p class="hero-tags tr tag" data-es="Mayo — Junio 2027">May — June 2027</p>
     <h1 class="mega hero-title"><span class="hl">Train</span><span class="hl">Beyond</span><span class="hl">Borders.</span></h1>
     <canvas id="ball1" aria-hidden="true"></canvas>
-    <p class="hero-tags bl tag">Mayo — junio 2027<br>20 jugadores internacionales</p>
-    <p class="hero-tags br tag"><span>Main partner</span> — <span class="kgm">KGM</span></p>
-    <p class="scrollcue tag"><span>Desliza para explorar</span><i></i></p>
+    <p class="hero-tags bl tag" data-es="20 jugadores internacionales&lt;br&gt;Islas Canarias — España">20 international players<br>Canary Islands — Spain</p>
+    <p class="hero-tags br tag"><span data-es="Colaborador principal">Main partner</span> — <span class="kgm">KGM</span></p>
+    <p class="scrollcue tag"><span data-es="Desliza para explorar">Scroll to explore</span><i></i></p>
   </div>
 </section>
 
-<section class="ch sandbg pad" id="proyecto" data-theme="light" data-chapter="02 — The Project">
+<!-- 02 PROJECT -->
+<section class="ch sandbg pad" id="project" data-theme="light" data-chapter="02 — The Project">
   <div class="wrap">
-    <div class="chhead tag"><span>02 — The Project</span><span>Mayo — junio 2027</span></div>
+    <div class="chhead tag"><span>02 — The Project</span><span data-es="Mayo — Junio 2027">May — June 2027</span></div>
     <h2 class="ledger">
-      <span class="lrow"><span class="ln"><span>20 Players.</span></span><small>De todo el mundo</small></span>
-      <span class="lrow"><span class="ln"><span>One Island.</span></span><small>Gran Canaria — España</small></span>
-      <span class="lrow"><span class="ln"><span>One Mission.</span></span><small>De una a ocho semanas</small></span>
+      <span class="lrow"><span class="ln"><span>20 Players.</span></span><small data-es="De todo el mundo">From around the world</small></span>
+      <span class="lrow"><span class="ln"><span>One Island.</span></span><small data-es="Islas Canarias — España">Canary Islands — Spain</small></span>
+      <span class="lrow"><span class="ln"><span>One Mission.</span></span><small data-es="De una a ocho semanas">From one to eight weeks</small></span>
     </h2>
     <div class="project-body">
-      <figure class="ph warm r40 project-photo"><img data-par src="assets/huddle-wide.webp" width="1333" height="1000" alt="Jugadores reunidos alrededor del entrenador durante una sesión de ESD Hoops" style="object-position:50% 60%"></figure>
+      <figure class="ph warm r40 project-photo"><img data-par src="assets/huddle-wide.webp" width="1333" height="1000" alt="Players gathered around the coach during an ESD Hoops session" style="object-position:50% 60%"></figure>
       <div>
-        <p class="copy project-lead rv">Durante mayo y junio de 2027, ESD Hoops reúne en Gran Canaria a 20 jugadores de baloncesto de distintos países para una experiencia internacional de entrenamiento.</p>
-        <p class="copy rv">Dirigido por Vincenzo Esposito y el equipo de ESD Hoops, el proyecto crea un entorno en el que los jugadores trabajan su juego, se ponen a prueba y conectan a través del baloncesto.</p>
-        <p class="copy rv">Cada jugador elige cuántas semanas se queda: desde una hasta las ocho del programa completo.</p>
+        <p class="copy project-lead rv" data-es="Durante mayo y junio, ESD HOOPS reunirá a 20 jugadores de baloncesto procedentes de diferentes partes del mundo para vivir una experiencia internacional centrada en el desarrollo deportivo, el rendimiento y la cultura del baloncesto.">This May and June, ESD HOOPS brings together 20 basketball players from around the world for an international training experience focused on player development, performance and basketball culture.</p>
+        <p class="copy rv" data-es="Dirigido por Vincenzo Esposito y el equipo de ESD HOOPS, el proyecto crea un entorno en el que los jugadores podrán trabajar en su juego, superar sus propios límites y conectar a través del baloncesto.">Led by Vincenzo Esposito and the ESD HOOPS team, the project creates an environment where players can work on their game, challenge themselves and connect through basketball.</p>
+        <p class="copy rv" data-es="Cada jugador elige cuántas semanas se queda: desde una hasta las ocho del programa completo.">Each player chooses how many weeks to stay: from one up to the eight weeks of the full programme.</p>
       </div>
     </div>
   </div>
 </section>
 
+<!-- 03 COACH -->
 <section class="ch dark" id="coach" data-theme="dark" data-chapter="03 — The Coach">
   <div class="coach-stage">
     <div class="coach-name" aria-hidden="true"><p class="mega a">Vincenzo</p><p class="mega b">Esposito.</p></div>
     <div class="coach-photo">
-      <div class="ph warm"><img src="assets/coach.webp" width="933" height="1400" alt="Vincenzo Esposito dirigiendo un entrenamiento" loading="lazy" style="object-position:50% 40%"></div>
+      <div class="ph warm"><img src="assets/coach.webp" width="933" height="1400" alt="Vincenzo Esposito directing a training session" loading="lazy" style="object-position:50% 40%"></div>
       <div class="coach-zoom" aria-hidden="true"><img src="assets/coach-shot.webp" width="933" height="1400" alt="" loading="lazy"></div>
     </div>
     <p class="coach-label tag">03 — The Coach</p>
-    <p class="coach-label2 tag">Head coach</p>
+    <p class="coach-label2 tag" data-es="Entrenador principal">Head coach</p>
   </div>
   <div class="wrap pad">
     <div class="coach-body">
       <div>
         <h2 class="h3 rv" style="font-size:clamp(2rem,4.6vw,4rem)">Vincenzo Esposito</h2>
-        <p class="tag rv" style="margin-top:.75rem;color:var(--sand)">Head coach</p>
+        <p class="tag rv" style="margin-top:.75rem;color:var(--sand)" data-es="Entrenador principal">Head coach</p>
       </div>
       <div>
-        <p class="copy rv" style="font-size:clamp(1.25rem,2.2vw,1.75rem);line-height:1.3">Experiencia. Conocimiento. Pasión por el juego.</p>
-        <p class="copy rv" style="margin-top:1.25rem;color:rgba(242,233,222,.78)">Exjugador y entrenador profesional, Vincenzo Esposito dirige el trabajo de pista de la experiencia.</p>
+        <p class="copy rv" style="font-size:clamp(1.25rem,2.2vw,1.75rem);line-height:1.3" data-es="Experiencia. Conocimiento. Pasión por el juego.">Experience. Knowledge. Passion for the game.</p>
+        <p class="copy rv" style="margin-top:1.25rem;color:rgba(242,233,222,.78)" data-es="Vincenzo Esposito lidera la experiencia de desarrollo deportivo, aportando su perspectiva como exjugador profesional y entrenador al proyecto ESD HOOPS.">Vincenzo Esposito leads the basketball development experience, bringing his perspective as a former professional player and coach to the ESD HOOPS project.</p>
         <div class="facts rv" style="margin-top:2.5rem">
-          <div class="fact"><span class="tag">01</span><div><h3 class="h3" style="font-size:1.375rem">Primer italiano en anotar en un partido de la NBA</h3><p>Disputó 30 partidos en la NBA con los Toronto Raptors.</p></div></div>
-          <div class="fact"><span class="tag">02</span><div><h3 class="h3" style="font-size:1.375rem">Entrenador del Año de la liga italiana, 2017</h3><p>Lo logró como entrenador de Pistoia.</p></div></div>
-          <div class="fact"><span class="tag">03</span><div><h3 class="h3" style="font-size:1.375rem">Entrenador en la máxima categoría</h3><p>Pistoia, Dinamo Sassari y Brescia están entre los equipos que ha dirigido.</p></div></div>
+          <div class="fact"><span class="tag">01</span><div><h3 class="h3" style="font-size:1.375rem" data-es="Primer italiano en anotar en un partido de la NBA">First Italian to score in an NBA game</h3><p data-es="Disputó 30 partidos en la NBA con los Toronto Raptors.">He played 30 NBA games with the Toronto Raptors.</p></div></div>
+          <div class="fact"><span class="tag">02</span><div><h3 class="h3" style="font-size:1.375rem" data-es="Entrenador del Año de la liga italiana, 2017">Italian League Coach of the Year, 2017</h3><p data-es="Lo logró como entrenador de Pistoia.">Earned as head coach of Pistoia.</p></div></div>
+          <div class="fact"><span class="tag">03</span><div><h3 class="h3" style="font-size:1.375rem" data-es="Entrenador en la máxima categoría">Head coach at the top level</h3><p data-es="Pistoia, Dinamo Sassari y Brescia están entre los equipos que ha dirigido.">Pistoia, Dinamo Sassari and Brescia are among the teams he has led.</p></div></div>
         </div>
-        <p class="src"><span>Fuentes:</span> <a href="https://en.wikipedia.org/wiki/Vincenzo_Esposito">Wikipedia</a>, <a href="https://eurohoops.net/en/eurocup/1011741/vincenzo-esposito-and-brescia-want-more">Eurohoops</a>, <a href="https://www.basketball-reference.com/players/e/esposvi01.html">Basketball Reference</a></p>
+        <p class="src"><span data-es="Fuentes:">Sources:</span> <a href="https://en.wikipedia.org/wiki/Vincenzo_Esposito">Wikipedia</a>, <a href="https://eurohoops.net/en/eurocup/1011741/vincenzo-esposito-and-brescia-want-more">Eurohoops</a>, <a href="https://www.basketball-reference.com/players/e/esposvi01.html">Basketball Reference</a></p>
       </div>
     </div>
+    <p class="h2 closing"><span class="ln"><span>Experience</span></span><span class="ln"><span>that makes</span></span><span class="ln"><span>the difference.</span></span></p>
   </div>
 </section>
 
-<section class="ch creambg pad" id="equipo" data-theme="light" data-chapter="04 — The People">
+<!-- 04 PEOPLE -->
+<section class="ch creambg pad" id="team" data-theme="light" data-chapter="04 — The People">
   <div class="wrap">
-    <div class="chhead tag"><span>04 — The People Behind the Game</span><span>El equipo detrás de ESD Hoops</span></div>
+    <div class="chhead tag"><span>04 — The People Behind the Game</span><span data-es="El equipo detrás de ESD Hoops">The people behind ESD Hoops</span></div>
     <h2 class="h2"><span class="ln"><span>Two Minds.</span></span><span class="ln"><span>One Vision.</span></span></h2>
     <div class="people">
       <article class="profile rv">
-        <div class="ph warm r40"><img data-par src="assets/coach.webp" width="933" height="1400" alt="Vincenzo Esposito en la pista" loading="lazy" style="object-position:50% 35%"></div>
-        <div class="profile-meta"><h3 class="h3">Vincenzo Esposito</h3><p class="tag" style="text-align:right">01<br><span>Entrenador principal</span></p></div>
+        <div class="ph warm r40"><img data-par src="assets/coach.webp" width="933" height="1400" alt="Vincenzo Esposito on court" loading="lazy" style="object-position:50% 35%"></div>
+        <div class="profile-meta"><h3 class="h3">Vincenzo Esposito</h3><p class="tag" style="text-align:right">01<br><span data-es="Entrenador principal">Head coach</span></p></div>
       </article>
       <article class="profile rv">
-        <div class="ph warm r40"><img data-par src="assets/lead.webp" width="933" height="1400" alt="Julio Arocha en la pista durante un entrenamiento" loading="lazy" style="object-position:50% 30%"></div>
-        <div class="profile-meta"><h3 class="h3">Julio Arocha</h3><p class="tag" style="text-align:right">02<br><span>Director de operaciones</span></p></div>
+        <div class="ph warm r40"><img data-par src="assets/lead.webp" width="933" height="1400" alt="Julio Arocha on court during a training session" loading="lazy" style="object-position:50% 30%"></div>
+        <div class="profile-meta"><h3 class="h3" id="leadName">Julio Arocha</h3><p class="tag" style="text-align:right">02<br><span id="leadRole" data-es="Director de operaciones">Director of Operations</span></p></div>
       </article>
     </div>
-    <p class="copy people-copy rv" style="font-size:clamp(1.125rem,1.9vw,1.5rem);line-height:1.4">Una visión compartida del desarrollo deportivo, construida sobre el compromiso, el conocimiento y la ambición de crear oportunidades de valor para los jugadores.</p>
+    <p class="copy people-copy rv" style="font-size:clamp(1.125rem,1.9vw,1.5rem);line-height:1.4" data-es="Una visión compartida del desarrollo deportivo, construida sobre el compromiso, el conocimiento y la ambición de crear oportunidades de valor para los jugadores.">A shared vision of basketball development, built around commitment, knowledge and the ambition to create meaningful opportunities for players.</p>
   </div>
 </section>
 
-<section class="ch deep" id="trabajo" data-theme="dark" data-chapter="05 — The Work">
+<!-- 05 WORK -->
+<section class="ch deep" id="training" data-theme="dark" data-chapter="05 — The Work">
+  <div class="bleed ph warm"><img data-par src="assets/drill.webp" width="933" height="1400" alt="Vincenzo Esposito working one on one with a player" loading="lazy" style="object-position:50% 46%"><p class="tag bleed-cap" data-es="Trabajo individual en pista">One-on-one work on court</p></div>
   <div class="work-stage pad">
     <div class="wrap">
-      <div class="chhead tag"><span>05 — The Work</span><span>Propuesta de estructura deportiva</span></div>
+      <div class="chhead tag"><span>05 — The Work</span><span data-es="Propuesta de estructura deportiva">Proposed training structure</span></div>
       <h2 class="h2"><span class="ln"><span>The Work</span></span><span class="ln"><span>Never Stops.</span></span></h2>
     </div>
     <div class="work-scroller"><div class="work-track" id="workTrack"></div></div>
-    <div class="wrap"><p class="tag subject">Áreas sujetas a la confirmación del programa definitivo</p></div>
+    <div class="wrap"><p class="tag subject" data-es="Áreas sujetas a la confirmación del programa definitivo">Areas subject to confirmation of the final programme</p></div>
   </div>
 </section>
 
-<section class="ch sandbg pad" id="incluye" data-theme="light" data-chapter="06 — Player Support">
-  <div class="wrap">
-    <div class="chhead tag"><span>06 — Player Support</span><span>Incluido en la experiencia</span></div>
-    <h2 class="h2"><span class="ln"><span>Designed</span></span><span class="ln"><span>for Development.</span></span></h2>
-    <p class="copy rv" style="margin-top:2rem;font-size:clamp(1.125rem,1.9vw,1.5rem);line-height:1.4">Además del trabajo en pista, cada jugador cuenta con estos servicios durante su estancia.</p>
-    <div class="support school-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
-      <article class="sup rv"><span class="tag">01 / 05</span><div><h3 class="h3">Fisioterapia</h3><p>Atención de fisioterapia durante la experiencia.</p></div></article>
-      <article class="sup rv"><span class="tag">02 / 05</span><div><h3 class="h3">Nutrición</h3><p>Asesoramiento nutricional orientado al rendimiento.</p></div></article>
-      <article class="sup rv"><span class="tag">03 / 05</span><div><h3 class="h3">Psicología</h3><p>Apoyo de psicología deportiva.</p></div></article>
-      <article class="sup rv"><span class="tag">04 / 05</span><div><h3 class="h3">Media</h3><p>Sesiones de media para cada jugador.</p></div></article>
-      <article class="sup rv"><span class="tag">05 / 05</span><div><h3 class="h3">Recibimiento</h3><p>El equipo de ESD Hoops recibe a los jugadores en el aeropuerto y los acompaña desde que aterrizan.</p></div></article>
-    </div>
-  </div>
-</section>
-
-<section class="ch deep pad" id="precios" data-theme="dark" data-chapter="07 — Pricing">
-  <div class="wrap">
-    <div class="chhead tag"><span>07 — Pricing</span><span>Precio por jugador · en euros</span></div>
-    <h2 class="h2"><span class="ln"><span>Choose</span></span><span class="ln"><span>Your Weeks.</span></span></h2>
-    <p class="copy rv" style="margin-top:2rem;font-size:clamp(1.125rem,1.9vw,1.5rem);line-height:1.4;max-width:46rem">El jugador puede venir una semana, varias o el programa completo. Cuantas más semanas, menor es el precio de cada una.</p>
-    <div class="prices">
-      <article class="price rv"><span class="tag">1 o 2 semanas</span><div><p class="amt">1.290 €</p><p class="per">por semana</p></div></article>
-      <article class="price rv"><span class="tag">3 o 4 semanas</span><div><p class="amt">1.190 €</p><p class="per">por semana</p></div></article>
-      <article class="price rv"><span class="tag">De 5 a 7 semanas</span><div><p class="amt">1.090 €</p><p class="per">por semana</p></div></article>
-      <article class="price full rv"><span class="tag">Programa completo · 8 semanas</span><div><p class="amt">8.500 €</p><p class="per">precio total</p></div></article>
-    </div>
-    <div class="incl facts rv">
-      <div class="fact"><span class="tag">01</span><div><h3 class="h3" style="font-size:1.375rem">Estancia</h3><p>Alojamiento durante las semanas elegidas.</p></div></div>
-      <div class="fact"><span class="tag">02</span><div><h3 class="h3" style="font-size:1.375rem">Comidas</h3><p>Las comidas de cada día.</p></div></div>
-      <div class="fact"><span class="tag">03</span><div><h3 class="h3" style="font-size:1.375rem">Entrenamientos</h3><p>El trabajo de pista con Vincenzo Esposito y el equipo de ESD Hoops.</p></div></div>
-      <div class="fact"><span class="tag">04</span><div><h3 class="h3" style="font-size:1.375rem">Transporte</h3><p>Traslados a los entrenamientos y a las actividades.</p></div></div>
-      <div class="fact"><span class="tag">05</span><div><h3 class="h3" style="font-size:1.375rem">Ropa de entrenamiento</h3><p>Equipación de entrenamiento de ESD Hoops.</p></div></div>
-      <div class="fact"><span class="tag">06</span><div><h3 class="h3" style="font-size:1.375rem">Actividades</h3><p>Actividades en la isla fuera de la pista.</p></div></div>
-    </div>
-    <p class="tag note rv">Vuelos no incluidos · 20 plazas por semana</p>
-  </div>
-</section>
-
-<section class="ch creambg" id="mundo" data-theme="light" data-chapter="08 — Worldwide" style="overflow:hidden">
+<!-- 06 GLOBAL -->
+<section class="ch creambg" id="global" data-theme="light" data-chapter="06 — Global Talent" style="overflow:hidden">
   <p class="num big20" aria-hidden="true">20</p>
   <div class="wrap pad" style="position:relative">
-    <div class="chhead tag"><span>08 — Worldwide</span><span>Un idioma común: el baloncesto</span></div>
+    <div class="chhead tag"><span>06 — Global Talent</span><span data-es="Un idioma común: el baloncesto">One shared language: basketball</span></div>
     <div class="global-grid">
       <div>
-        <h2 class="h2"><span class="ln"><span>From the World.</span></span><span class="ln"><span>To the Island.</span></span></h2>
-        <p class="copy rv" style="margin-top:2rem">La experiencia está abierta a jugadores de cualquier país. Si conoces a jugadores, clubes o academias a quienes pueda interesar, preséntales el proyecto y ponnos en contacto con quienes quieran venir.</p>
+        <h2 class="h2"><span class="ln"><span>Different</span></span><span class="ln"><span>Origins.</span></span><span class="ln"><span>One Game.</span></span></h2>
+        <p class="copy rv" style="margin-top:2rem" data-es="20 jugadores internacionales. Un idioma común: el baloncesto.">20 international players. One shared language: basketball.</p>
       </div>
-      <svg class="globe" id="globe" viewBox="0 0 600 600" role="img" aria-label="Líneas de todo el mundo que se encuentran en Gran Canaria"></svg>
+      <svg class="globe" id="globe" viewBox="0 0 600 600" role="img" aria-label="Lines from around the world meeting at the Canary Islands"></svg>
+    </div>
+  </div>
+  <div class="arrival" id="arrival">
+    <div class="arrival-bg" aria-hidden="true"><img src="assets/arrival.webp" alt="" loading="lazy"></div>
+    <div class="wrap arrival-in">
+      <div class="chhead tag"><span data-es="Presencia internacional">International presence</span><span>Italy → Gran Canaria</span></div>
+      <div class="arrival-stage">
+        <p class="mega aw a">Welcomed</p>
+        <div class="phone">
+          <video id="welcomeVid" muted loop playsinline preload="metadata" poster="assets/arrival.webp" aria-label="An Italian squad arriving in Gran Canaria and being welcomed by the ESD Hoops team"><source src="assets/arrival.mp4" type="video/mp4"></video>
+          <div class="vbar" aria-hidden="true"><i id="vBar"></i></div>
+          <div class="vctl">
+            <button type="button" id="vPlay" aria-pressed="true"><span class="on" data-es="Pausa">Pause</span><span class="off" data-es="Reproducir">Play</span></button>
+            <button type="button" id="vSound" aria-pressed="false"><span class="off" data-es="Activar sonido">Sound on</span><span class="on" data-es="Silenciar">Mute</span></button>
+          </div>
+        </div>
+        <p class="mega aw b">from <br>Day One.</p>
+      </div>
+      <p class="copy arrival-copy rv" data-es="El equipo de ESD Hoops recibe a los jugadores en el aeropuerto y los acompaña desde que aterrizan. En el vídeo, una expedición italiana a su llegada a Gran Canaria con ESD Hoops.">The ESD Hoops team meets players at the airport and stays with them from the moment they land. In the video, an Italian squad arrives in Gran Canaria with ESD Hoops.</p>
     </div>
   </div>
 </section>
 
-<section class="ch dark island pad" id="pasos" data-theme="dark" data-chapter="09 — How It Works">
+<!-- 07 ISLAND -->
+<section class="ch dark island pad" id="island" data-theme="dark" data-chapter="07 — The Island">
   <svg class="court draw" viewBox="0 0 1200 640" aria-hidden="true"><rect x="10" y="10" width="1180" height="620"/><path d="M600 10 V630"/><circle cx="600" cy="320" r="90"/><rect x="10" y="230" width="190" height="180"/><circle cx="200" cy="320" r="90"/><path d="M10 70 H120 A300 300 0 0 1 120 570 H10"/><rect x="1000" y="230" width="190" height="180"/><circle cx="1000" cy="320" r="90"/><path d="M1190 70 H1080 A300 300 0 0 0 1080 570 H1190"/></svg>
   <div class="wrap" style="position:relative">
-    <div class="chhead tag"><span>09 — How It Works</span><span>De tu país a Gran Canaria</span></div>
-    <div class="campus-grid">
-      <div>
-        <h2 class="h2"><span class="ln"><span>Four Steps.</span></span><span class="ln"><span>One Flight.</span></span></h2>
-        <p class="copy rv" style="margin-top:2rem;font-size:clamp(1.125rem,1.9vw,1.5rem);line-height:1.4">Así llega un jugador a la experiencia.</p>
-      </div>
-      <div>
-        <div class="facts rv" style="margin-top:0">
-          <div class="fact"><span class="tag">01</span><div><h3 class="h3" style="font-size:1.375rem">Presentación</h3><p>Compartes este dosier con jugadores, clubes y academias.</p></div></div>
-          <div class="fact"><span class="tag">02</span><div><h3 class="h3" style="font-size:1.375rem">Perfil del jugador</h3><p>El jugador interesado nos envía sus datos, su posición y video de juego.</p></div></div>
-          <div class="fact"><span class="tag">03</span><div><h3 class="h3" style="font-size:1.375rem">Confirmación</h3><p>ESD Hoops revisa cada perfil y confirma la plaza y las condiciones.</p></div></div>
-          <div class="fact"><span class="tag">04</span><div><h3 class="h3" style="font-size:1.375rem">Llegada a la isla</h3><p>Recibimos al jugador en el aeropuerto de Gran Canaria y empieza el trabajo.</p></div></div>
-        </div>
-        <p class="tag note rv">Fechas exactas de cada semana · se envían por contacto</p>
-      </div>
+    <div class="chhead tag"><span>07 — The Island</span><span data-es="Islas Canarias — España">Canary Islands — Spain</span></div>
+    <div class="island-grid">
+      <h2 class="h2"><span class="ln"><span>From the</span></span><span class="ln"><span>World.</span></span><span class="ln"><span>To the Island.</span></span></h2>
+      <p class="copy rv" style="font-size:clamp(1.125rem,1.9vw,1.5rem);line-height:1.4" data-es="Una isla. Un entorno diferente. Una nueva perspectiva del juego.">An island. A different environment. A new perspective on the game.</p>
     </div>
+    <div class="twoworlds" style="margin-top:clamp(2.5rem,6vw,5rem)">
+      <div class="ph warm r40"><img data-par src="assets/jumper.webp" width="1120" height="1400" alt="Jump shot on an outdoor court on the island" loading="lazy"></div>
+      <div class="ph warm r40"><img data-par src="assets/layup.webp" width="848" height="1400" alt="Layup during an outdoor game on the island" loading="lazy" style="object-position:40% 40%"></div>
+    </div>
+    <div class="road draw" aria-hidden="true"><svg viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 30 C 300 30 320 170 620 150 S 1000 20 1200 120"/></svg></div>
   </div>
 </section>
 
-<section class="ch dark final pad" id="contacto" data-theme="dark" data-chapter="10 — Contacto">
+<!-- 08 KGM -->
+<section class="ch night" id="kgm" data-theme="dark" data-chapter="08 — ESD Hoops × KGM">
+  <div class="kgm-stage" id="kgm1">
+    <div class="kgm-img" id="kgmReveal"><img src="assets/musso-front.webp" width="1400" height="1750" alt="Front of the KGM Musso at night" loading="lazy" style="object-position:62% 46%"><div class="sweep"></div></div>
+    <div class="kgm-top tag"><span>ESD Hoops × KGM</span><span data-es="Colaborador principal — 2027">Main partner — 2027</span></div>
+    <div class="kgm-copy"><div class="wrap"><h2 class="mega"><span class="ln"><span>Driven</span></span><span class="ln"><span>by Purpose.</span></span></h2></div></div>
+  </div>
+  <div class="kgm-stage" id="kgm2">
+    <div class="detail-imgs">
+      <div class="kgm-img"><img src="assets/musso-hood.webp" width="932" height="1400" alt="Musso lettering on the bonnet of the KGM Musso" loading="lazy" style="object-position:50% 48%"></div>
+      <div class="kgm-img"><img src="assets/musso-letters.webp" width="1120" height="1400" alt="Close-up of the Musso lettering and grille" loading="lazy" style="object-position:55% 40%"></div>
+    </div>
+    <div class="words" id="words"><p class="mega">Strength.</p><p class="mega">Determination.</p><p class="mega">Movement.</p><p class="mega">Performance.</p></div>
+  </div>
+  <div class="wrap pad">
+    <div class="twoworlds">
+      <div class="ph bw r40"><img data-par src="assets/coach-shot.webp" width="933" height="1400" alt="Vincenzo Esposito shooting in an empty gym" loading="lazy" style="object-position:40% 40%"></div>
+      <div class="ph r40"><img data-par src="assets/musso-letters.webp" width="1120" height="1400" alt="KGM Musso detail" loading="lazy"></div>
+    </div>
+    <div class="tw-copy">
+      <h2 class="h2"><span class="ln"><span>Two Worlds.</span></span><span class="ln"><span>One Mindset.</span></span></h2>
+      <p class="copy rv" data-es="Dos mundos diferentes, unos mismos valores. ESD HOOPS y KGM se unen a través de un compromiso compartido con la determinación, la ambición y la voluntad de ir más allá.">Different worlds, shared values. ESD HOOPS and KGM come together through a common commitment to determination, ambition and the drive to go beyond.</p>
+    </div>
+  </div>
+  <div class="kgm-stage" id="kgm4">
+    <div class="kgm-img"><img data-par src="assets/musso-front.webp" width="1400" height="1750" alt="KGM Musso" loading="lazy" style="object-position:70% 40%"></div>
+    <div class="kgm-copy"><div class="wrap">
+      <h2 class="mega"><span class="ln"><span>Built to</span></span><span class="ln"><span>Go Beyond.</span></span></h2>
+      <p class="tag rv" style="margin-top:1.5rem" data-es="KGM — Colaborador principal de ESD Hoops&lt;br&gt;International Basketball Experience 2027">KGM — Main partner of ESD Hoops<br>International Basketball Experience 2027</p>
+      <div class="lockup rv"><img src="assets/esd-light.png" width="448" height="686" alt="ESD Hoops" loading="lazy"><span class="x">×</span><span class="kgm">KGM</span></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- 09 PROGRAM -->
+<section class="ch creambg pad" id="program" data-theme="light" data-chapter="09 — The Program">
+  <div class="wrap">
+    <div class="chhead tag"><span>09 — The Program</span><span data-es="Propuesta de estructura">Proposed structure</span></div>
+    <h2 class="h2"><span class="ln"><span>Two Months.</span></span><span class="ln"><span>One Purpose.</span></span></h2>
+    <div class="months">
+      <div class="month rv"><div class="month-top tag"><span>05 / 2027</span><span data-es="Bloque uno">Block one</span></div><p class="num" data-es="Mayo">May</p></div>
+      <div class="month rv"><div class="month-top tag"><span>06 / 2027</span><span data-es="Bloque dos">Block two</span></div><p class="num" data-es="Junio">June</p></div>
+    </div>
+    <ol class="timeline" id="timeline"><li class="rail" aria-hidden="true"><i id="railFill"></i></li></ol>
+    <p class="tag slot-note" data-es="Fechas y sesiones por confirmar con el programa definitivo">Dates and sessions to be confirmed with the final programme</p>
+  </div>
+</section>
+
+<!-- 10 ENVIRONMENT -->
+<section class="ch sandbg pad" id="environment" data-theme="light" data-chapter="10 — The Environment">
+  <div class="wrap">
+    <div class="chhead tag"><span>10 — The Environment</span><span data-es="Islas Canarias — España">Canary Islands — Spain</span></div>
+    <h2 class="h2"><span class="ln"><span>Designed</span></span><span class="ln"><span>for Development.</span></span></h2>
+    <div class="env" id="env"></div>
+    <div class="chhead tag" style="margin-top:clamp(3rem,7vw,6rem)"><span data-es="Apoyo al jugador">Player support</span><span data-es="Incluido en la experiencia">Included in the experience</span></div>
+    <div class="support" id="support"></div>
+  </div>
+</section>
+
+<!-- 11 MINDSET -->
+<!-- 11 PRICING -->
+<section class="ch deep pad" id="pricing" data-theme="dark" data-chapter="11 — Pricing">
+  <div class="wrap">
+    <div class="chhead tag"><span>11 — Pricing</span><span data-es="Precio por jugador · en euros">Price per player · in euros</span></div>
+    <h2 class="h2"><span class="ln"><span>Choose</span></span><span class="ln"><span>Your Weeks.</span></span></h2>
+    <p class="copy rv" style="margin-top:2rem;font-size:clamp(1.125rem,1.9vw,1.5rem);line-height:1.4;max-width:46rem" data-es="El jugador puede venir una semana, varias o el programa completo. Cuantas más semanas, menor es el precio de cada una.">A player can come for one week, several or the full programme. The more weeks, the lower the price of each one.</p>
+    <div class="prices">
+      <article class="price rv"><span class="tag" data-es="1 o 2 semanas">1 or 2 weeks</span><div><p class="amt" data-es="1.290 €">€1,290</p><p class="per" data-es="por semana">per week</p></div></article>
+      <article class="price rv"><span class="tag" data-es="3 o 4 semanas">3 or 4 weeks</span><div><p class="amt" data-es="1.190 €">€1,190</p><p class="per" data-es="por semana">per week</p></div></article>
+      <article class="price rv"><span class="tag" data-es="De 5 a 7 semanas">5 to 7 weeks</span><div><p class="amt" data-es="1.090 €">€1,090</p><p class="per" data-es="por semana">per week</p></div></article>
+      <article class="price full rv"><span class="tag" data-es="Programa completo · 8 semanas">Full programme · 8 weeks</span><div><p class="amt" data-es="8.500 €">€8,500</p><p class="per" data-es="precio total">total price</p></div></article>
+    </div>
+    <div class="incl facts rv">
+      <div class="fact"><span class="tag">01</span><div><h3 class="h3" style="font-size:1.375rem" data-es="Estancia">Accommodation</h3><p data-es="Alojamiento durante las semanas elegidas.">A place to stay for the weeks you choose.</p></div></div>
+      <div class="fact"><span class="tag">02</span><div><h3 class="h3" style="font-size:1.375rem" data-es="Comidas">Meals</h3><p data-es="Las comidas de cada día.">Daily meals.</p></div></div>
+      <div class="fact"><span class="tag">03</span><div><h3 class="h3" style="font-size:1.375rem" data-es="Entrenamientos">Training</h3><p data-es="El trabajo de pista con Vincenzo Esposito y el equipo de ESD Hoops.">On-court work with Vincenzo Esposito and the ESD Hoops team.</p></div></div>
+      <div class="fact"><span class="tag">04</span><div><h3 class="h3" style="font-size:1.375rem" data-es="Transporte">Transport</h3><p data-es="Traslados a los entrenamientos y a las actividades.">Transfers to training sessions and activities.</p></div></div>
+      <div class="fact"><span class="tag">05</span><div><h3 class="h3" style="font-size:1.375rem" data-es="Ropa de entrenamiento">Training kit</h3><p data-es="Equipación de entrenamiento de ESD Hoops.">ESD Hoops training kit.</p></div></div>
+      <div class="fact"><span class="tag">06</span><div><h3 class="h3" style="font-size:1.375rem" data-es="Actividades">Activities</h3><p data-es="Actividades en la isla fuera de la pista.">Off-court activities on the island.</p></div></div>
+    </div>
+    <p class="tag pnote rv" data-es="Vuelos no incluidos · 20 plazas por semana">Flights not included · 20 places per week</p>
+  </div>
+</section>
+
+<section class="ch deep" id="mindset" data-theme="dark" data-chapter="12 — The Mindset">
+  <div class="mind-stage mind-pin">
+    <div class="mind-bg" aria-hidden="true"><img src="assets/player.webp" width="933" height="1400" alt="" loading="lazy"></div>
+    <div class="mind-words" id="mindWords"><p class="mega">Commitment.</p><p class="mega">Discipline.</p><p class="mega">Development.</p><p class="mega">Ambition.</p><p class="mega">Purpose.</p></div>
+    <p class="mind-count tag">12 — The ESD Hoops Mindset</p>
+  </div>
+  <div class="wrap pad" style="text-align:center">
+    <p class="copy rv" style="margin-inline:auto;font-size:clamp(1.125rem,1.9vw,1.5rem);line-height:1.4" data-es="El baloncesto es más que un juego. Es una forma de superarse, conectar con los demás y seguir avanzando.">Basketball is more than a game. It is a way to challenge yourself, connect with others and keep moving forward.</p>
+    <p class="mega" style="margin-top:clamp(3rem,7vw,6rem);color:var(--sand)"><span class="ln"><span>More than</span></span><span class="ln"><span>Basketball.</span></span></p>
+  </div>
+</section>
+
+<!-- 12 PARTNERS -->
+<section class="ch creambg pad" id="partners" data-theme="light" data-chapter="13 — Our Partners">
+  <div class="wrap">
+    <div class="chhead tag"><span>13 — Our Partners</span><span>2027</span></div>
+    <h2 class="h2"><span class="ln"><span>Stronger</span></span><span class="ln"><span>Together.</span></span></h2>
+    <div class="partner rv">
+      <div class="ph"><img data-par src="assets/musso-hood.webp" width="932" height="1400" alt="KGM Musso" loading="lazy"></div>
+      <div class="partner-body">
+        <div><p class="tag" style="color:var(--sand)" data-es="Colaborador principal">Main partner</p><span class="kgm">KGM</span></div>
+        <p class="copy" data-es="Apoyando una experiencia internacional de baloncesto construida sobre la ambición, el desarrollo y los valores compartidos.">Supporting an international basketball experience built around ambition, development and shared values.</p>
+      </div>
+    </div>
+    <div id="morePartners"></div>
+  </div>
+</section>
+
+<!-- 13 FINAL -->
+<section class="ch dark final pad" id="contact" data-theme="dark" data-chapter="14 — The Final Statement">
   <div class="wrap">
     <canvas id="ball2" aria-hidden="true"></canvas>
     <p class="h2" style="margin-top:2rem;color:var(--sand)"><span class="ln"><span>20 Players.</span></span><span class="ln"><span>One Island.</span></span><span class="ln"><span>One Mission.</span></span></p>
     <p class="mega" style="margin-top:clamp(2.5rem,6vw,5rem)"><span class="ln"><span>Train</span></span><span class="ln"><span>Beyond</span></span><span class="ln"><span>Borders.</span></span></p>
     <img class="final-logo rv" src="assets/esd-light.png" width="448" height="686" alt="ESD Hoops" loading="lazy">
-    <p class="final-meta tag rv"><span>International Basketball Experience</span><span>Mayo — junio 2027</span><span>Gran Canaria — España</span></p>
+    <p class="final-meta tag rv"><span>International Basketball Experience</span><span data-es="Mayo — Junio 2027">May — June 2027</span><span data-es="Islas Canarias — España">Canary Islands — Spain</span><span><span data-es="Colaborador principal">Main partner</span> — KGM</span></p>
     <div class="btns rv">
-      <a class="btn fill" href="https://wa.me/34686507943">WhatsApp · +34 686 507 943</a>
-      <a class="btn" href="mailto:info@esdhoops.com">Escribir por correo</a>
-      <a class="btn" href="https://esdhoops.com/">Ver la web de ESD Hoops</a>
+      <a class="btn fill" id="btnContact" href="mailto:info@esdhoops.com" data-es="Contactar con ESD Hoops">Contact ESD Hoops</a>
+      <a class="btn" id="btnPartner" href="mailto:info@esdhoops.com?subject=Partnership%20inquiry%20%E2%80%94%20International%20Basketball%20Experience%202027" data-es="Colaboraciones">Partnership inquiries</a>
+      <button type="button" class="btn" id="btnPdf" data-es="Descargar dossier">Download dossier</button>
     </div>
-    <p class="mailline">info@esdhoops.com · +34 686 507 943</p>
-    <div class="sign tag"><span>ESD Hoops × KGM</span><span>Train Beyond Borders</span><span>© 2026 ESD Hoops</span></div>
+    <p class="mailline" id="mailLine">info@esdhoops.com</p>
+    <div class="sign tag"><span>ESD Hoops × KGM</span><span>Train Beyond Borders</span><span>© 2027 ESD Hoops</span></div>
   </div>
 </section>
 
@@ -622,14 +712,37 @@ html, body { overflow-x: clip; }
 <script>
 /* ============ EDITABLE CONTENT ============ */
 var CONFIG = {
+  contactEmail: 'info@esdhoops.com',
+  lead: { name: 'Julio Arocha', role: null },
   work: [
-    { n: '01', t: 'Skill Development', d: 'Fundamentos técnicos y recursos individuales.', img: 'assets/drill.webp', pos: '48% 45%', zoom: 1.5 },
-    { n: '02', t: 'Game IQ', d: 'Lectura del juego y toma de decisiones.', img: 'assets/huddle-wide.webp', pos: '45% 55%', zoom: 1.3 },
-    { n: '03', t: 'Shooting', d: 'Mecánica, precisión y situaciones de tiro.', img: 'assets/coach-shot.webp', pos: '40% 32%', zoom: 1.6 },
-    { n: '04', t: 'Game Situations', d: 'Recursos técnicos y tácticos aplicados a situaciones reales.', img: 'assets/jumper.webp', pos: '52% 38%', zoom: 1.3 },
-    { n: '05', t: 'Physical Performance', d: 'Preparación física orientada al baloncesto.', img: 'assets/layup.webp', pos: '40% 45%', zoom: 1.25 },
-    { n: '06', t: 'Player Development', d: 'Desarrollo integral y evolución del jugador.', img: 'assets/player.webp', pos: '48% 28%', zoom: 1.5 }
-  ]
+    { n: '01', t: 'Skill Development', en: 'Technical fundamentals and individual resources.', es: 'Desarrollo de fundamentos técnicos y recursos individuales.', img: 'assets/drill.webp', pos: '48% 45%', zoom: 1.5 },
+    { n: '02', t: 'Game IQ', en: 'Reading the game and decision making.', es: 'Lectura del juego y toma de decisiones.', img: 'assets/huddle-wide.webp', pos: '45% 55%', zoom: 1.3 },
+    { n: '03', t: 'Shooting', en: 'Mechanics, accuracy and shooting situations.', es: 'Mecánica, precisión y situaciones de lanzamiento.', img: 'assets/coach-shot.webp', pos: '40% 32%', zoom: 1.6 },
+    { n: '04', t: 'Game Situations', en: 'Technical and tactical resources applied to real play.', es: 'Aplicación de los recursos técnicos y tácticos en situaciones reales.', img: 'assets/jumper.webp', pos: '52% 38%', zoom: 1.3 },
+    { n: '05', t: 'Physical Performance', en: 'Physical preparation built for basketball.', es: 'Preparación física orientada al baloncesto.', img: 'assets/layup.webp', pos: '40% 45%', zoom: 1.25 },
+    { n: '06', t: 'Player Development', en: 'The complete growth of the player.', es: 'Desarrollo integral y evolución del jugador.', img: 'assets/player.webp', pos: '48% 28%', zoom: 1.5 }
+  ],
+  program: [
+    { en: 'Initial assessment', es: 'Evaluación inicial' },
+    { en: 'Technical development', es: 'Desarrollo técnico' },
+    { en: 'Individual work', es: 'Trabajo individual' },
+    { en: 'Team practices', es: 'Entrenamientos colectivos' },
+    { en: 'Game situations', es: 'Situaciones de juego' },
+    { en: 'Progress tracking', es: 'Seguimiento de la evolución' }
+  ],
+  environment: [   // only confirmed: true modules are shown
+    { confirmed: true, t: { en: 'Basketball facilities', es: 'Instalaciones de baloncesto' }, d: { en: 'Indoor courts where the ESD Hoops sessions take place.', es: 'Pistas cubiertas donde se desarrollan las sesiones de ESD Hoops.' }, img: 'assets/court.webp', pos: '45% 55%' },
+    { confirmed: true, t: { en: 'Training environment', es: 'Entorno de entrenamiento' }, d: { en: 'On-court work led directly by the coaching staff.', es: 'Trabajo en pista dirigido directamente por el cuerpo técnico.' }, img: 'assets/banner.webp', pos: '55% 48%' },
+    { confirmed: false, t: { en: 'Performance facilities', es: 'Instalaciones de rendimiento' } },
+    { confirmed: false, t: { en: 'Logistics', es: 'Logística' } }
+  ],
+  support: [   // confirmed player services
+    { t: { en: 'Physiotherapy', es: 'Fisioterapia' }, d: { en: 'Physiotherapy care for players during the experience.', es: 'Atención de fisioterapia para los jugadores durante la experiencia.' } },
+    { t: { en: 'Media sessions', es: 'Sesiones de media' }, d: { en: 'Dedicated media sessions for every player.', es: 'Sesiones de media para cada jugador.' } },
+    { t: { en: 'Nutrition', es: 'Nutrición' }, d: { en: 'Nutrition guidance focused on performance.', es: 'Asesoramiento nutricional orientado al rendimiento.' } },
+    { t: { en: 'Psychology', es: 'Psicología' }, d: { en: 'Sports psychology support.', es: 'Apoyo de psicología deportiva.' } }
+  ],
+  partners: { official: [], supporting: [], institutional: [] }   // add { name, logo } when confirmed
 };
 
 /* ============ RENDER FROM CONFIG ============ */
@@ -639,8 +752,24 @@ var CONFIG = {
   var track = document.getElementById('workTrack');
   CONFIG.work.forEach(function (w) {
     var disc = w.img ? '<img src="' + w.img + '" alt="" loading="lazy" style="object-position:' + w.pos + ';transform:scale(' + w.zoom + ');transform-origin:' + w.pos + '">' : '<span class="num">' + w.n + '</span>';
-    track.appendChild(el('article', 'wcard', '<div class="wdisc">' + disc + '</div><span class="tag">' + w.n + ' / 06</span><h3 class="h3">' + esc(w.t) + '</h3><p>' + esc(w.d) + '</p>'));
+    track.appendChild(el('article', 'wcard', '<div class="wdisc">' + disc + '</div><span class="tag">' + w.n + ' / 06</span><h3 class="h3">' + esc(w.t) + '</h3><p data-es="' + esc(w.es) + '">' + esc(w.en) + '</p>'));
   });
+  var sup = document.getElementById('support');
+  CONFIG.support.forEach(function (m, i) {
+    sup.appendChild(el('article', 'sup rv', '<span class="tag">0' + (i + 1) + ' / 0' + CONFIG.support.length + '</span><div><h3 class="h3" data-es="' + esc(m.t.es) + '">' + esc(m.t.en) + '</h3><p data-es="' + esc(m.d.es) + '">' + esc(m.d.en) + '</p></div>'));
+  });
+  var tl = document.getElementById('timeline');
+  CONFIG.program.forEach(function (p, i) {
+    tl.appendChild(el('li', 'tl-item', '<span class="tag">0' + (i + 1) + '</span><h3 class="h3" data-es="' + esc(p.es) + '">' + esc(p.en) + '</h3>'));
+  });
+  var env = document.getElementById('env');
+  CONFIG.environment.filter(function (m) { return m.confirmed; }).forEach(function (m) {
+    env.appendChild(el('article', 'env-card rv', '<div class="ph warm r40"><img data-par src="' + m.img + '" alt="" loading="lazy" style="object-position:' + m.pos + '"></div><h3 class="h3" data-es="' + esc(m.t.es) + '">' + esc(m.t.en) + '</h3><p data-es="' + esc(m.d.es) + '">' + esc(m.d.en) + '</p>'));
+  });
+  if (CONFIG.lead.name) document.getElementById('leadName').textContent = CONFIG.lead.name;
+  if (CONFIG.lead.role) { var r = document.getElementById('leadRole'); r.textContent = CONFIG.lead.role.en; r.setAttribute('data-es', CONFIG.lead.role.es); }
+  document.getElementById('mailLine').textContent = CONFIG.contactEmail;
+
   // globe: graticule + 20 lines meeting at the Canary Islands
   var g = document.getElementById('globe'), cx = 300, cy = 300, R = 230, tx = 296, ty = 262, s = '';
   s += '<circle class="g" cx="300" cy="300" r="230"/>';
@@ -652,17 +781,36 @@ var CONFIG = {
     s += '<path class="arc" d="M' + x.toFixed(1) + ' ' + y.toFixed(1) + ' Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + tx + ' ' + ty + '"/>';
   }
   s += '<circle class="dot" cx="' + tx + '" cy="' + ty + '" r="7"/><circle class="arc" cx="' + tx + '" cy="' + ty + '" r="16"/>';
-  s += '<text x="' + (tx + 26) + '" y="' + (ty + 4) + '" font-family="Inter, Arial" font-size="11" font-weight="600" letter-spacing="2.4" fill="currentColor">GRAN CANARIA</text>';
+  s += '<text x="' + (tx + 26) + '" y="' + (ty + 4) + '" font-family="Inter, Arial" font-size="11" font-weight="600" letter-spacing="2.4" fill="currentColor">CANARY ISLANDS</text>';
   g.innerHTML = s;
 })();
 
 /* ============ LANGUAGE ============ */
 (function () {
+  var nodes = [].slice.call(document.querySelectorAll('[data-es]'));
+  nodes.forEach(function (n) { n.setAttribute('data-en', n.innerHTML); });
+  function setLang(l) {
+    nodes.forEach(function (n) { n.innerHTML = l === 'es' ? n.getAttribute('data-es') : n.getAttribute('data-en'); });
+    document.documentElement.lang = l;
+    document.getElementById('langEn').setAttribute('aria-pressed', l === 'en');
+    document.getElementById('langEs').setAttribute('aria-pressed', l === 'es');
+    try { localStorage.setItem('esd-lang', l); } catch (e) {}
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  }
+  document.getElementById('langEn').addEventListener('click', function () { setLang('en'); });
+  document.getElementById('langEs').addEventListener('click', function () { setLang('es'); });
+  var saved = null; try { saved = localStorage.getItem('esd-lang'); } catch (e) {}
+  if (saved === 'es' || (!saved && /^es/i.test(navigator.language || ''))) setLang('es');
+
   var nav = document.getElementById('nav'), links = document.getElementById('navLinks'), mb = document.getElementById('menuBtn');
   function closeMenu() { links.classList.remove('open'); nav.classList.remove('menu-open'); mb.setAttribute('aria-expanded', 'false'); }
   mb.addEventListener('click', function () { var o = links.classList.toggle('open'); nav.classList.toggle('menu-open', o); mb.setAttribute('aria-expanded', o); });
   links.addEventListener('click', function (e) { if (e.target.tagName === 'A') closeMenu(); });
 
+  var pdf = document.getElementById('btnPdf');
+  var framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
+  if (framed) pdf.hidden = true;   // printing is unavailable inside an embedded preview
+  pdf.addEventListener('click', function () { window.print(); });
 })();
 
 /* ============ LEATHER BALL (three.js) ============ */
@@ -723,7 +871,7 @@ function makeBall(canvas, opts) {
 /* ============ MOTION ============ */
 (function () {
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var ball1 = makeBall(document.getElementById('ball1'), { z: 8.2, x: Math.max(1.15, Math.min(2.3, innerWidth / innerHeight * 2.2 - 1.2)), y: -.1, py: -1.05, idle: !reduce });
+  var ball1 = makeBall(document.getElementById('ball1'), { z: 8.2, x: 1.15, y: -.1, py: -1.05, idle: !reduce });
   makeBall(document.getElementById('ball2'), { z: 4.6, idle: !reduce });
   var vid = document.getElementById('welcomeVid');
   if (vid) {
@@ -743,6 +891,7 @@ function makeBall(canvas, opts) {
   function theme(sec) { var d = sec.getAttribute('data-theme') === 'dark'; nav.classList.toggle('on-dark', d); chap.classList.toggle('on-dark', d); chap.textContent = sec.getAttribute('data-chapter'); }
 
   if (reduce || !window.gsap || !window.ScrollTrigger) {
+    document.getElementById('intro').classList.add('done');
     // static: keep the nav readable with a plain scroll listener
     var secs = [].slice.call(document.querySelectorAll('.ch'));
     var onS = function () { var y = 70; for (var i = secs.length - 1; i >= 0; i--) { if (secs[i].getBoundingClientRect().top <= y) { theme(secs[i]); break; } }
@@ -755,9 +904,12 @@ function makeBall(canvas, opts) {
   gsap.registerPlugin(ScrollTrigger);
   var intro = document.getElementById('intro');
   var endIntro = function () { intro.classList.add('done'); };
-  setTimeout(endIntro, 1900); intro.addEventListener('click', endIntro); addEventListener('wheel', endIntro, { once: true, passive: true }); addEventListener('touchmove', endIntro, { once: true, passive: true });
+  setTimeout(endIntro, Math.max(300, 1900 - (Date.now() - (window.__introStart || Date.now())))); intro.addEventListener('click', endIntro); addEventListener('wheel', endIntro, { once: true, passive: true }); addEventListener('touchmove', endIntro, { once: true, passive: true });
 
   ScrollTrigger.create({ start: 0, end: 'max', onUpdate: function (s) { bar.style.transform = 'scaleX(' + s.progress + ')'; } });
+  gsap.utils.toArray('.ch').forEach(function (sec) {
+    ScrollTrigger.create({ trigger: sec, start: 'top 70px', end: 'bottom 70px', onToggle: function (s) { if (s.isActive) theme(sec); } });
+  });
 
   // line and block reveals
   gsap.utils.toArray('.ln').forEach(function (ln) {
@@ -771,10 +923,12 @@ function makeBall(canvas, opts) {
   });
   gsap.utils.toArray('.draw').forEach(function (svg) {
     var paths = svg.querySelectorAll('path, circle, rect');
-    
+    if (svg.classList.contains('road')) return;
     paths.forEach(function (p) { var l = p.getTotalLength ? p.getTotalLength() : 1000; p.style.strokeDasharray = l; p.style.strokeDashoffset = l; });
     gsap.to(paths, { strokeDashoffset: 0, ease: 'none', stagger: .08, scrollTrigger: { trigger: svg, start: 'top 85%', end: 'bottom 35%', scrub: 1 } });
   });
+  gsap.fromTo('.road svg', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', ease: 'none', scrollTrigger: { trigger: '.road', start: 'top 90%', end: 'bottom 40%', scrub: 1 } });
+
   // counters
   gsap.utils.toArray('[data-count]').forEach(function (n) {
     var to = +n.getAttribute('data-count'), o = { v: 0 };
@@ -785,7 +939,14 @@ function makeBall(canvas, opts) {
   var arcs = document.querySelectorAll('#globe path.arc');
   arcs.forEach(function (p) { var l = p.getTotalLength(); p.style.strokeDasharray = l; p.style.strokeDashoffset = l; });
   gsap.to(arcs, { strokeDashoffset: 0, ease: 'none', stagger: .03, scrollTrigger: { trigger: '#globe', start: 'top 80%', end: 'center 40%', scrub: 1 } });
+  gsap.fromTo('.phone', { scale: .72, rotate: -5 }, { scale: 1, rotate: 0, ease: 'none', scrollTrigger: { trigger: '.arrival-stage', start: 'top 95%', end: 'center 55%', scrub: 1 } });
+  gsap.fromTo('.aw.a', { xPercent: 30, autoAlpha: 0 }, { xPercent: 0, autoAlpha: 1, ease: 'none', scrollTrigger: { trigger: '.arrival-stage', start: 'top 80%', end: 'center 55%', scrub: 1 } });
+  gsap.fromTo('.aw.b', { xPercent: -30, autoAlpha: 0 }, { xPercent: 0, autoAlpha: 1, ease: 'none', scrollTrigger: { trigger: '.arrival-stage', start: 'top 80%', end: 'center 55%', scrub: 1 } });
+  gsap.fromTo('.arrival-bg img', { scale: 1.3 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.arrival', start: 'top bottom', end: 'bottom top', scrub: true } });
   gsap.fromTo('.big20', { yPercent: 12 }, { yPercent: -12, ease: 'none', scrollTrigger: { trigger: '.global-grid', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.fromTo('#railFill', { scaleX: 0, scaleY: 0 }, { scaleX: 1, scaleY: 1, ease: 'none', scrollTrigger: { trigger: '#timeline', start: 'top 80%', end: 'bottom 55%', scrub: 1 } });
+  gsap.from('.tl-item', { y: 24, autoAlpha: 0, stagger: .1, duration: .7, scrollTrigger: { trigger: '#timeline', start: 'top 80%' } });
+
   var mm = gsap.matchMedia();
   mm.add({ desk: '(min-width: 900px)', mob: '(max-width: 899px)' }, function (ctx) {
     var desk = ctx.conditions.desk;
@@ -819,11 +980,33 @@ function makeBall(canvas, opts) {
       gsap.utils.toArray('.wdisc img, .wdisc .num').forEach(function (e, i) { gsap.fromTo(e, { xPercent: 10 }, { xPercent: -10, ease: 'none', scrollTrigger: { trigger: '.work-stage', start: 'top top', end: function () { return '+=' + dist(); }, scrub: 1 } }); });
     }
 
+    // 08 kgm scene 1: reveal
+    gsap.timeline({ scrollTrigger: { trigger: '#kgm1', start: 'top top', end: desk ? '+=110%' : '+=70%', pin: true, scrub: 1 } })
+      .fromTo('#kgmReveal', { clipPath: 'inset(44% 38% 44% 38%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.inOut', duration: .6 }, 0)
+      .fromTo('#kgmReveal img', { scale: 1.5 }, { scale: 1.05, ease: 'none', duration: 1 }, 0)
+      .to('.sweep', { xPercent: 200, ease: 'none', duration: .7 }, .25);
+
+    // 08 kgm scene 2: details + four words
+    var words = gsap.utils.toArray('#words .mega');
+    var t2 = gsap.timeline({ scrollTrigger: { trigger: '#kgm2', start: 'top top', end: desk ? '+=260%' : '+=180%', pin: true, scrub: 1 } });
+    words.forEach(function (w, i) {
+      t2.fromTo(w, { autoAlpha: 0, yPercent: 30 }, { autoAlpha: 1, yPercent: 0, duration: .4, ease: 'power2.out' }, i)
+        .to(w, { autoAlpha: 0, yPercent: -30, duration: .4, ease: 'power2.in' }, i + .6);
+    });
+    t2.fromTo('#kgm2 .kgm-img:nth-child(1) img', { scale: 1, xPercent: 0 }, { scale: 1.25, xPercent: -4, ease: 'none', duration: 2 }, 0)
+      .to('#kgm2 .kgm-img:nth-child(2)', { autoAlpha: 1, duration: .4 }, 1.8)
+      .fromTo('#kgm2 .kgm-img:nth-child(2) img', { scale: 1.3, xPercent: 4 }, { scale: 1, xPercent: 0, ease: 'none', duration: 2.2 }, 1.8);
+
+    // 11 mindset: five words, one at a time
+    var mw = gsap.utils.toArray('#mindWords .mega');
+    var t3 = gsap.timeline({ scrollTrigger: { trigger: '.mind-pin', start: 'top top', end: desk ? '+=320%' : '+=220%', pin: true, scrub: 1 } });
+    mw.forEach(function (w, i) {
+      t3.fromTo(w, { autoAlpha: 0, scale: 1.25 }, { autoAlpha: 1, scale: 1, duration: .45, ease: 'power2.out' }, i);
+      if (i < mw.length - 1) t3.to(w, { autoAlpha: 0, scale: .9, duration: .35, ease: 'power2.in' }, i + .65);
+    });
+    t3.fromTo('.mind-bg img', { scale: 1.15 }, { scale: 1, ease: 'none', duration: mw.length }, 0);
   });
 
-  gsap.utils.toArray('.ch').forEach(function (sec) {
-    ScrollTrigger.create({ trigger: sec, start: 'top 70px', end: 'bottom 70px', onToggle: function (s) { if (s.isActive) theme(sec); } });
-  });
   addEventListener('load', function () { ScrollTrigger.refresh(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
   addEventListener('beforeprint', function () {
@@ -835,28 +1018,5 @@ function makeBall(canvas, opts) {
 })();
 </script>
 
-<script>
-/* ============ LANGUAGE (ES / EN) ============ */
-(function () {
-  var EN = {"Todo el mundo → Gran Canaria": "The world → Gran Canaria", "El proyecto": "The project", "Entrenador": "Coach", "Entrenamiento": "Training", "Qué incluye": "What's included", "Todo el mundo": "Worldwide", "Contacto": "Contact", "Menú": "Menu", "01 — Dosier": "01 — Dossier", "10 — Contacto": "10 — Contact", "Mayo — junio 2027": "May — June 2027", "20 jugadores internacionales": "20 international players", "Desliza para explorar": "Scroll to explore", "De todo el mundo": "From around the world", "Gran Canaria — España": "Gran Canaria — Spain", "De una a ocho semanas": "From one to eight weeks", "Durante mayo y junio de 2027, ESD Hoops reúne en Gran Canaria a 20 jugadores de baloncesto de distintos países para una experiencia internacional de entrenamiento.": "In May and June 2027, ESD Hoops brings 20 basketball players from different countries together in Gran Canaria for an international training experience.", "Dirigido por Vincenzo Esposito y el equipo de ESD Hoops, el proyecto crea un entorno en el que los jugadores trabajan su juego, se ponen a prueba y conectan a través del baloncesto.": "Led by Vincenzo Esposito and the ESD Hoops team, the project creates an environment where players work on their game, test themselves and connect through basketball.", "Cada jugador elige cuántas semanas se queda: desde una hasta las ocho del programa completo.": "Each player chooses how many weeks to stay: from one up to the eight weeks of the full programme.", "Experiencia. Conocimiento. Pasión por el juego.": "Experience. Knowledge. Passion for the game.", "Exjugador y entrenador profesional, Vincenzo Esposito dirige el trabajo de pista de la experiencia.": "A former professional player and coach, Vincenzo Esposito leads the on-court work of the experience.", "Primer italiano en anotar en un partido de la NBA": "First Italian to score in an NBA game", "Disputó 30 partidos en la NBA con los Toronto Raptors.": "He played 30 NBA games with the Toronto Raptors.", "Entrenador del Año de la liga italiana, 2017": "Italian league Coach of the Year, 2017", "Lo logró como entrenador de Pistoia.": "He earned it as head coach of Pistoia.", "Entrenador en la máxima categoría": "Head coach at the top level", "Pistoia, Dinamo Sassari y Brescia están entre los equipos que ha dirigido.": "Pistoia, Dinamo Sassari and Brescia are among the teams he has coached.", "Fuentes:": "Sources:", "El equipo detrás de ESD Hoops": "The people behind ESD Hoops", "Entrenador principal": "Head coach", "Director de operaciones": "Director of Operations", "Una visión compartida del desarrollo deportivo, construida sobre el compromiso, el conocimiento y la ambición de crear oportunidades de valor para los jugadores.": "A shared vision of basketball development, built around commitment, knowledge and the ambition to create meaningful opportunities for players.", "Propuesta de estructura deportiva": "Proposed training structure", "Fundamentos técnicos y recursos individuales.": "Technical fundamentals and individual skills.", "Lectura del juego y toma de decisiones.": "Reading the game and decision-making.", "Mecánica, precisión y situaciones de tiro.": "Mechanics, accuracy and shooting situations.", "Recursos técnicos y tácticos aplicados a situaciones reales.": "Technical and tactical skills applied to real game situations.", "Preparación física orientada al baloncesto.": "Basketball-specific physical preparation.", "Desarrollo integral y evolución del jugador.": "All-round development and progress of the player.", "Áreas sujetas a la confirmación del programa definitivo": "Areas subject to confirmation of the final programme", "Incluido en la experiencia": "Included in the experience", "Además del trabajo en pista, cada jugador cuenta con estos servicios durante su estancia.": "Beyond the on-court work, every player has these services during their stay.", "Fisioterapia": "Physiotherapy", "Atención de fisioterapia durante la experiencia.": "Physiotherapy care throughout the experience.", "Nutrición": "Nutrition", "Asesoramiento nutricional orientado al rendimiento.": "Performance-focused nutritional guidance.", "Psicología": "Psychology", "Apoyo de psicología deportiva.": "Sports psychology support.", "Sesiones de media para cada jugador.": "Media sessions for every player.", "Recibimiento": "Welcome", "El equipo de ESD Hoops recibe a los jugadores en el aeropuerto y los acompaña desde que aterrizan.": "The ESD Hoops team meets players at the airport and looks after them from the moment they land.", "Precio por jugador · en euros": "Price per player · in euros", "El jugador puede venir una semana, varias o el programa completo. Cuantas más semanas, menor es el precio de cada una.": "A player can come for one week, several or the full programme. The more weeks, the lower the price of each one.", "1 o 2 semanas": "1 or 2 weeks", "3 o 4 semanas": "3 or 4 weeks", "De 5 a 7 semanas": "5 to 7 weeks", "Programa completo · 8 semanas": "Full programme · 8 weeks", "por semana": "per week", "precio total": "total price", "1.290 €": "€1,290", "1.190 €": "€1,190", "1.090 €": "€1,090", "8.500 €": "€8,500", "Estancia": "Accommodation", "Alojamiento durante las semanas elegidas.": "A place to stay for the weeks you choose.", "Comidas": "Meals", "Las comidas de cada día.": "Daily meals.", "Entrenamientos": "Training", "El trabajo de pista con Vincenzo Esposito y el equipo de ESD Hoops.": "On-court work with Vincenzo Esposito and the ESD Hoops team.", "Transporte": "Transport", "Traslados a los entrenamientos y a las actividades.": "Transfers to training sessions and activities.", "Ropa de entrenamiento": "Training kit", "Equipación de entrenamiento de ESD Hoops.": "ESD Hoops training kit.", "Actividades": "Activities", "Actividades en la isla fuera de la pista.": "Off-court activities on the island.", "Vuelos no incluidos · 20 plazas por semana": "Flights not included · 20 places per week", "Un idioma común: el baloncesto": "One shared language: basketball", "La experiencia está abierta a jugadores de cualquier país. Si conoces a jugadores, clubes o academias a quienes pueda interesar, preséntales el proyecto y ponnos en contacto con quienes quieran venir.": "The experience is open to players from any country. If you know players, clubs or academies who may be interested, show them the project and put us in touch with those who want to come.", "De tu país a Gran Canaria": "From your country to Gran Canaria", "Así llega un jugador a la experiencia.": "This is how a player joins the experience.", "Presentación": "Introduction", "Compartes este dosier con jugadores, clubes y academias.": "You share this dossier with players, clubs and academies.", "Perfil del jugador": "Player profile", "El jugador interesado nos envía sus datos, su posición y video de juego.": "The interested player sends us their details, position and game footage.", "Confirmación": "Confirmation", "ESD Hoops revisa cada perfil y confirma la plaza y las condiciones.": "ESD Hoops reviews each profile and confirms the place and the conditions.", "Llegada a la isla": "Arrival on the island", "Recibimos al jugador en el aeropuerto de Gran Canaria y empieza el trabajo.": "We meet the player at Gran Canaria airport and the work begins.", "Fechas exactas de cada semana · se envían por contacto": "Exact dates for each week · sent on request", "Escribir por correo": "Send an email", "Ver la web de ESD Hoops": "Visit the ESD Hoops website", "Principal": "Main", "Jugadores reunidos alrededor del entrenador durante una sesión de ESD Hoops": "Players gathered around the coach during an ESD Hoops session", "Vincenzo Esposito dirigiendo un entrenamiento": "Vincenzo Esposito leading a training session", "Vincenzo Esposito en la pista": "Vincenzo Esposito on court", "Julio Arocha en la pista durante un entrenamiento": "Julio Arocha on court during a training session", "Líneas de todo el mundo que se encuentran en Gran Canaria": "Lines from around the world meeting in Gran Canaria", "ESD Hoops — International Basketball Experience 2027": "ESD Hoops — International Basketball Experience 2027"};
-  var texts = [], attrs = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
-  function key(s) { return s.replace(/\s+/g, ' ').trim(); }
-  while ((n = w.nextNode())) { if (n.parentNode.closest('script,style')) continue; var k = key(n.nodeValue); if (EN[k]) texts.push({ n: n, es: n.nodeValue, en: n.nodeValue.replace(n.nodeValue.trim(), EN[k]) }); }
-  document.querySelectorAll('[alt],[aria-label],[data-chapter]').forEach(function (e) { ['alt', 'aria-label', 'data-chapter'].forEach(function (a) { var v = e.getAttribute(a); if (v && EN[v]) attrs.push({ e: e, a: a, es: v, en: EN[v] }); }); });
-  var bEs = document.getElementById('langEs'), bEn = document.getElementById('langEn'), title = document.title;
-  function setLang(l) {
-    texts.forEach(function (t) { t.n.nodeValue = t[l]; });
-    attrs.forEach(function (t) { t.e.setAttribute(t.a, t[l]); });
-    document.documentElement.lang = l; document.title = l === 'en' ? EN[title] : title;
-    bEs.setAttribute('aria-pressed', l === 'es'); bEn.setAttribute('aria-pressed', l === 'en');
-    try { localStorage.setItem('esd-lang', l); } catch (e) {}
-    if (window.ScrollTrigger) ScrollTrigger.refresh();
-  }
-  bEs.addEventListener('click', function () { setLang('es'); });
-  bEn.addEventListener('click', function () { setLang('en'); });
-  var saved = null; try { saved = localStorage.getItem('esd-lang'); } catch (e) {}
-  if (saved === 'en') setLang('en');
-})();
-</script>
 </body>
 </html>
