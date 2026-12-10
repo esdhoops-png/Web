@@ -388,6 +388,7 @@ html, body { overflow-x: clip; }
 .campus-grid .facts { margin-top: 2rem; }
 .note { margin-top: 1.5rem; color: var(--sand); }
 @media (max-width: 899px) { .campus-grid { grid-template-columns: 1fr; } }
+@media (max-width: 899px) { .profile-meta { flex-direction: column; align-items: flex-start; gap: .4rem; } .profile-meta .tag { text-align: left !important; } .profile-meta .tag br { display: none; } .profile-meta .tag span { margin-left: .5em; } }
 </style>
 </head>
 <body>
@@ -802,6 +803,16 @@ function makeBall(canvas, opts) {
         .to('.hero-title', { autoAlpha: 0, duration: .2 }, .72);
     }
 
+    // 05 work: horizontal track on desktop, native swipe on mobile
+    if (desk) {
+      var track = document.getElementById('workTrack');
+      var dist = function () { return Math.max(0, track.scrollWidth - window.innerWidth); };
+      gsap.to(track, { x: function () { return -dist(); }, ease: 'none', scrollTrigger: { trigger: '.work-stage', start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: 1, invalidateOnRefresh: true } });
+      gsap.utils.toArray('.wdisc img, .wdisc .num').forEach(function (e, i) { gsap.fromTo(e, { xPercent: 10 }, { xPercent: -10, ease: 'none', scrollTrigger: { trigger: '.work-stage', start: 'top top', end: function () { return '+=' + dist(); }, scrub: 1 } }); });
+    }
+
+    // 11 mindset: five words, one at a time
+    var mw = gsap.utils.toArray('#mindWords .mega');
     // 03 coach
     if (desk) {
       gsap.timeline({ scrollTrigger: { trigger: '.coach-stage', start: 'top top', end: '+=130%', pin: true, scrub: 1 } })
@@ -814,16 +825,6 @@ function makeBall(canvas, opts) {
       gsap.to('.coach-zoom', { clipPath: 'circle(80% at 50% 34%)', ease: 'none', scrollTrigger: { trigger: '.coach-stage', start: 'top 20%', end: 'bottom 60%', scrub: 1 } });
     }
 
-    // 05 work: horizontal track on desktop, native swipe on mobile
-    if (desk) {
-      var track = document.getElementById('workTrack');
-      var dist = function () { return Math.max(0, track.scrollWidth - window.innerWidth); };
-      gsap.to(track, { x: function () { return -dist(); }, ease: 'none', scrollTrigger: { trigger: '.work-stage', start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: 1, invalidateOnRefresh: true } });
-      gsap.utils.toArray('.wdisc img, .wdisc .num').forEach(function (e, i) { gsap.fromTo(e, { xPercent: 10 }, { xPercent: -10, ease: 'none', scrollTrigger: { trigger: '.work-stage', start: 'top top', end: function () { return '+=' + dist(); }, scrub: 1 } }); });
-    }
-
-    // 11 mindset: five words, one at a time
-    var mw = gsap.utils.toArray('#mindWords .mega');
     var t3 = gsap.timeline({ scrollTrigger: { trigger: '.mind-pin', start: 'top top', end: desk ? '+=320%' : '+=220%', pin: true, scrub: 1 } });
     mw.forEach(function (w, i) {
       t3.fromTo(w, { autoAlpha: 0, scale: 1.25 }, { autoAlpha: 1, scale: 1, duration: .45, ease: 'power2.out' }, i);
