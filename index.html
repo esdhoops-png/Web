@@ -1,229 +1,849 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ESD Hoops | Torneos, Ligas y Camps de Baloncesto</title>
-<meta name="description" content="ESD Hoops organiza torneos 3x3, la liga 5x5 estilo AAU, campamentos de baloncesto con jugadores profesionales, combines y showcase camps.">
-<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-<link rel="stylesheet" href="assets/css/style.css">
-<script>document.documentElement.classList.add('js');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESD Hoops — Club de baloncesto</title>
+<meta name="description" content="ESD Hoops, club de baloncesto de Gran Canaria: entrenamientos, extraescolares en colegios, campus, International Basketball Experience y torneos 3x3.">
+<meta name="theme-color" content="#162840">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ESD Hoops — Club de baloncesto">
+<meta property="og:description" content="ESD Hoops, club de baloncesto de Gran Canaria: entrenamientos, campus, International Basketball Experience y torneos 3x3.">
+<meta property="og:url" content="https://esdhoops.com/">
+<meta property="og:image" content="https://esdhoops.com/assets/og-club.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/esd-dark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a scroll film in chapters. Each chapter is a full-bleed scene in navy, sand or cream; monumental condensed headlines, small tracked labels, real photographs in ovals and rounded frames, one leather ball as the recurring object. Single committed brand look (ESD Hoops navy + sand). */
+:root {
+  --navy: #162840;
+  --navy-deep: #132638;
+  --night: #0b0f15;
+  --sand: #D1BDAF;
+  --cream: #F2E9DE;
+  --paper: #F5F2ED;
+  --carbon: #222222;
+  --stone: #92918B;
+  --line: rgba(22, 40, 64, .22);
+  --line-d: rgba(242, 233, 222, .22);
+  --display: 'Anton', 'Arial Narrow', Impact, sans-serif;
+  --body: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --gut: max(20px, env(safe-area-inset-left, 0px));
+  --gut-r: max(20px, env(safe-area-inset-right, 0px));
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--cream); color: var(--navy); font-family: var(--body); font-size: 1rem; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.grain { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .09; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* type */
+.mega, .h2, .h3, .num { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: .005em; line-height: .88; }
+.mega { font-size: clamp(4.2rem, 17.5vw, 17rem); }
+.h2 { font-size: clamp(3rem, 10vw, 9.5rem); }
+.h3 { font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1; }
+.tag { font-size: .6875rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; line-height: 1.7; }
+.copy { font-size: clamp(1rem, 1.35vw, 1.1875rem); max-width: 52ch; }
+.copy + .copy { margin-top: 1rem; }
+.ln { display: block; overflow: hidden; padding-top: .06em; margin-top: -.06em; }
+.ln > span { display: block; }
+
+.ch { position: relative; }
+.wrap { padding-left: var(--gut); padding-right: var(--gut-r); max-width: 1440px; margin-inline: auto; }
+.pad { padding-block: clamp(4.5rem, 11vw, 10rem); }
+.dark { background: var(--navy); color: var(--cream); }
+.deep { background: var(--navy-deep); color: var(--cream); }
+.night { background: var(--night); color: var(--cream); }
+.sandbg { background: var(--sand); }
+.creambg { background: var(--cream); }
+.chhead { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); padding-top: .9rem; margin-bottom: clamp(2rem, 5vw, 4rem); }
+.dark .chhead, .deep .chhead, .night .chhead { border-color: var(--line-d); }
+
+/* photos */
+.ph { position: relative; overflow: hidden; background: var(--navy-deep); }
+.ph img { width: 100%; height: 100%; object-fit: cover; }
+.ph.warm img { filter: saturate(.74) contrast(1.07) sepia(.1); }
+.ph.bw img { filter: grayscale(1) contrast(1.12) brightness(.96); }
+.ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22, 40, 64, 0) 45%, rgba(19, 38, 56, .38)); pointer-events: none; }
+.oval { border-radius: 999px; }
+.r40 { border-radius: clamp(22px, 3vw, 44px); }
+
+/* nav */
+.nav { position: fixed; z-index: 60; top: calc(env(safe-area-inset-top, 0px) + 12px); left: var(--gut); right: var(--gut-r); display: flex; align-items: center; justify-content: space-between; gap: 1rem; pointer-events: none; color: var(--navy); transition: color .4s; }
+.nav > * { pointer-events: auto; }
+.nav.on-dark { color: var(--cream); }
+.nav-logo { display: block; width: 34px; }
+.nav-logo img { width: 100%; height: auto; }
+.nav-logo .l { display: none; }
+.nav.on-dark .nav-logo .d { display: none; }
+.nav.on-dark .nav-logo .l { display: block; }
+.nav-links { display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(245, 242, 237, .78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 0 0 1px var(--line); }
+.nav.on-dark .nav-links { background: rgba(19, 38, 56, .7); box-shadow: 0 0 0 1px var(--line-d); }
+.nav-links a { text-decoration: none; font-size: .75rem; font-weight: 600; padding: .5rem .85rem; border-radius: 999px; transition: background .25s, color .25s; }
+.nav-links a:hover { background: var(--navy); color: var(--cream); }
+.nav.on-dark .nav-links a:hover { background: var(--cream); color: var(--navy); }
+.nav-right { display: flex; align-items: center; gap: .6rem; color: var(--navy); background: rgba(245, 242, 237, .82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 999px; padding: 4px; box-shadow: 0 0 0 1px var(--line); }
+.lang { display: flex; border-radius: 999px; }
+.lang button { border: 0; background: none; font-size: .6875rem; font-weight: 700; letter-spacing: .12em; padding: .35rem .6rem; border-radius: 999px; }
+.lang button[aria-pressed="true"] { background: var(--navy); color: var(--cream); }
+.menu-btn { display: none; border: 0; background: none; font-size: .6875rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; padding: .5rem .2rem; }
+.chapter { position: fixed; z-index: 55; left: var(--gut); bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); color: var(--navy); transition: color .4s; mix-blend-mode: normal; }
+.chapter.on-dark { color: var(--cream); }
+.progress { position: fixed; z-index: 70; inset: env(safe-area-inset-top, 0px) 0 auto 0; height: 3px; background: var(--sand); transform: scaleX(0); transform-origin: left; }
+@media (max-width: 899px) {
+  .menu-btn { display: block; }
+  .nav-links { position: fixed; inset: 0; border-radius: 0; flex-direction: column; justify-content: center; align-items: center; gap: .5rem; background: var(--navy-deep) !important; color: var(--cream); display: none; }
+  .nav-links.open { display: flex; }
+  .nav-links a { font-family: var(--display); font-size: 2.25rem; font-weight: 400; text-transform: uppercase; padding: .2rem 1rem; }
+  .nav-right { z-index: 2; }
+  .menu-btn { padding: .4rem .7rem .4rem .2rem; }
+  .chapter { display: none; }
+}
+
+/* 00 intro */
+.intro { position: fixed; inset: 0; z-index: 100; background: var(--navy); color: var(--cream); display: none; place-items: center; text-align: center; transition: transform .9s cubic-bezier(.7, 0, .2, 1); }
+.motion .intro { display: grid; }
+.intro.done { transform: translateY(-101%); pointer-events: none; }
+.intro-in { display: grid; justify-items: center; gap: 1.4rem; position: relative; padding: 2rem; }
+.intro img { width: clamp(90px, 14vw, 150px); animation: introLogo 1s cubic-bezier(.7, 0, .2, 1) both; }
+.intro svg { position: absolute; width: min(78vw, 520px); height: auto; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.intro circle { fill: none; stroke: var(--sand); stroke-width: 1; stroke-dasharray: 1500; stroke-dashoffset: 1500; animation: introRing 1.6s .1s ease-out forwards; opacity: .6; }
+.intro .tag { animation: introTxt .7s .5s both; }
+@keyframes introLogo { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes introRing { to { stroke-dashoffset: 0; } }
+@keyframes introTxt { from { opacity: 0; transform: translateY(8px); } }
+
+/* 01 hero */
+.hero-pin { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: var(--cream); display: grid; place-items: center; }
+.hero-pin::before { content: ""; position: absolute; inset: 0; background: repeating-radial-gradient(circle at 62% 56%, transparent 0 139px, rgba(22, 40, 64, .05) 139px 140px); }
+.hero-title { position: relative; z-index: 1; text-align: left; width: 100%; padding-left: var(--gut); padding-right: var(--gut-r); max-width: 1440px; }
+.hero-title .hl { display: block; will-change: transform; }
+.hero-title .hl:nth-child(2) { padding-left: 7vw; }
+#ball1 { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.hero-tags { position: absolute; z-index: 3; }
+.hero-tags.tl { left: var(--gut); top: calc(env(safe-area-inset-top, 0px) + 84px); }
+.hero-tags.tr { right: var(--gut-r); top: calc(env(safe-area-inset-top, 0px) + 84px); text-align: right; }
+.hero-tags.bl { left: var(--gut); bottom: 56px; }
+.hero-tags.br { right: var(--gut-r); bottom: 56px; text-align: right; }
+.kgm { font-family: var(--body); font-weight: 700; letter-spacing: .32em; font-size: 1.15em; }
+.scrollcue { position: absolute; z-index: 3; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+.scrollcue i { width: 1px; height: 34px; background: currentColor; transform-origin: top; }
+@media (prefers-reduced-motion: no-preference) { .scrollcue i { animation: cue 2s ease-in-out infinite; } }
+@keyframes cue { 0% { transform: scaleY(0); } 55% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+.ball-fallback { position: absolute; z-index: 2; width: min(46vh, 60vw); aspect-ratio: 1; border-radius: 50%; right: 12%; top: 50%; transform: translateY(-46%); background: radial-gradient(circle at 34% 28%, #efe2d5, #cbb4a2 55%, #8f7765); }
+
+/* 02 project */
+.ledger { display: block; font-family: var(--display); font-weight: 400; text-transform: uppercase; line-height: .88; font-size: clamp(3.1rem, 11.6vw, 11.5rem); letter-spacing: .005em; }
+.lrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1rem; border-bottom: 1px solid var(--line); padding-block: .1em .04em; }
+.lrow:nth-child(2) { padding-left: 9vw; }
+.lrow:nth-child(3) { padding-left: 18vw; }
+.lrow small { font-family: var(--body); font-size: .6875rem; font-weight: 600; letter-spacing: .24em; line-height: 1.6; text-align: right; padding-bottom: 1.4rem; max-width: 16ch; }
+.project-body { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: end; margin-top: clamp(2.5rem, 6vw, 5rem); }
+.project-photo { aspect-ratio: 4 / 3; }
+.project-lead { font-size: clamp(1.125rem, 1.8vw, 1.4375rem); line-height: 1.4; }
+.project-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: end; }
+.project-fig { position: relative; aspect-ratio: 3 / 4.4; max-width: 420px; width: 100%; justify-self: end; }
+.project-fig .ph { position: absolute; inset: 0; }
+.court { position: absolute; pointer-events: none; }
+.court path, .court circle, .court rect { fill: none; stroke: currentColor; stroke-width: 1.2; }
+.project-fig .court { width: 150%; left: -62%; bottom: -14%; color: var(--navy); opacity: .5; }
+.counters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(3rem, 8vw, 7rem); border-top: 1px solid var(--line); }
+.counter { padding: 1.25rem 1rem 0 0; min-width: 0; }
+.counter + .counter { border-left: 1px solid var(--line); padding-left: clamp(.75rem, 2vw, 2rem); }
+.counter .num { font-size: clamp(5rem, 21vw, 21rem); line-height: .8; font-variant-numeric: tabular-nums; }
+.counter .tag { margin-top: 1rem; display: block; }
+
+/* 03 coach */
+.coach-stage { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; display: grid; place-items: center; }
+.coach-name { position: absolute; inset: 0; display: grid; align-content: center; z-index: 1; color: var(--cream); padding-inline: var(--gut); pointer-events: none; }
+.coach-name .a { text-align: left; }
+.coach-name .b { text-align: right; }
+.coach-photo { position: relative; z-index: 2; height: 82%; aspect-ratio: 2 / 3; max-width: 78vw; clip-path: inset(0 round 44px); }
+.coach-photo .ph { position: absolute; inset: 0; }
+.coach-zoom { position: absolute; inset: 0; clip-path: circle(0% at 50% 34%); }
+.coach-zoom img { width: 100%; height: 100%; object-fit: cover; object-position: 45% 40%; }
+.coach-label { position: absolute; z-index: 3; left: var(--gut); bottom: 28px; }
+@media (min-width: 900px) { .coach-label, .mind-count { display: none; } }
+.coach-label2 { position: absolute; z-index: 3; right: var(--gut-r); bottom: 28px; text-align: right; }
+.coach-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2rem, 6vw, 6rem); }
+.facts { border-top: 1px solid var(--line-d); }
+.fact { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 1rem; padding-block: 1.1rem; border-bottom: 1px solid var(--line-d); }
+.fact .tag { color: var(--sand); padding-top: .35rem; }
+.fact p { color: rgba(242, 233, 222, .72); font-size: .9375rem; margin-top: .3rem; }
+.src { font-size: .75rem; color: rgba(242, 233, 222, .6); margin-top: 1rem; }
+.closing { margin-top: clamp(4rem, 10vw, 9rem); color: var(--sand); }
+
+/* 04 people */
+.people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.5rem); margin-top: clamp(2.5rem, 6vw, 5rem); }
+.profile { position: relative; min-width: 0; }
+.profile .ph { aspect-ratio: 3 / 4; }
+.profile:nth-child(2) { margin-top: clamp(2rem, 8vw, 8rem); }
+.profile-meta { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-top: 1rem; border-top: 1px solid var(--line); padding-top: .9rem; }
+.profile-meta .h3 { max-width: 9ch; }
+.people-copy { margin-top: clamp(2.5rem, 6vw, 5rem); margin-left: auto; }
+
+/* 05 work */
+.bleed { height: 92vh; min-height: 420px; }
+.bleed-cap { position: absolute; z-index: 2; left: var(--gut); bottom: 24px; color: var(--cream); }
+@media (min-width: 900px) { .bleed-cap { left: auto; right: var(--gut-r); } }
+.work-stage { overflow: hidden; }
+.work-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2rem; }
+.work-track { display: flex; gap: clamp(14px, 2vw, 26px); padding-top: clamp(2rem, 4vw, 3.5rem); width: max-content; padding-left: var(--gut); padding-right: var(--gut-r); will-change: transform; }
+.wcard { width: clamp(250px, 24vw, 340px); background: linear-gradient(172deg, #e2d0c2, #c4ad9b); border-radius: 999px; padding: 12px 12px clamp(2.5rem, 4vw, 3.5rem); text-align: center; flex: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5), 0 30px 50px -36px rgba(19, 38, 56, .8); color: var(--navy); }
+.wcard:nth-child(even) { margin-top: clamp(1.5rem, 4vw, 4rem); }
+.wdisc { aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--paper); display: grid; place-items: center; position: relative; }
+.wdisc img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); }
+.wdisc .num { font-size: clamp(5rem, 9vw, 8rem); }
+.wcard .tag { display: block; margin-top: 1.4rem; }
+.wcard .h3 { margin-top: .5rem; padding-inline: 1rem; }
+.wcard p { font-size: .9375rem; line-height: 1.45; margin-top: .7rem; padding-inline: 1.6rem; color: rgba(22, 40, 64, .78); }
+.subject { margin-top: 2rem; color: rgba(242, 233, 222, .6); }
+@media (max-width: 899px) { .work-scroller { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; } .wcard { scroll-snap-align: center; } .wcard:nth-child(even) { margin-top: 0; } }
+
+/* 06 global */
+.global-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.globe { width: 100%; max-width: 620px; justify-self: center; color: var(--navy); }
+.globe .g { fill: none; stroke: currentColor; stroke-width: 1; opacity: .35; }
+.globe .arc { fill: none; stroke: currentColor; stroke-width: 1.4; }
+.globe .dot { fill: var(--navy); }
+.big20 { position: absolute; right: -2vw; top: 2vw; font-size: clamp(14rem, 46vw, 46rem); line-height: .78; color: transparent; -webkit-text-stroke: 1.5px rgba(22, 40, 64, .16); pointer-events: none; user-select: none; }
+.slots { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(8px, 1.4vw, 20px); margin-top: clamp(3rem, 7vw, 6rem); }
+.slot { text-align: center; min-width: 0; }
+.slot i { display: block; aspect-ratio: 1; border-radius: 50%; border: 1px dashed rgba(22, 40, 64, .45); background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .5), rgba(209, 189, 175, .25)); }
+.slot b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.125rem; margin-top: .5rem; }
+.slot-note { margin-top: 1.5rem; color: rgba(22, 40, 64, .65); }
+@media (max-width: 899px) { .slots { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+.arrival { position: relative; background: var(--night); color: var(--cream); overflow: hidden; padding-block: clamp(4rem, 9vw, 8rem); }
+.arrival .chhead { border-color: var(--line-d); }
+.arrival-bg { position: absolute; inset: -8%; opacity: .5; }
+.arrival-bg img { width: 100%; height: 100%; object-fit: cover; filter: blur(46px) saturate(1.2); }
+.arrival-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(11, 15, 21, .25), rgba(11, 15, 21, .9) 75%); }
+.arrival-in { position: relative; }
+.arrival-stage { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: clamp(1rem, 3vw, 3rem); }
+.aw { font-size: clamp(2.8rem, 8.4vw, 8.5rem); }
+.aw.a { text-align: right; }
+.arrival-copy { margin: clamp(2rem, 5vw, 4rem) auto 0; text-align: center; color: rgba(242, 233, 222, .78); }
+.phone { position: relative; width: clamp(250px, 27vw, 400px); aspect-ratio: 9 / 16; border-radius: 40px; overflow: hidden; background: var(--night); box-shadow: 0 0 0 1px rgba(242, 233, 222, .35), 0 0 0 10px rgba(242, 233, 222, .08), 0 60px 90px -40px #000; }
+.vbar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(242, 233, 222, .2); }
+.vbar i { display: block; height: 100%; width: 0; background: var(--sand); }
+.vctl { position: absolute; left: 12px; right: 12px; bottom: 18px; display: flex; justify-content: space-between; gap: .5rem; }
+.vctl button { border: 0; border-radius: 999px; padding: .55rem .95rem; font-size: .6875rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; background: rgba(11, 15, 21, .62); color: var(--cream); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background .2s, color .2s; }
+.vctl button:hover { background: var(--cream); color: var(--navy); }
+.vctl [aria-pressed="true"] .off, .vctl [aria-pressed="false"] .on { display: none; }
+.welcome { display: none; }
+.phone video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.welcome-h { font-size: clamp(2.6rem, 7vw, 6.5rem); margin-top: 1rem; }
+@media (max-width: 899px) { .arrival-stage { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; } .aw.a { text-align: center; } .aw br { display: none; } .lrow { grid-template-columns: minmax(0, 1fr); gap: 0; } .lrow small { text-align: left; padding-bottom: .9rem; max-width: none; } .lrow:nth-child(2) { padding-left: 5vw; } .lrow:nth-child(3) { padding-left: 10vw; } .project-body { grid-template-columns: minmax(0, 1fr); } }
+
+/* 07 island */
+.island { overflow: hidden; }
+.island .court { width: min(120vw, 1500px); left: 50%; top: 50%; transform: translate(-50%, -50%); color: var(--sand); opacity: .22; }
+.island-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem; align-items: end; }
+.road { height: clamp(90px, 16vw, 200px); position: relative; margin-top: clamp(3rem, 8vw, 7rem); }
+.road svg { width: 100%; height: 100%; }
+.road path { fill: none; stroke: var(--sand); stroke-width: 2; stroke-dasharray: 18 14; opacity: .7; }
+
+/* 08 kgm */
+.kgm-stage { position: relative; height: 100vh; height: 100svh; min-height: 600px; overflow: hidden; display: grid; }
+.kgm-img { position: absolute; inset: 0; }
+.kgm-img img { width: 100%; height: 100%; object-fit: cover; }
+.kgm-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11, 15, 21, .82), rgba(11, 15, 21, .1) 60%), linear-gradient(0deg, rgba(11, 15, 21, .7), transparent 40%); }
+.sweep { position: absolute; inset: 0; background: linear-gradient(100deg, transparent 40%, rgba(255, 255, 255, .16) 50%, transparent 60%); transform: translateX(-100%); pointer-events: none; }
+.kgm-copy { position: relative; z-index: 2; align-self: end; padding-bottom: clamp(3rem, 8vh, 6rem); width: 100%; }
+.kgm-top { position: absolute; z-index: 2; top: calc(env(safe-area-inset-top, 0px) + 84px); left: var(--gut); right: var(--gut-r); display: flex; justify-content: space-between; gap: 1rem; }
+.detail-imgs { position: absolute; inset: 0; }
+.detail-imgs .kgm-img:nth-child(2) { opacity: 0; }
+.words { position: relative; z-index: 2; display: grid; place-items: center; width: 100%; height: 100%; }
+.words .mega { grid-area: 1 / 1; font-size: clamp(3.4rem, 15vw, 15rem); text-align: center; }
+.motion .words .mega { opacity: 0; }
+.words-static { display: none; }
+.twoworlds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 22px); }
+.twoworlds .ph { aspect-ratio: 4 / 5; }
+.tw-copy { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: end; margin-top: clamp(2.5rem, 6vw, 5rem); }
+.lockup { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.5rem); margin-top: 2.5rem; }
+.lockup img { width: clamp(48px, 6vw, 78px); height: auto; }
+.lockup .x { font-weight: 300; font-size: 1.5rem; opacity: .6; }
+.lockup .kgm { font-size: clamp(1.75rem, 4vw, 3.25rem); }
+
+/* 09 program */
+.months { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); margin-top: clamp(2.5rem, 6vw, 5rem); }
+.month { background: var(--paper); border-radius: clamp(24px, 3vw, 44px); padding: clamp(1.25rem, 3vw, 2.5rem); min-width: 0; }
+.month .num { font-size: clamp(3.5rem, 11vw, 10rem); margin-top: 1.5rem; }
+.month-top { display: flex; justify-content: space-between; }
+.timeline { position: relative; margin-top: clamp(3rem, 7vw, 6rem); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; padding-top: 2.25rem; }
+.timeline .rail { position: absolute; left: 0; right: 0; top: 8px; height: 2px; background: var(--line); }
+.timeline .rail i { position: absolute; inset: 0; background: var(--navy); transform-origin: left; display: block; }
+.tl-item { position: relative; min-width: 0; }
+.tl-item::before { content: ""; position: absolute; top: calc(-2.25rem + 2px); left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--navy); box-shadow: 0 0 0 4px var(--cream); }
+.tl-item .tag { color: var(--stone); }
+.tl-item .h3 { font-size: clamp(1.25rem, 2vw, 1.75rem); margin-top: .4rem; }
+@media (max-width: 899px) { .timeline { grid-template-columns: minmax(0, 1fr); padding-top: 0; padding-left: 2rem; gap: 1.6rem; } .timeline .rail { left: 6px; right: auto; top: 6px; bottom: 6px; width: 2px; height: auto; } .timeline .rail i { transform-origin: top; } .tl-item::before { top: .35rem; left: -2rem; } }
+
+/* 10 environment */
+.env { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(12px, 2vw, 24px); margin-top: clamp(2.5rem, 6vw, 5rem); }
+.env-card { min-width: 0; }
+.env-card .ph { aspect-ratio: 5 / 4; }
+.env-card .h3 { margin-top: 1rem; }
+.env-card p { margin-top: .4rem; color: rgba(22, 40, 64, .75); max-width: 44ch; }
+
+.support { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: clamp(12px, 1.6vw, 20px); }
+.sup { background: var(--paper); border-radius: 30px; padding: clamp(1.25rem, 2.4vw, 2rem); min-width: 0; display: grid; gap: 2.5rem; align-content: space-between; }
+.sup .tag { color: var(--stone); }
+.sup .h3 { font-size: clamp(1.75rem, 2.8vw, 2.5rem); }
+.sup p { margin-top: .5rem; color: rgba(22, 40, 64, .75); font-size: .9375rem; }
+
+.stay-head { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: end; }
+.stay { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.3fr); gap: clamp(10px, 1.4vw, 20px); margin-top: clamp(2rem, 5vw, 4rem); }
+.stay figure { margin: 0; min-height: 0; }
+.stay-big { aspect-ratio: 3 / 4.1; }
+.stay-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(10px, 1.4vw, 20px); min-height: 0; }
+.stay-wide { grid-column: 1 / -1; }
+@media (min-width: 900px) { .stay-side { height: 0; min-height: 100%; } }
+.stay-head .h2 { font-size: clamp(2.6rem, 7.4vw, 7rem); }
+.stay figcaption { position: absolute; z-index: 2; left: 18px; bottom: 16px; color: var(--cream); }
+@media (max-width: 899px) { .stay-head, .stay { grid-template-columns: minmax(0, 1fr); } .stay-side { grid-template-rows: none; } .stay-side figure { aspect-ratio: 4 / 5; } .stay-side .stay-wide { aspect-ratio: 16 / 11; } }
+
+/* 11 mindset */
+.mind-stage { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; display: grid; place-items: center; }
+.mind-bg { position: absolute; inset: 0; opacity: .2; }
+.mind-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) contrast(1.2); }
+.mind-words { position: relative; display: grid; place-items: center; width: 100%; }
+.mind-words .mega { grid-area: 1 / 1; font-size: clamp(3.2rem, 15.5vw, 16rem); text-align: center; }
+.motion .mind-pin .mind-words .mega { opacity: 0; }
+.mind-words.stacked { gap: .1em; }
+.mind-words.stacked .mega { grid-area: auto; font-size: clamp(3rem, 13vw, 6rem); }
+.mind-count { position: absolute; left: var(--gut); bottom: 28px; }
+
+/* 12 partners */
+.partner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); border-radius: clamp(24px, 3vw, 44px); overflow: hidden; background: var(--night); color: var(--cream); margin-top: clamp(2.5rem, 6vw, 5rem); }
+.partner .ph { min-height: 340px; }
+.partner-body { padding: clamp(1.5rem, 4vw, 4rem); display: grid; align-content: space-between; gap: 2rem; }
+.partner-body .kgm { font-size: clamp(3rem, 8vw, 6.5rem); display: block; margin-top: .6rem; }
+
+/* 13 final */
+.final { overflow: hidden; text-align: center; }
+#ball2 { width: min(60vw, 380px); aspect-ratio: 1; margin-inline: auto; display: block; }
+.final .mega { font-size: clamp(3.4rem, 13vw, 13rem); }
+.final-logo { width: clamp(110px, 16vw, 200px); height: auto; margin: clamp(3rem, 7vw, 6rem) auto 0; }
+.final-meta { margin-top: 2rem; display: grid; gap: .2rem; }
+.btns { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 2.5rem; }
+.btn { display: inline-flex; align-items: center; gap: .6rem; border-radius: 999px; padding: .95rem 1.5rem; font-size: .75rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; border: 1.5px solid var(--cream); background: transparent; color: var(--cream); transition: background .25s, color .25s, transform .25s; }
+.btn:hover { background: var(--cream); color: var(--navy); transform: translateY(-2px); }
+.btn.fill { background: var(--cream); color: var(--navy); }
+.btn.fill:hover { background: var(--sand); border-color: var(--sand); }
+.mailline { margin-top: 1.5rem; font-size: 1rem; user-select: all; }
+.sign { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: clamp(3rem, 7vw, 6rem); padding-top: 1.25rem; border-top: 1px solid var(--line-d); text-align: left; }
+
+a:focus-visible, button:focus-visible { outline: 2px solid var(--sand); outline-offset: 3px; }
+
+@media (max-width: 899px) {
+  .project-grid, .coach-body, .global-grid, .island-grid, .tw-copy, .partner, .work-head { grid-template-columns: minmax(0, 1fr); }
+  .project-fig { justify-self: start; max-width: 300px; }
+  .hero-title .hl:nth-child(2) { padding-left: 0; }
+  .hero-tags.bl { bottom: 30px; } .hero-tags.br { left: var(--gut); right: auto; text-align: left; bottom: 84px; } .scrollcue { left: auto; right: var(--gut-r); transform: none; bottom: 30px; } .scrollcue span { display: none; }
+  .hero-title { align-self: start; padding-top: 150px; }
+  .coach-label, .coach-label2 { bottom: 16px; }
+  .coach-photo { height: 66%; }
+  .people { gap: 12px; }
+  .words-static { display: none; }
+}
+
+/* static / reduced motion and print: everything visible, nothing pinned */
+html:not(.motion) .words .mega, html:not(.motion) .mind-words .mega { grid-area: auto; }
+html:not(.motion) .words, html:not(.motion) .mind-words { align-content: center; }
+html:not(.motion) .coach-zoom { display: none; }
+@media print {
+  @page { size: A4; margin: 0; }
+  .nav, .chapter, .progress, .intro, .grain, .scrollcue, #ball1, #ball2, .btns, .sweep { display: none !important; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .ch { break-inside: avoid; page-break-inside: avoid; }
+  .hero-pin, .coach-stage, .kgm-stage, .mind-stage { height: 270mm; min-height: 0; }
+  .work-track { flex-wrap: wrap; width: auto; transform: none !important; }
+  .mega { font-size: 30mm; } .h2 { font-size: 22mm; }
+  .words .mega, .mind-words .mega { grid-area: auto; opacity: 1 !important; font-size: 22mm; }
+  .coach-zoom { display: none; }
+}
+html, body { overflow-x: clip; }
+.intro img { height: auto; }
+@media (min-width: 900px) { .hero-title { font-size: min(17.5vw, 25vh, 17rem); } }
+.btn.navy { border-color: var(--navy); color: var(--navy); }
+.btn.navy:hover { background: var(--navy); color: var(--cream); }
+.btn.navy.fill { background: var(--navy); color: var(--cream); }
+.btn.navy.fill:hover { background: var(--navy-deep); border-color: var(--navy-deep); }
+.cta-row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: clamp(2rem, 4vw, 3rem); }
+.school-grid { margin-top: clamp(2.5rem, 6vw, 5rem); }
+.campus-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.campus-grid .facts { margin-top: 2rem; }
+.note { margin-top: 1.5rem; color: var(--sand); }
+@media (max-width: 899px) { .campus-grid { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 
-<a class="skip-link" href="#main">Saltar al contenido</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
 
-
-<header class="site-header" id="siteHeader">
-  <div class="container header-inner">
-    <a href="#inicio" class="brand">
-      <img src="assets/img/logo.svg" alt="ESD Hoops" class="brand-mark">
-      <span class="brand-name">ESD <strong>HOOPS</strong></span>
-    </a>
-
-    <nav class="main-nav" id="mainNav">
-      <a href="#inicio">Inicio</a>
-      <a href="#nosotros">Nosotros</a>
-      <a href="#programas">Programas</a>
-      <a href="#camp-cazorla">Camp Cazorla</a>
-      <a href="#contacto" class="nav-cta">Contáctanos</a>
-    </nav>
-
-    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">
-      <span></span><span></span><span></span>
-    </button>
+<div class="intro" id="intro" aria-hidden="true">
+  <svg viewBox="0 0 520 520"><circle cx="260" cy="260" r="230"/></svg>
+  <div class="intro-in">
+    <img src="assets/esd-light.png" width="448" height="686" alt="">
+    <p class="tag">ESD Hoops<br>Basketball Club<br>Gran Canaria</p>
   </div>
-</header>
+</div>
 
-<main id="main">
+<nav class="nav" id="nav" aria-label="Principal">
+  <a class="nav-logo" href="#top" aria-label="ESD Hoops"><img class="d" src="assets/esd-dark.png" width="448" height="686" alt=""><img class="l" src="assets/esd-light.png" width="448" height="686" alt=""></a>
+  <div class="nav-links" id="navLinks">
+    <a href="#club">El club</a>
+    <a href="#programas">Programas</a>
+    <a href="#campus">Campus</a>
+    <a href="#experience">Experience</a>
+    <a href="#equipo">Equipo</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <div class="nav-right">
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menú</button>
+  </div>
+</nav>
+<p class="chapter tag" id="chapter" aria-hidden="true">01 — ESD Hoops</p>
 
-  <section class="hero" id="inicio">
-    <div class="hero-court" aria-hidden="true"></div>
-    <div class="container hero-inner">
-      <div class="hero-text">
-        <p class="eyebrow eyebrow-light reveal">Eventos deportivos de baloncesto</p>
-        <h1 class="reveal">Elevamos el juego,<br>evento por evento</h1>
-        <p class="hero-sub reveal">
-          Torneos 3x3, liga 5x5 estilo AAU, camps con jugadores profesionales, combines y showcases.
-          ESD Hoops crea los escenarios donde los jugadores compiten, se desarrollan y se dan a conocer.
-        </p>
-        <div class="hero-actions reveal">
-          <a href="#programas" class="btn btn-primary">Ver programas</a>
-          <a href="#contacto" class="btn btn-outline btn-on-dark">Contáctanos</a>
-        </div>
+<main>
+
+<!-- 01 HERO -->
+<section class="ch hero" id="top" data-theme="light" data-chapter="01 — ESD Hoops">
+  <div class="hero-pin">
+    <p class="hero-tags tl tag">ESD Hoops<br>Basketball Club</p>
+    <p class="hero-tags tr tag">Gran Canaria</p>
+    <h1 class="mega hero-title"><span class="hl">Train</span><span class="hl">Beyond</span><span class="hl">Borders.</span></h1>
+    <canvas id="ball1" aria-hidden="true"></canvas>
+    <p class="hero-tags bl tag">Entrenamientos · Colegios · Campus<br>Experience · Torneos</p>
+    <p class="hero-tags br tag"><span>Main partner</span> — <span class="kgm">KGM</span></p>
+    <p class="scrollcue tag"><span>Desliza para explorar</span><i></i></p>
+  </div>
+</section>
+
+<!-- 02 CLUB -->
+<section class="ch sandbg pad" id="club" data-theme="light" data-chapter="02 — The Club">
+  <div class="wrap">
+    <div class="chhead tag"><span>02 — The Club</span><span>Gran Canaria</span></div>
+    <h2 class="ledger">
+      <span class="lrow"><span class="ln"><span>One Club.</span></span><small>Baloncesto en Gran Canaria</small></span>
+      <span class="lrow"><span class="ln"><span>Every Level.</span></span><small>Del colegio al nivel internacional</small></span>
+      <span class="lrow"><span class="ln"><span>One Mission.</span></span><small>Formar jugadores</small></span>
+    </h2>
+    <div class="project-body">
+      <figure class="ph warm r40 project-photo"><img data-par src="assets/huddle-wide.webp" width="1333" height="1000" alt="Jugadores reunidos alrededor del entrenador durante una sesión de ESD Hoops" style="object-position:50% 60%"></figure>
+      <div>
+        <p class="copy project-lead rv">ESD Hoops es un club de baloncesto de Gran Canaria dedicado a la formación y a la técnica individual.</p>
+        <p class="copy rv">Entrenamos a jugadores de todas las edades, llevamos el baloncesto a los colegios, organizamos campus y torneos y recibimos en la isla a jugadores de otros países.</p>
       </div>
-    </div>
-  </section>
-
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span>TORNEOS 3X3</span><span class="dot">•</span>
-      <span>LIGA 5X5 ESTILO AAU</span><span class="dot">•</span>
-      <span>BASKETBALL CAMPS</span><span class="dot">•</span>
-      <span>COMBINES</span><span class="dot">•</span>
-      <span>SHOWCASE CAMPS</span><span class="dot">•</span>
-      <span>TORNEOS 3X3</span><span class="dot">•</span>
-      <span>LIGA 5X5 ESTILO AAU</span><span class="dot">•</span>
-      <span>BASKETBALL CAMPS</span><span class="dot">•</span>
-      <span>COMBINES</span><span class="dot">•</span>
-      <span>SHOWCASE CAMPS</span><span class="dot">•</span>
     </div>
   </div>
+</section>
 
-  <section class="registration-banner">
-    <div class="container registration-inner">
-      <div class="registration-text">
-        <p class="eyebrow">Inscripciones abiertas · Septiembre</p>
-        <h2>ESD Street Series — Torneos 3x3</h2>
-      </div>
-      <div class="registration-links">
-        <a href="https://play.fiba3x3.com/events/65506e7c-f001-4730-b86d-65c6c6a6ead4" target="_blank" rel="noopener" class="btn btn-primary">Regístrate: ESD Street Series I</a>
-        <a href="https://play.fiba3x3.com/events/45a0f26a-16e8-4c41-ad18-a30b5e0b0f8b" target="_blank" rel="noopener" class="btn btn-outline">Regístrate: ESD Street Series I Senior</a>
-      </div>
+<!-- 03 PROGRAMAS -->
+<section class="ch deep" id="programas" data-theme="dark" data-chapter="03 — What We Do">
+  <div class="bleed ph warm"><img data-par src="assets/jumper.webp" width="1120" height="1400" alt="Jugador lanzando a canasta en una pista exterior de la isla" loading="lazy" style="object-position:50% 30%"><p class="tag bleed-cap">ESD Street Series · Gran Canaria</p></div>
+  <div class="work-stage pad">
+    <div class="wrap">
+      <div class="chhead tag"><span>03 — What We Do</span><span>Todo lo que hace el club</span></div>
+      <h2 class="h2"><span class="ln"><span>The Work</span></span><span class="ln"><span>Never Stops.</span></span></h2>
     </div>
-  </section>
+    <div class="work-scroller"><div class="work-track" id="workTrack"></div></div>
+    <div class="wrap"><p class="tag subject">Fechas e inscripciones de cada programa, por contacto</p></div>
+  </div>
+</section>
 
-  <section class="section" id="nosotros">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Quiénes somos</p>
-        <h2>Baloncesto competitivo,<br>con propósito</h2>
+<!-- 04 CAMPUS -->
+<section class="ch dark island pad" id="campus" data-theme="dark" data-chapter="04 — Easter Campus">
+  <svg class="court draw" viewBox="0 0 1200 640" aria-hidden="true"><rect x="10" y="10" width="1180" height="620"/><path d="M600 10 V630"/><circle cx="600" cy="320" r="90"/><rect x="10" y="230" width="190" height="180"/><circle cx="200" cy="320" r="90"/><path d="M10 70 H120 A300 300 0 0 1 120 570 H10"/><rect x="1000" y="230" width="190" height="180"/><circle cx="1000" cy="320" r="90"/><path d="M1190 70 H1080 A300 300 0 0 0 1080 570 H1190"/></svg>
+  <div class="wrap" style="position:relative">
+    <div class="chhead tag"><span>04 — Easter Campus</span><span>Semana Santa 2027</span></div>
+    <div class="campus-grid">
+      <div>
+        <h2 class="h2"><span class="ln"><span>Easter</span></span><span class="ln"><span>Campus.</span></span></h2>
+        <p class="copy rv" style="margin-top:2rem;font-size:clamp(1.125rem,1.9vw,1.5rem);line-height:1.4">Días de entrenamiento intensivo en vacaciones, centrados en la técnica individual. Plazas limitadas.</p>
       </div>
-      <div class="about-grid">
-        <p class="about-text reveal">
-          <strong>ESD Hoops</strong> es una empresa de eventos deportivos dedicada al baloncesto.
-          Diseñamos torneos, ligas y campamentos que retan a los jugadores dentro de la cancha y los
-          preparan para el siguiente nivel fuera de ella. Desde competencias 3x3 de alta intensidad
-          hasta una liga 5x5 con formato estilo AAU americana, pasando por camps de desarrollo junto
-          a jugadores profesionales, evaluaciones físicas en nuestros combines y showcases para darse
-          a conocer ante nuevas oportunidades: cada evento de ESD Hoops está pensado para hacer crecer
-          el juego de cada participante.
-        </p>
-        <div class="about-score reveal">
-          <div class="score-row"><span class="score-num">01</span><p>Competencia real, formatos serios</p></div>
-          <div class="score-row"><span class="score-num">02</span><p>Desarrollo con jugadores profesionales</p></div>
-          <div class="score-row"><span class="score-num">03</span><p>Visibilidad para el futuro de cada jugador</p></div>
+      <div>
+        <p class="tag rv" style="color:var(--sand)">Cómo se consigue la plaza</p>
+        <div class="facts rv">
+          <div class="fact"><span class="tag">01</span><div><h3 class="h3" style="font-size:1.375rem">Solicitud</h3><p>La familia envía la solicitud de plaza.</p></div></div>
+          <div class="fact"><span class="tag">02</span><div><h3 class="h3" style="font-size:1.375rem">Revisión</h3><p>El club revisa cada solicitud.</p></div></div>
+          <div class="fact"><span class="tag">03</span><div><h3 class="h3" style="font-size:1.375rem">Confirmación</h3><p>Confirmamos la plaza y se formaliza la inscripción.</p></div></div>
         </div>
+        <p class="tag note rv">Fechas, sede y precio · muy pronto</p>
+        <div class="cta-row rv"><a class="btn fill" href="#contacto">Pedir información del campus</a></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="section section-alt angled" id="programas">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Lo que hacemos</p>
-        <h2>Nuestros programas</h2>
+<!-- 05 EXPERIENCE -->
+<section class="ch creambg" id="experience" data-theme="light" data-chapter="05 — International Experience" style="overflow:hidden">
+  <p class="num big20" aria-hidden="true">20</p>
+  <div class="wrap pad" style="position:relative">
+    <div class="chhead tag"><span>05 — International Basketball Experience</span><span>Mayo — junio 2027</span></div>
+    <div class="global-grid">
+      <div>
+        <h2 class="h2"><span class="ln"><span>Different</span></span><span class="ln"><span>Origins.</span></span><span class="ln"><span>One Game.</span></span></h2>
+        <p class="copy rv" style="margin-top:2rem">Veinte jugadores de distintos países se reúnen en Gran Canaria en mayo y junio de 2027 para entrenar con Vincenzo Esposito y el equipo de ESD Hoops.</p>
+        <div class="cta-row rv"><a class="btn navy fill" href="experience/">Ver la Experience</a></div>
       </div>
-
-      <div class="programs-grid">
-
-        <article class="program-card reveal">
-          <div class="program-icon">
-            <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="19" stroke="currentColor" stroke-width="3"/><path d="M24 5v38M6.5 15.5c6 4 29.5 4 35 0M6.5 32.5c6-4 29.5-4 35 0" stroke="currentColor" stroke-width="3"/></svg>
-          </div>
-          <h3>Torneos 3x3</h3>
-          <p>Competencias rápidas e intensas de tres contra tres, con la energía y el formato que definen el baloncesto de calle a nivel competitivo.</p>
-        </article>
-
-        <article class="program-card reveal">
-          <div class="program-icon">
-            <svg viewBox="0 0 48 48" fill="none"><path d="M24 4l6 12 13 2-9.5 9 2.3 13L24 33l-11.8 7 2.3-13-9.5-9 13-2z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
-          </div>
-          <h3>Liga 5x5 (Estilo AAU)</h3>
-          <p>Liga de cinco contra cinco inspirada en el modelo AAU americano: temporada regular, calendario de partidos y desarrollo continuo por equipos.</p>
-        </article>
-
-        <article class="program-card reveal">
-          <div class="program-icon">
-            <svg viewBox="0 0 48 48" fill="none"><path d="M24 6c-6 0-9 5-9 10s3 8 9 8 9-3 9-8-3-10-9-10z" stroke="currentColor" stroke-width="3"/><path d="M9 42c1-9 7-14 15-14s14 5 15 14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Basketball Camps</h3>
-          <p>Campamentos de baloncesto con jugadores profesionales invitados, enfocados en técnica, fundamentos y mentalidad competitiva.</p>
-        </article>
-
-        <article class="program-card reveal">
-          <div class="program-icon">
-            <svg viewBox="0 0 48 48" fill="none"><path d="M6 40l10-22 8 12 6-10 12 20" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="16" cy="18" r="3" fill="currentColor"/></svg>
-          </div>
-          <h3>Combines</h3>
-          <p>Evaluaciones a lo largo del año que miden rendimiento físico y habilidades de baloncesto, con métricas claras del progreso de cada jugador.</p>
-        </article>
-
-        <article class="program-card reveal">
-          <div class="program-icon">
-            <svg viewBox="0 0 48 48" fill="none"><path d="M4 24s7-13 20-13 20 13 20 13-7 13-20 13S4 24 4 24z" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="24" r="5" stroke="currentColor" stroke-width="3"/></svg>
-          </div>
-          <h3>Showcase Camps</h3>
-          <p>Espacios donde los jugadores se muestran ante posibles futuros equipos, programas y entrenadores en busca de nuevas oportunidades.</p>
-        </article>
-
-      </div>
+      <svg class="globe" id="globe" viewBox="0 0 600 600" role="img" aria-label="Líneas de todo el mundo que se encuentran en Gran Canaria"></svg>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="section camp-feature" id="camp-cazorla">
-    <div class="container camp-feature-inner">
-      <div class="camp-feature-text reveal">
-        <p class="eyebrow eyebrow-light">Camp especial</p>
-        <h2>Camp con Maite Cazorla</h2>
-        <p>
-          Estamos preparando un campamento de baloncesto junto a la jugadora profesional
-          <strong>Maite Cazorla</strong>, una oportunidad única para entrenar, aprender y compartir
-          cancha con talento de nivel profesional. Muy pronto compartiremos fechas, sede e
-          inscripciones.
-        </p>
-        <a href="#contacto" class="btn btn-outline btn-on-dark">Quiero más información</a>
+<!-- 06 COACH -->
+<section class="ch dark" id="coach" data-theme="dark" data-chapter="06 — The Coach">
+  <div class="coach-stage">
+    <div class="coach-name" aria-hidden="true"><p class="mega a">Vincenzo</p><p class="mega b">Esposito.</p></div>
+    <div class="coach-photo">
+      <div class="ph warm"><img src="assets/coach.webp" width="933" height="1400" alt="Vincenzo Esposito dirigiendo un entrenamiento" loading="lazy" style="object-position:50% 40%"></div>
+      <div class="coach-zoom" aria-hidden="true"><img src="assets/coach-shot.webp" width="933" height="1400" alt="" loading="lazy"></div>
+    </div>
+    <p class="coach-label tag">06 — The Coach</p>
+    <p class="coach-label2 tag">Head coach</p>
+  </div>
+  <div class="wrap pad">
+    <div class="coach-body">
+      <div>
+        <h2 class="h3 rv" style="font-size:clamp(2rem,4.6vw,4rem)">Vincenzo Esposito</h2>
+        <p class="tag rv" style="margin-top:.75rem;color:var(--sand)">Head coach</p>
       </div>
-      <div class="camp-feature-badge reveal" aria-hidden="true">
-        <div class="badge-ball spin-ball">
-          <svg viewBox="0 0 100 100" fill="none">
-            <circle cx="50" cy="50" r="38" stroke="#d9c4b0" stroke-width="3"/>
-            <path d="M50 12v76M14 32c10 7 62 7 72 0M14 68c10-7 62-7 72 0" stroke="#d9c4b0" stroke-width="3"/>
-          </svg>
+      <div>
+        <p class="copy rv" style="font-size:clamp(1.25rem,2.2vw,1.75rem);line-height:1.3">Experiencia. Conocimiento. Pasión por el juego.</p>
+        <p class="copy rv" style="margin-top:1.25rem;color:rgba(242,233,222,.78)">Exjugador y entrenador profesional, Vincenzo Esposito dirige el trabajo de pista en ESD Hoops.</p>
+        <div class="facts rv" style="margin-top:2.5rem">
+          <div class="fact"><span class="tag">01</span><div><h3 class="h3" style="font-size:1.375rem">Primer italiano en anotar en un partido de la NBA</h3><p>Disputó 30 partidos en la NBA con los Toronto Raptors.</p></div></div>
+          <div class="fact"><span class="tag">02</span><div><h3 class="h3" style="font-size:1.375rem">Entrenador del Año de la liga italiana, 2017</h3><p>Lo logró como entrenador de Pistoia.</p></div></div>
+          <div class="fact"><span class="tag">03</span><div><h3 class="h3" style="font-size:1.375rem">Entrenador en la máxima categoría</h3><p>Pistoia, Dinamo Sassari y Brescia están entre los equipos que ha dirigido.</p></div></div>
         </div>
-        <p class="badge-label">Jugadora profesional<br><strong>Maite Cazorla</strong></p>
+        <p class="src"><span>Fuentes:</span> <a href="https://en.wikipedia.org/wiki/Vincenzo_Esposito">Wikipedia</a>, <a href="https://eurohoops.net/en/eurocup/1011741/vincenzo-esposito-and-brescia-want-more">Eurohoops</a>, <a href="https://www.basketball-reference.com/players/e/esposvi01.html">Basketball Reference</a></p>
       </div>
     </div>
-  </section>
+    <p class="h2 closing"><span class="ln"><span>Experience</span></span><span class="ln"><span>that makes</span></span><span class="ln"><span>the difference.</span></span></p>
+  </div>
+</section>
 
-  <section class="section" id="contacto">
-    <div class="container contact-grid">
-      <div class="contact-text reveal">
-        <p class="eyebrow">Hablemos</p>
-        <h2>¿Listo para tu próximo torneo, liga o camp?</h2>
-        <p>
-          Escríbenos para conocer fechas, sedes e inscripciones de nuestros torneos 3x3,
-          la liga 5x5, los camps, combines y showcases.
-        </p>
-      </div>
-      <div class="contact-card reveal">
-        <a class="contact-email" href="mailto:info@esdhoops.com">info@esdhoops.com</a>
-        <a href="mailto:info@esdhoops.com?subject=Consulta%20ESD%20Hoops" class="btn btn-primary">Enviar correo</a>
+<!-- 07 EQUIPO -->
+<section class="ch creambg pad" id="equipo" data-theme="light" data-chapter="07 — The People">
+  <div class="wrap">
+    <div class="chhead tag"><span>07 — The People Behind the Game</span><span>El equipo de ESD Hoops</span></div>
+    <h2 class="h2"><span class="ln"><span>Two Minds.</span></span><span class="ln"><span>One Vision.</span></span></h2>
+    <div class="people">
+      <article class="profile rv">
+        <div class="ph warm r40"><img data-par src="assets/coach.webp" width="933" height="1400" alt="Vincenzo Esposito en la pista" loading="lazy" style="object-position:50% 35%"></div>
+        <div class="profile-meta"><h3 class="h3">Vincenzo Esposito</h3><p class="tag" style="text-align:right">01<br><span>Head coach</span></p></div>
+      </article>
+      <article class="profile rv">
+        <div class="ph warm r40"><img data-par src="assets/lead.webp" width="933" height="1400" alt="Julio Arocha en la pista durante un entrenamiento" loading="lazy" style="object-position:50% 30%"></div>
+        <div class="profile-meta"><h3 class="h3">Julio Arocha</h3><p class="tag" style="text-align:right">02<br><span>Director de operaciones</span></p></div>
+      </article>
+    </div>
+    <p class="copy people-copy rv" style="font-size:clamp(1.125rem,1.9vw,1.5rem);line-height:1.4">Una visión compartida del desarrollo del jugador, construida sobre el compromiso, el conocimiento y la ambición de crear oportunidades.</p>
+  </div>
+</section>
+
+<!-- 08 STREET SERIES -->
+<section class="ch sandbg pad" id="street" data-theme="light" data-chapter="08 — Street Series">
+  <div class="wrap">
+    <div class="chhead tag"><span>08 — ESD Street Series</span><span>Torneo 3x3</span></div>
+    <h2 class="h2"><span class="ln"><span>Street</span></span><span class="ln"><span>Series.</span></span></h2>
+    <p class="copy rv" style="margin-top:2rem;font-size:clamp(1.125rem,1.9vw,1.5rem);line-height:1.4">El torneo 3x3 del club. Street Flavour ganó la primera edición.</p>
+    <div class="twoworlds" style="margin-top:clamp(2.5rem,6vw,5rem)">
+      <div class="ph r40"><img data-par src="assets/accion-salto.jpg" width="1400" height="1750" alt="Varios jugadores saltando a por el balón en el ESD Street Series" loading="lazy"></div>
+      <div class="ph r40"><img data-par src="assets/street-series-campeones.jpg" width="1616" height="1080" alt="Street Flavour, campeones del ESD Street Series I, con sus diplomas" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 MINDSET -->
+<section class="ch deep" id="mindset" data-theme="dark" data-chapter="09 — The Mindset">
+  <div class="mind-stage mind-pin">
+    <div class="mind-bg" aria-hidden="true"><img src="assets/player.webp" width="933" height="1400" alt="" loading="lazy"></div>
+    <div class="mind-words" id="mindWords"><p class="mega">Commitment.</p><p class="mega">Discipline.</p><p class="mega">Development.</p><p class="mega">Ambition.</p><p class="mega">Purpose.</p></div>
+    <p class="mind-count tag">09 — The ESD Hoops Mindset</p>
+  </div>
+  <div class="wrap pad" style="text-align:center">
+    <p class="copy rv" style="margin-inline:auto;font-size:clamp(1.125rem,1.9vw,1.5rem);line-height:1.4">El baloncesto es más que un juego. Es una forma de superarse, conectar con los demás y seguir avanzando.</p>
+    <p class="mega" style="margin-top:clamp(3rem,7vw,6rem);color:var(--sand)"><span class="ln"><span>More than</span></span><span class="ln"><span>Basketball.</span></span></p>
+  </div>
+</section>
+
+<!-- 10 PARTNERS -->
+<section class="ch creambg pad" id="partners" data-theme="light" data-chapter="10 — Our Partners">
+  <div class="wrap">
+    <div class="chhead tag"><span>10 — Our Partners</span><span>2027</span></div>
+    <h2 class="h2"><span class="ln"><span>Stronger</span></span><span class="ln"><span>Together.</span></span></h2>
+    <div class="partner rv">
+      <div class="ph"><img data-par src="assets/musso-hood.webp" width="932" height="1400" alt="KGM Musso" loading="lazy"></div>
+      <div class="partner-body">
+        <div><p class="tag" style="color:var(--sand)">Main partner</p><span class="kgm">KGM</span></div>
+        <p class="copy">Main partner de la International Basketball Experience 2027.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
+
+<!-- 11 CONTACTO -->
+<section class="ch dark final pad" id="contacto" data-theme="dark" data-chapter="11 — Contacto">
+  <div class="wrap">
+    <canvas id="ball2" aria-hidden="true"></canvas>
+    <p class="h2" style="margin-top:2rem;color:var(--sand)"><span class="ln"><span>One Club.</span></span><span class="ln"><span>One Island.</span></span><span class="ln"><span>One Mission.</span></span></p>
+    <p class="mega" style="margin-top:clamp(2.5rem,6vw,5rem)"><span class="ln"><span>Train</span></span><span class="ln"><span>Beyond</span></span><span class="ln"><span>Borders.</span></span></p>
+    <img class="final-logo rv" src="assets/esd-light.png" width="448" height="686" alt="ESD Hoops" loading="lazy">
+    <p class="final-meta tag rv"><span>ESD Hoops · Basketball Club</span><span>Gran Canaria</span></p>
+    <div class="btns rv">
+      <a class="btn fill" href="mailto:info@esdhoops.com">Escribir a ESD Hoops</a>
+      <a class="btn" href="tel:+34686507943">Llamar · 686 507 943</a>
+    </div>
+    <p class="mailline">info@esdhoops.com · 686 507 943</p>
+    <div class="sign tag"><span>ESD Hoops</span><span>Train Beyond Borders</span><span>© 2026 ESD Hoops</span></div>
+  </div>
+</section>
 
 </main>
 
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <a href="#inicio" class="brand brand-footer">
-      <img src="assets/img/logo-light.svg" alt="ESD Hoops" class="brand-mark">
-      <span class="brand-name">ESD <strong>HOOPS</strong></span>
-    </a>
-    <nav class="footer-nav">
-      <a href="#nosotros">Nosotros</a>
-      <a href="#programas">Programas</a>
-      <a href="#camp-cazorla">Camp Cazorla</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
-    <div class="footer-meta">
-      <a href="mailto:info@esdhoops.com">info@esdhoops.com</a>
-      <p>&copy; <span id="year"></span> ESD Hoops. Todos los derechos reservados.</p>
-    </div>
-  </div>
-</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ============ EDITABLE CONTENT ============ */
+var CONFIG = {
+  work: [
+    { n: '01', t: 'Entrenamientos', d: 'Técnica, tiro y físico, en grupos por edad y nivel.', img: 'assets/coach-shot.webp', pos: '40% 32%', zoom: 1.6 },
+    { n: '02', t: 'Extraescolares', d: 'Baloncesto en el colegio, en la cancha del propio centro.', img: 'assets/huddle-wide.webp', pos: '45% 55%', zoom: 1.3 },
+    { n: '03', t: 'Easter Campus', d: 'Semana Santa 2027. Plazas limitadas, por solicitud.', img: 'assets/layup.webp', pos: '40% 45%', zoom: 1.25 },
+    { n: '04', t: 'International Experience', d: 'Jugadores de todo el mundo, de una a ocho semanas en Gran Canaria.', img: 'assets/player.webp', pos: '48% 28%', zoom: 1.5 },
+    { n: '05', t: 'Torneos 3x3', d: 'ESD Street Series: ritmo de calle, nivel competitivo.', img: 'assets/accion-dribbling.jpg', pos: '55% 40%', zoom: 1.3 },
+    { n: '06', t: 'Liga 5x5 AAU', d: 'Temporada y calendario por equipos.', img: 'assets/accion-salto.jpg', pos: '45% 40%', zoom: 1.3 },
+    { n: '07', t: 'Combines', d: 'Métricas físicas y técnicas de cada jugador.', img: 'assets/jumper.webp', pos: '52% 38%', zoom: 1.3 },
+    { n: '08', t: 'Showcases', d: 'Un escaparate ante equipos y entrenadores.', img: 'assets/accion-tiro.jpg', pos: '50% 30%', zoom: 1.3 }
+  ]
+};
 
-<script src="assets/js/script.js"></script>
+/* ============ RENDER FROM CONFIG ============ */
+(function () {
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  var track = document.getElementById('workTrack');
+  CONFIG.work.forEach(function (w) {
+    var disc = w.img ? '<img src="' + w.img + '" alt="" loading="lazy" style="object-position:' + w.pos + ';transform:scale(' + w.zoom + ');transform-origin:' + w.pos + '">' : '<span class="num">' + w.n + '</span>';
+    track.appendChild(el('article', 'wcard', '<div class="wdisc">' + disc + '</div><span class="tag">' + w.n + ' / 08</span><h3 class="h3">' + esc(w.t) + '</h3><p>' + esc(w.d) + '</p>'));
+  });
+  // globe: graticule + 20 lines meeting at the Canary Islands
+  var g = document.getElementById('globe'), cx = 300, cy = 300, R = 230, tx = 296, ty = 262, s = '';
+  s += '<circle class="g" cx="300" cy="300" r="230"/>';
+  [60, 130, 195].forEach(function (r) { s += '<ellipse class="g" cx="300" cy="300" rx="' + r + '" ry="230"/><ellipse class="g" cx="300" cy="300" rx="230" ry="' + r + '"/>'; });
+  s += '<path class="g" d="M70 300H530M300 70V530"/>';
+  for (var i = 0; i < 20; i++) {
+    var a = (i / 20) * Math.PI * 2 + .15, r2 = R + 46 + (i % 3) * 12, x = cx + Math.cos(a) * r2, y = cy + Math.sin(a) * r2;
+    var mx = (x + tx) / 2 + Math.sin(a) * 46, my = (y + ty) / 2 - Math.cos(a) * 46;
+    s += '<path class="arc" d="M' + x.toFixed(1) + ' ' + y.toFixed(1) + ' Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + tx + ' ' + ty + '"/>';
+  }
+  s += '<circle class="dot" cx="' + tx + '" cy="' + ty + '" r="7"/><circle class="arc" cx="' + tx + '" cy="' + ty + '" r="16"/>';
+  s += '<text x="' + (tx + 26) + '" y="' + (ty + 4) + '" font-family="Inter, Arial" font-size="11" font-weight="600" letter-spacing="2.4" fill="currentColor">GRAN CANARIA</text>';
+  g.innerHTML = s;
+})();
+
+/* ============ LANGUAGE ============ */
+(function () {
+  var nav = document.getElementById('nav'), links = document.getElementById('navLinks'), mb = document.getElementById('menuBtn');
+  function closeMenu() { links.classList.remove('open'); nav.classList.remove('menu-open'); mb.setAttribute('aria-expanded', 'false'); }
+  mb.addEventListener('click', function () { var o = links.classList.toggle('open'); nav.classList.toggle('menu-open', o); mb.setAttribute('aria-expanded', o); });
+  links.addEventListener('click', function (e) { if (e.target.tagName === 'A') closeMenu(); });
+
+})();
+
+/* ============ LEATHER BALL (three.js) ============ */
+function makeBall(canvas, opts) {
+  if (!window.THREE || !canvas) return null;
+  var renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true }); } catch (e) { return null; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  var W = 1024, H = 512, c = document.createElement('canvas'), b = document.createElement('canvas');
+  c.width = b.width = W; c.height = b.height = H;
+  var cg = c.getContext('2d'), bg = b.getContext('2d'), ci = cg.createImageData(W, H), bi = bg.createImageData(W, H);
+  for (var y = 0; y < H; y++) {
+    var th = (y + .5) / H * Math.PI, py = Math.cos(th), sr = Math.sin(th);
+    for (var x = 0; x < W; x++) {
+      var ph = (x + .5) / W * Math.PI * 2, px = sr * Math.cos(ph), pz = sr * Math.sin(ph);
+      var d = Math.min(Math.abs(py), Math.abs(pz), Math.abs(Math.abs(px) - .64));
+      var k = (y * W + x) * 4, n = (Math.random() - .5) * 14;
+      var seam = d < .016, edge = d < .03;
+      ci.data[k] = seam ? 96 : (edge ? 176 : 208) + n; ci.data[k + 1] = seam ? 80 : (edge ? 154 : 186) + n; ci.data[k + 2] = seam ? 68 : (edge ? 136 : 168) + n; ci.data[k + 3] = 255;
+      var bv = seam ? 20 : (edge ? 90 : 128 + (Math.random() - .5) * 26);
+      bi.data[k] = bi.data[k + 1] = bi.data[k + 2] = bv; bi.data[k + 3] = 255;
+    }
+  }
+  cg.putImageData(ci, 0, 0); bg.putImageData(bi, 0, 0);
+  bg.fillStyle = 'rgba(255,255,255,.55)';
+  for (var i = 0; i < 26000; i++) { var yy = Math.random() * H, w = 1.1 / Math.max(.25, Math.sin(yy / H * Math.PI)); bg.beginPath(); bg.ellipse(Math.random() * W, yy, Math.min(w, 6), 1.1, 0, 0, 6.3); bg.fill(); }
+  var map = new THREE.CanvasTexture(c), bump = new THREE.CanvasTexture(b);
+  map.encoding = THREE.sRGBEncoding; map.anisotropy = 8; bump.anisotropy = 8;
+  var scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .1, 60);
+  var mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), new THREE.MeshStandardMaterial({ map: map, bumpMap: bump, bumpScale: .011, roughness: .9, metalness: 0 }));
+  scene.add(mesh);
+  // club logo printed on one leather panel; the hero ends with this panel facing the camera
+  var lb = .227, la = lb * 448 / 686;
+  var logoTex = new THREE.TextureLoader().load('assets/esd-dark.png'); logoTex.encoding = THREE.sRGBEncoding; logoTex.anisotropy = 8;
+  var logo = new THREE.Mesh(new THREE.SphereGeometry(1.003, 24, 24, Math.PI / 2 - la, la * 2, Math.PI / 2 - lb, lb * 2), new THREE.MeshStandardMaterial({ map: logoTex, transparent: true, roughness: .9, metalness: 0, depthWrite: false }));
+  logo.rotation.x = -Math.PI / 4; mesh.add(logo);
+  scene.add(new THREE.HemisphereLight(0xfff4e6, 0x6f5b4c, .7));
+  var key = new THREE.DirectionalLight(0xffffff, 1.05); key.position.set(-3, 4, 5); scene.add(key);
+  var rim = new THREE.DirectionalLight(0xc9d6ee, .3); rim.position.set(4, -2, -3); scene.add(rim);
+  var st = { rot: 0, tx: .35, tz: -.2, ik: 1, z: opts.z, x: opts.x || 0, y: opts.y || 0, py: opts.py || 0, idle: opts.idle !== false, visible: true };
+  function size() { var w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); st.portrait = w < h; }
+  size(); window.addEventListener('resize', size);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { st.visible = es[0].isIntersecting; }).observe(canvas);
+  var t0 = performance.now();
+  (function frame(t) {
+    if (st.visible) {
+      var idle = st.idle ? (((t - t0) * .00016 + Math.PI) % (Math.PI * 2) - Math.PI) * st.ik : 0;
+      mesh.rotation.y = st.rot + idle; mesh.rotation.x = st.tx; mesh.rotation.z = st.tz;
+      mesh.position.set(st.portrait ? st.x * .3 : st.x, st.portrait ? st.py : st.y, 0); cam.position.set(0, 0, st.portrait ? st.z * 1.6 : st.z);
+      renderer.render(scene, cam);
+    }
+    requestAnimationFrame(frame);
+  })(t0);
+  return st;
+}
+
+/* ============ MOTION ============ */
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ball1 = makeBall(document.getElementById('ball1'), { z: 8.2, x: Math.max(1.15, Math.min(2.3, innerWidth / innerHeight * 2.2 - 1.2)), y: -.1, py: -1.05, idle: !reduce });
+  makeBall(document.getElementById('ball2'), { z: 4.6, idle: !reduce });
+  var vid = document.getElementById('welcomeVid');
+  if (vid) {
+    var vPlay = document.getElementById('vPlay'), vSound = document.getElementById('vSound'), vBar = document.getElementById('vBar'), userPaused = reduce;
+    var sync = function () { vPlay.setAttribute('aria-pressed', String(!vid.paused)); vSound.setAttribute('aria-pressed', String(!vid.muted)); };
+    var tryPlay = function () { var p = vid.play(); if (p && p.catch) p.catch(function () {}); };
+    vPlay.addEventListener('click', function () { if (vid.paused) { userPaused = false; tryPlay(); } else { userPaused = true; vid.pause(); } });
+    vSound.addEventListener('click', function () { vid.muted = !vid.muted; if (!vid.muted && vid.paused) { userPaused = false; tryPlay(); } sync(); });
+    vid.addEventListener('play', sync); vid.addEventListener('pause', sync);
+    vid.addEventListener('timeupdate', function () { if (vid.duration) vBar.style.width = (vid.currentTime / vid.duration * 100) + '%'; });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting) { if (!userPaused) tryPlay(); } else { vid.pause(); } }, { threshold: .35 }).observe(vid);
+    sync();
+  }
+  if (!ball1) { var fb = document.createElement('div'); fb.className = 'ball-fallback'; document.querySelector('.hero-pin').appendChild(fb); document.getElementById('ball1').style.display = 'none'; }
+
+  var nav = document.getElementById('nav'), chap = document.getElementById('chapter'), bar = document.getElementById('progress');
+  function theme(sec) { var d = sec.getAttribute('data-theme') === 'dark'; nav.classList.toggle('on-dark', d); chap.classList.toggle('on-dark', d); chap.textContent = sec.getAttribute('data-chapter'); }
+
+  if (reduce || !window.gsap || !window.ScrollTrigger) {
+    // static: keep the nav readable with a plain scroll listener
+    var secs = [].slice.call(document.querySelectorAll('.ch'));
+    var onS = function () { var y = 70; for (var i = secs.length - 1; i >= 0; i--) { if (secs[i].getBoundingClientRect().top <= y) { theme(secs[i]); break; } }
+      var m = document.documentElement.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (m > 0 ? scrollY / m : 0) + ')'; };
+    addEventListener('scroll', onS, { passive: true }); onS();
+    return;
+  }
+
+  document.documentElement.classList.add('motion');
+  gsap.registerPlugin(ScrollTrigger);
+  var intro = document.getElementById('intro');
+  var endIntro = function () { intro.classList.add('done'); };
+  setTimeout(endIntro, 1900); intro.addEventListener('click', endIntro); addEventListener('wheel', endIntro, { once: true, passive: true }); addEventListener('touchmove', endIntro, { once: true, passive: true });
+
+  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: function (s) { bar.style.transform = 'scaleX(' + s.progress + ')'; } });
+
+  // line and block reveals
+  gsap.utils.toArray('.ln').forEach(function (ln) {
+    gsap.from(ln.firstElementChild, { yPercent: 108, duration: 1, ease: 'power4.out', scrollTrigger: { trigger: ln, start: 'top 92%' } });
+  });
+  gsap.utils.toArray('.rv').forEach(function (e) {
+    gsap.from(e, { y: 40, autoAlpha: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: e, start: 'top 90%' } });
+  });
+  gsap.utils.toArray('[data-par]').forEach(function (img) {
+    gsap.fromTo(img, { yPercent: -7, scale: 1.16 }, { yPercent: 7, scale: 1.16, ease: 'none', scrollTrigger: { trigger: img.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+  gsap.utils.toArray('.draw').forEach(function (svg) {
+    var paths = svg.querySelectorAll('path, circle, rect');
+    
+    paths.forEach(function (p) { var l = p.getTotalLength ? p.getTotalLength() : 1000; p.style.strokeDasharray = l; p.style.strokeDashoffset = l; });
+    gsap.to(paths, { strokeDashoffset: 0, ease: 'none', stagger: .08, scrollTrigger: { trigger: svg, start: 'top 85%', end: 'bottom 35%', scrub: 1 } });
+  });
+  // counters
+  gsap.utils.toArray('[data-count]').forEach(function (n) {
+    var to = +n.getAttribute('data-count'), o = { v: 0 };
+    gsap.to(o, { v: to, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: n, start: 'top 88%' }, onUpdate: function () { n.textContent = ('0' + Math.round(o.v)).slice(-2); } });
+  });
+
+  // globe lines
+  var arcs = document.querySelectorAll('#globe path.arc');
+  arcs.forEach(function (p) { var l = p.getTotalLength(); p.style.strokeDasharray = l; p.style.strokeDashoffset = l; });
+  gsap.to(arcs, { strokeDashoffset: 0, ease: 'none', stagger: .03, scrollTrigger: { trigger: '#globe', start: 'top 80%', end: 'center 40%', scrub: 1 } });
+  gsap.fromTo('.big20', { yPercent: 12 }, { yPercent: -12, ease: 'none', scrollTrigger: { trigger: '.global-grid', start: 'top bottom', end: 'bottom top', scrub: true } });
+  var mm = gsap.matchMedia();
+  mm.add({ desk: '(min-width: 900px)', mob: '(max-width: 899px)' }, function (ctx) {
+    var desk = ctx.conditions.desk;
+
+    // 01 hero: the camera moves into the ball
+    if (ball1) {
+      gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: desk ? '+=150%' : '+=90%', pin: '.hero-pin', scrub: 1 } })
+        .to(ball1, { z: 2.25, x: 0, y: 0, py: 0, rot: Math.PI * 2, tx: Math.PI / 4, tz: 0, ik: 0, ease: 'power1.in' }, 0)
+        .to('.hero-title .hl', { xPercent: function (i) { return [-22, 16, -12][i]; }, ease: 'none' }, 0)
+        .to('.hero-tags, .scrollcue', { autoAlpha: 0, duration: .2 }, 0)
+        .to('.hero-title', { autoAlpha: 0, duration: .2 }, .72);
+    }
+
+    // 03 coach
+    if (desk) {
+      gsap.timeline({ scrollTrigger: { trigger: '.coach-stage', start: 'top top', end: '+=130%', pin: true, scrub: 1 } })
+        .fromTo('.coach-photo', { clipPath: 'inset(16% 26% 16% 26% round 400px)' }, { clipPath: 'inset(0% 0% 0% 0% round 44px)', ease: 'none', duration: .5 }, 0)
+        .fromTo('.coach-name .a', { xPercent: 6 }, { xPercent: -10, ease: 'none', duration: 1 }, 0)
+        .fromTo('.coach-name .b', { xPercent: -6 }, { xPercent: 10, ease: 'none', duration: 1 }, 0)
+        .fromTo('.coach-photo .ph img', { scale: 1.2 }, { scale: 1, ease: 'none', duration: .5 }, 0)
+        .to('.coach-zoom', { clipPath: 'circle(80% at 50% 34%)', ease: 'power1.inOut', duration: .45 }, .55);
+    } else {
+      gsap.to('.coach-zoom', { clipPath: 'circle(80% at 50% 34%)', ease: 'none', scrollTrigger: { trigger: '.coach-stage', start: 'top 20%', end: 'bottom 60%', scrub: 1 } });
+    }
+
+    // 05 work: horizontal track on desktop, native swipe on mobile
+    if (desk) {
+      var track = document.getElementById('workTrack');
+      var dist = function () { return Math.max(0, track.scrollWidth - window.innerWidth); };
+      gsap.to(track, { x: function () { return -dist(); }, ease: 'none', scrollTrigger: { trigger: '.work-stage', start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: 1, invalidateOnRefresh: true } });
+      gsap.utils.toArray('.wdisc img, .wdisc .num').forEach(function (e, i) { gsap.fromTo(e, { xPercent: 10 }, { xPercent: -10, ease: 'none', scrollTrigger: { trigger: '.work-stage', start: 'top top', end: function () { return '+=' + dist(); }, scrub: 1 } }); });
+    }
+
+    // 11 mindset: five words, one at a time
+    var mw = gsap.utils.toArray('#mindWords .mega');
+    var t3 = gsap.timeline({ scrollTrigger: { trigger: '.mind-pin', start: 'top top', end: desk ? '+=320%' : '+=220%', pin: true, scrub: 1 } });
+    mw.forEach(function (w, i) {
+      t3.fromTo(w, { autoAlpha: 0, scale: 1.25 }, { autoAlpha: 1, scale: 1, duration: .45, ease: 'power2.out' }, i);
+      if (i < mw.length - 1) t3.to(w, { autoAlpha: 0, scale: .9, duration: .35, ease: 'power2.in' }, i + .65);
+    });
+    t3.fromTo('.mind-bg img', { scale: 1.15 }, { scale: 1, ease: 'none', duration: mw.length }, 0);
+  });
+
+  gsap.utils.toArray('.ch').forEach(function (sec) {
+    ScrollTrigger.create({ trigger: sec, start: 'top 70px', end: 'bottom 70px', onToggle: function (s) { if (s.isActive) theme(sec); } });
+  });
+  addEventListener('load', function () { ScrollTrigger.refresh(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
+  addEventListener('beforeprint', function () {
+    ScrollTrigger.getAll().forEach(function (t) { t.kill(true); });
+    gsap.globalTimeline.clear(); gsap.set('*', { clearProps: 'all' });
+    document.documentElement.classList.remove('motion');
+  });
+  addEventListener('afterprint', function () { location.reload(); });
+})();
+</script>
 </body>
 </html>
