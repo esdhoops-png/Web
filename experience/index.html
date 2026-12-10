@@ -614,19 +614,6 @@ html:not(.motion) .coach-zoom { display: none; }
     <div class="env" id="env"></div>
     <div class="chhead tag" style="margin-top:clamp(3rem,7vw,6rem)"><span data-es="Apoyo al jugador">Player support</span><span data-es="Incluido en la experiencia">Included in the experience</span></div>
     <div class="support" id="support"></div>
-    <div class="chhead tag" style="margin-top:clamp(3rem,7vw,6rem)"><span data-es="Alojamiento">Accommodation</span><span id="hotelName" data-es="El hotel de los jugadores">The players’ hotel</span></div>
-    <div class="stay-head">
-      <h3 class="h2"><span class="ln"><span>Where</span></span><span class="ln"><span>Players Stay.</span></span></h3>
-      <p class="copy rv" data-es="Durante la experiencia, los jugadores se alojan en este hotel resort de la isla.">During the experience, players stay at this resort hotel on the island.</p>
-    </div>
-    <div class="stay">
-      <figure class="ph r40 stay-big rv"><img data-par src="assets/hotel-pool.webp" width="1082" height="1460" alt="Pool and gardens of the hotel where the players stay" loading="lazy"><figcaption class="tag" data-es="El resort">The resort</figcaption></figure>
-      <div class="stay-side">
-        <figure class="ph r40 rv"><img data-par src="assets/hotel-walkway.webp" width="1076" height="1434" alt="Walkway to the hotel entrance" loading="lazy"><figcaption class="tag" data-es="Llegada">Arrival</figcaption></figure>
-        <figure class="ph r40 rv"><img data-par src="assets/hotel-dining.webp" width="1075" height="1374" alt="Hotel dining terrace" loading="lazy"><figcaption class="tag" data-es="Restaurante">Dining</figcaption></figure>
-        <figure class="ph r40 rv stay-wide"><img data-par src="assets/hotel-room.webp" width="1001" height="1168" alt="Twin room at the hotel" loading="lazy" style="object-position:50% 60%"><figcaption class="tag" data-es="Habitaciones">Rooms</figcaption></figure>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -687,7 +674,6 @@ html:not(.motion) .coach-zoom { display: none; }
 var CONFIG = {
   contactEmail: 'info@esdhoops.com',
   lead: { name: 'Julio Arocha', role: null },
-  hotelName: null,                              // e.g. 'Hotel name' — shown in the Accommodation header when set            // e.g. { name: 'Name Surname', role: { en: 'Founder', es: 'Fundador' } }
   work: [
     { n: '01', t: 'Skill Development', en: 'Technical fundamentals and individual resources.', es: 'Desarrollo de fundamentos técnicos y recursos individuales.', img: 'assets/drill.webp', pos: '48% 45%', zoom: 1.5 },
     { n: '02', t: 'Game IQ', en: 'Reading the game and decision making.', es: 'Lectura del juego y toma de decisiones.', img: 'assets/huddle-wide.webp', pos: '45% 55%', zoom: 1.3 },
@@ -743,7 +729,6 @@ var CONFIG = {
   if (CONFIG.lead.name) document.getElementById('leadName').textContent = CONFIG.lead.name;
   if (CONFIG.lead.role) { var r = document.getElementById('leadRole'); r.textContent = CONFIG.lead.role.en; r.setAttribute('data-es', CONFIG.lead.role.es); }
   document.getElementById('mailLine').textContent = CONFIG.contactEmail;
-  if (CONFIG.hotelName) { var hn = document.getElementById('hotelName'); hn.textContent = CONFIG.hotelName; hn.removeAttribute('data-es'); }
 
   // globe: graticule + 20 lines meeting at the Canary Islands
   var g = document.getElementById('globe'), cx = 300, cy = 300, R = 230, tx = 296, ty = 262, s = '';
